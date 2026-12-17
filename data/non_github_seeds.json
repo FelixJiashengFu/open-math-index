@@ -1,0 +1,3435 @@
+[
+ {
+  "id": "gitlab:libeigen/eigen",
+  "full_name": "gitlab:libeigen/eigen",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/libeigen/eigen",
+  "github_url": "",
+  "description": "C++ template library for linear algebra: dense and sparse matrices, vectors, decompositions, solvers and related algorithms.",
+  "stars": 1208,
+  "forks": 681,
+  "downloads": 0,
+  "language": "C++",
+  "license": "MPL-2.0",
+  "topics": [
+   "linear-algebra",
+   "matrix",
+   "header-only"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-11-21",
+  "pushed_at": "2026-12-16",
+  "install_cmd": "sudo apt install libeigen3-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra",
+   "sparse-iterative"
+  ]
+ },
+ {
+  "id": "gitlab:petsc/petsc",
+  "full_name": "gitlab:petsc/petsc",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/petsc/petsc",
+  "github_url": "",
+  "description": "Portable, Extensible Toolkit for Scientific Computation: scalable parallel linear and nonlinear solvers, ODE integrators and optimization for PDE-based applications.",
+  "stars": 190,
+  "forks": 414,
+  "downloads": 0,
+  "language": "C",
+  "license": "BSD-2-Clause",
+  "topics": [
+   "krylov",
+   "preconditioners",
+   "nonlinear-solvers",
+   "hpc"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-08-19",
+  "pushed_at": "2026-12-16",
+  "install_cmd": "pip install petsc petsc4py",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "pde-methods"
+  ]
+ },
+ {
+  "id": "gitlab:slepc/slepc",
+  "full_name": "gitlab:slepc/slepc",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/slepc/slepc",
+  "github_url": "",
+  "description": "Scalable Library for Eigenvalue Problem Computations built on PETSc: large sparse eigenproblems, SVD, polynomial and nonlinear eigenproblems, matrix functions.",
+  "stars": 25,
+  "forks": 26,
+  "downloads": 0,
+  "language": "C",
+  "license": "BSD-2-Clause",
+  "topics": [
+   "eigenvalues",
+   "svd",
+   "krylov-methods",
+   "hpc"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-12-09",
+  "pushed_at": "2026-12-16",
+  "install_cmd": "pip install slepc slepc4py",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "dense-linear-algebra"
+  ]
+ },
+ {
+  "id": "gitlab:scilab/scilab",
+  "full_name": "gitlab:scilab/scilab",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/scilab/scilab",
+  "github_url": "",
+  "description": "Open-source numerical computation software and high-level language for engineering and scientific applications, with the Xcos block-diagram simulator.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "numerical-computing",
+   "xcos",
+   "simulation"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download installer from https://www.scilab.org/download",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "dense-linear-algebra",
+   "math-modeling"
+  ]
+ },
+ {
+  "id": "gitlab:korovin/iprover",
+  "full_name": "gitlab:korovin/iprover",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/korovin/iprover",
+  "github_url": "",
+  "description": "Instantiation-based automated theorem prover for first-order logic (Inst-Gen calculus combined with resolution and superposition).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "OCaml",
+  "license": "GPL-3.0",
+  "topics": [
+   "automated-theorem-proving",
+   "first-order-logic",
+   "instantiation"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.com/korovin/iprover.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ]
+ },
+ {
+  "id": "gitlab:conradsnicta/armadillo-code",
+  "full_name": "gitlab:conradsnicta/armadillo-code",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/conradsnicta/armadillo-code",
+  "github_url": "",
+  "description": "C++ linear algebra library with MATLAB-like syntax, balancing speed and ease of use; backends include LAPACK and OpenBLAS.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "Apache-2.0",
+  "topics": [
+   "linear-algebra",
+   "matrix",
+   "template-library"
+  ],
+  "homepage": "https://arma.sourceforge.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install libarmadillo-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra",
+   "sparse-iterative"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:cado-nfs/cado-nfs",
+  "full_name": "gitlab.inria.fr:cado-nfs/cado-nfs",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/cado-nfs/cado-nfs",
+  "github_url": "",
+  "description": "Implementation of the Number Field Sieve for integer factorization and discrete logarithms in finite fields; set several factoring records.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "LGPL-2.1",
+  "topics": [
+   "integer-factorization",
+   "number-field-sieve",
+   "discrete-logarithm"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-04-04",
+  "pushed_at": "2026-10-02",
+  "install_cmd": "git clone https://gitlab.inria.fr/cado-nfs/cado-nfs.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory",
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "number-theory",
+   "cryptographic-math"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:why3/why3",
+  "full_name": "gitlab.inria.fr:why3/why3",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/why3/why3",
+  "github_url": "",
+  "description": "Platform for deductive program verification: WhyML specifications discharged by SMT solvers, automated provers and proof assistants.",
+  "stars": 7,
+  "forks": 14,
+  "downloads": 0,
+  "language": "OCaml",
+  "license": "LGPL-2.1",
+  "topics": [
+   "deductive-verification",
+   "smt",
+   "formal-proof"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2017-10-19",
+  "pushed_at": "2026-12-16",
+  "install_cmd": "opam install why3",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt",
+   "proof-assistants"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:zimmerma/ecm",
+  "full_name": "gitlab.inria.fr:zimmerma/ecm",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/zimmerma/ecm",
+  "github_url": "",
+  "description": "Elliptic Curve Method for integer factorization, plus P-1 and P+1 methods, built on GMP.",
+  "stars": 1,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "LGPL-3.0",
+  "topics": [
+   "integer-factorization",
+   "elliptic-curve-method",
+   "gmp"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2020-10-09",
+  "pushed_at": "2026-10-23",
+  "install_cmd": "sudo apt install gmp-ecm",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:flocq/flocq",
+  "full_name": "gitlab.inria.fr:flocq/flocq",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/flocq/flocq",
+  "github_url": "",
+  "description": "Formalization of floating-point and fixed-point arithmetic for the Coq/Rocq proof assistant.",
+  "stars": 5,
+  "forks": 6,
+  "downloads": 0,
+  "language": "Coq",
+  "license": "LGPL-3.0",
+  "topics": [
+   "floating-point",
+   "coq",
+   "formal-proof"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2017-11-14",
+  "pushed_at": "2026-12-11",
+  "install_cmd": "opam install coq-flocq",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "validated-numerics"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:coquelicot/coquelicot",
+  "full_name": "gitlab.inria.fr:coquelicot/coquelicot",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/coquelicot/coquelicot",
+  "github_url": "",
+  "description": "User-friendly Coq/Rocq library for real analysis: limits, derivatives, integrals and power series.",
+  "stars": 2,
+  "forks": 10,
+  "downloads": 0,
+  "language": "Coq",
+  "license": "LGPL-3.0",
+  "topics": [
+   "real-analysis",
+   "coq",
+   "formal-proof"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-03-15",
+  "pushed_at": "2026-11-19",
+  "install_cmd": "opam install coq-coquelicot",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal",
+   "analysis"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "real-complex-analysis"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:gappa/gappa",
+  "full_name": "gitlab.inria.fr:gappa/gappa",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/gappa/gappa",
+  "github_url": "",
+  "description": "Tool to verify and formally prove properties of numerical programs dealing with floating-point or fixed-point arithmetic.",
+  "stars": 1,
+  "forks": 1,
+  "downloads": 0,
+  "language": "C++",
+  "license": "CeCILL",
+  "topics": [
+   "interval-arithmetic",
+   "floating-point",
+   "formal-proof"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-03-01",
+  "pushed_at": "2026-12-15",
+  "install_cmd": "sudo apt install gappa",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:sollya/sollya",
+  "full_name": "gitlab.inria.fr:sollya/sollya",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/sollya/sollya",
+  "github_url": "",
+  "description": "Environment and library for safe floating-point code development: polynomial approximation (Remez, fpminimax), infinite norms and certified numerics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "CeCILL-C",
+  "topics": [
+   "polynomial-approximation",
+   "floating-point",
+   "multiprecision"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2020-11-17",
+  "pushed_at": "2026-11-18",
+  "install_cmd": "sudo apt install sollya",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature",
+   "validated-numerics"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:solverstack/chameleon",
+  "full_name": "gitlab.inria.fr:solverstack/chameleon",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/solverstack/chameleon",
+  "github_url": "",
+  "description": "Dense linear algebra library for multicore and multi-GPU machines using task-based runtime systems (StarPU, PaRSEC).",
+  "stars": 14,
+  "forks": 39,
+  "downloads": 0,
+  "language": "C",
+  "license": "CeCILL-C",
+  "topics": [
+   "task-based",
+   "hpc",
+   "blas",
+   "lapack"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2016-12-10",
+  "pushed_at": "2026-12-14",
+  "install_cmd": "spack install chameleon",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:coqinterval/interval",
+  "full_name": "gitlab.inria.fr:coqinterval/interval",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/coqinterval/interval",
+  "github_url": "",
+  "description": "Coq/Rocq tactics for proving bounds on real-valued expressions by formally verified interval arithmetic.",
+  "stars": 2,
+  "forks": 4,
+  "downloads": 0,
+  "language": "Coq",
+  "license": "CeCILL-C",
+  "topics": [
+   "interval-arithmetic",
+   "coq",
+   "formal-proof"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-04-05",
+  "pushed_at": "2026-11-19",
+  "install_cmd": "opam install coq-interval",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "validated-numerics",
+   "formal-libraries"
+  ]
+ },
+ {
+  "id": "gitlab.inria.fr:mpfi/mpfi",
+  "full_name": "gitlab.inria.fr:mpfi/mpfi",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.inria.fr/mpfi/mpfi",
+  "github_url": "",
+  "description": "Multiple-precision interval arithmetic library based on MPFR.",
+  "stars": 1,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "LGPL-3.0",
+  "topics": [
+   "interval-arithmetic",
+   "multiprecision",
+   "mpfr"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2021-03-15",
+  "pushed_at": "2026-10-03",
+  "install_cmd": "sudo apt install libmpfi-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "validated-numerics",
+   "exact-arithmetic"
+  ]
+ },
+ {
+  "id": "invent.kde.org:education/kig",
+  "full_name": "invent.kde.org:education/kig",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/kig",
+  "github_url": "",
+  "description": "Interactive dynamic geometry application from KDE Education for exploring constructions, loci and transformations.",
+  "stars": 1,
+  "forks": 9,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "dynamic-geometry",
+   "kde",
+   "education"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2020-05-16",
+  "pushed_at": "2026-12-13",
+  "install_cmd": "sudo apt install kig",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ]
+ },
+ {
+  "id": "invent.kde.org:education/kalgebra",
+  "full_name": "invent.kde.org:education/kalgebra",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/kalgebra",
+  "github_url": "",
+  "description": "KDE graphing calculator built on a MathML-based language, with 2D/3D plotting and a function console.",
+  "stars": 4,
+  "forks": 8,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "graphing-calculator",
+   "kde",
+   "mathml"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2020-05-16",
+  "pushed_at": "2026-12-13",
+  "install_cmd": "sudo apt install kalgebra",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "math-animation-viz",
+   "symbolic-calculus"
+  ]
+ },
+ {
+  "id": "invent.kde.org:education/cantor",
+  "full_name": "invent.kde.org:education/cantor",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/cantor",
+  "github_url": "",
+  "description": "KDE worksheet front end for mathematical software: Maxima, Octave, Sage, R, Julia, Python and more.",
+  "stars": 4,
+  "forks": 32,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "worksheet",
+   "frontend",
+   "kde"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-11-14",
+  "pushed_at": "2026-12-16",
+  "install_cmd": "sudo apt install cantor",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ]
+ },
+ {
+  "id": "invent.kde.org:education/labplot",
+  "full_name": "invent.kde.org:education/labplot",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/labplot",
+  "github_url": "",
+  "description": "Free, cross-platform data visualization and analysis application with statistics, curve fitting and computer-algebra integration.",
+  "stars": 12,
+  "forks": 44,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "data-analysis",
+   "plotting",
+   "statistics"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2019-10-26",
+  "pushed_at": "2026-12-16",
+  "install_cmd": "sudo apt install labplot",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics",
+   "general-education"
+  ],
+  "subcategories": [
+   "statistical-computing",
+   "math-animation-viz"
+  ]
+ },
+ {
+  "id": "invent.kde.org:education/kmplot",
+  "full_name": "invent.kde.org:education/kmplot",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/kmplot",
+  "github_url": "",
+  "description": "KDE mathematical function plotter for explicit, parametric, polar and differential-equation curves.",
+  "stars": 3,
+  "forks": 10,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "function-plotter",
+   "kde",
+   "education"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2020-05-16",
+  "pushed_at": "2026-12-13",
+  "install_cmd": "sudo apt install kmplot",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ]
+ },
+ {
+  "id": "gitlab.onelab.info:gmsh/gmsh",
+  "full_name": "gitlab.onelab.info:gmsh/gmsh",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.onelab.info/gmsh/gmsh",
+  "github_url": "",
+  "description": "Three-dimensional finite element mesh generator with built-in CAD engine and post-processor.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "mesh-generation",
+   "finite-element",
+   "cad"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install gmsh",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "computational-geometry",
+   "pde-methods"
+  ]
+ },
+ {
+  "id": "gitlab.onelab.info:getdp/getdp",
+  "full_name": "gitlab.onelab.info:getdp/getdp",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.onelab.info/getdp/getdp",
+  "github_url": "",
+  "description": "General environment for the treatment of discrete problems: finite element solver driven by symbolic weak formulations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "finite-element",
+   "weak-formulation",
+   "onelab"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://getdp.info/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ]
+ },
+ {
+  "id": "gitlab.dune-project.org:core/dune-common",
+  "full_name": "gitlab.dune-project.org:core/dune-common",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.dune-project.org/core/dune-common",
+  "github_url": "",
+  "description": "Distributed and Unified Numerics Environment: modular C++ toolbox for solving PDEs with grid-based methods.",
+  "stars": 8,
+  "forks": 41,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "finite-element",
+   "finite-volume",
+   "grid"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2015-10-28",
+  "pushed_at": "2026-12-14",
+  "install_cmd": "pip install dune-common",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ]
+ },
+ {
+  "id": "gitlab.gnome.org:gnome/genius",
+  "full_name": "gitlab.gnome.org:GNOME/genius",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.gnome.org/GNOME/genius",
+  "github_url": "",
+  "description": "General-purpose calculator and mathematics research tool with its own GEL language, arbitrary precision and plotting.",
+  "stars": 5,
+  "forks": 9,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "calculator",
+   "programming-language",
+   "gnome"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "2018-05-23",
+  "pushed_at": "2026-09-10",
+  "install_cmd": "sudo apt install genius",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "general-math",
+   "cas-systems"
+  ]
+ },
+ {
+  "id": "git.skewed.de:count0/graph-tool",
+  "full_name": "git.skewed.de:count0/graph-tool",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://git.skewed.de/count0/graph-tool",
+  "github_url": "",
+  "description": "Efficient Python module for manipulation and statistical analysis of graphs, with a C++/Boost Graph Library core.",
+  "stars": 28,
+  "forks": 15,
+  "downloads": 0,
+  "language": "C++",
+  "license": "LGPL-3.0",
+  "topics": [
+   "network-analysis",
+   "stochastic-block-model",
+   "python"
+  ],
+  "homepage": "https://graph-tool.skewed.de/",
+  "release_tag": "",
+  "created_at": "2014-08-06",
+  "pushed_at": "2026-12-15",
+  "install_cmd": "conda install -c conda-forge graph-tool",
+  "is_peer_reviewed": true,
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ]
+ },
+ {
+  "id": "sf:maxima",
+  "full_name": "sf:Maxima",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/maxima/",
+  "github_url": "",
+  "description": "Computer algebra system descended from Macsyma: symbolic differentiation, integration, series, ODEs, linear algebra and arbitrary-precision arithmetic.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Common Lisp",
+  "license": "GPL-2.0",
+  "topics": [
+   "computer-algebra",
+   "symbolic-math",
+   "lisp"
+  ],
+  "homepage": "https://maxima.sourceforge.io/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install maxima",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ]
+ },
+ {
+  "id": "sf:reduce-algebra",
+  "full_name": "sf:REDUCE",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/reduce-algebra/",
+  "github_url": "",
+  "description": "Portable general-purpose computer algebra system, developed since the 1960s, for symbolic mathematics and physics calculations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Lisp",
+  "license": "BSD-2-Clause",
+  "topics": [
+   "computer-algebra",
+   "symbolic-math"
+  ],
+  "homepage": "https://reduce-algebra.sourceforge.io/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sourceforge.net/projects/reduce-algebra/files/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ]
+ },
+ {
+  "id": "sf:lpsolve",
+  "full_name": "sf:lp_solve",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/lpsolve/",
+  "github_url": "",
+  "description": "Mixed integer linear programming solver based on the revised simplex method and branch-and-bound.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "LGPL-2.1",
+  "topics": [
+   "linear-programming",
+   "mixed-integer-programming",
+   "simplex"
+  ],
+  "homepage": "https://lpsolve.sourceforge.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install lp-solve",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ]
+ },
+ {
+  "id": "sf:msieve",
+  "full_name": "sf:msieve",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/msieve/",
+  "github_url": "",
+  "description": "Library and program for factoring large integers with the self-initializing quadratic sieve and the general number field sieve.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "integer-factorization",
+   "quadratic-sieve",
+   "number-field-sieve"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sourceforge.net/projects/msieve/files/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ]
+ },
+ {
+  "id": "sf:golly",
+  "full_name": "sf:Golly",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/golly/",
+  "github_url": "",
+  "description": "Cross-platform application for exploring Conway's Game of Life and other cellular automata, with the HashLife algorithm.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "cellular-automata",
+   "game-of-life",
+   "hashlife"
+  ],
+  "homepage": "https://golly.sourceforge.io/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install golly",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations",
+   "general-education"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos",
+   "math-animation-viz"
+  ]
+ },
+ {
+  "id": "sf:matcont",
+  "full_name": "sf:MatCont",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/matcont/",
+  "github_url": "",
+  "description": "MATLAB toolbox for numerical continuation and bifurcation analysis of dynamical systems (ODEs and maps).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "MATLAB",
+  "license": "",
+  "topics": [
+   "bifurcation",
+   "numerical-continuation",
+   "matlab"
+  ],
+  "homepage": "https://sourceforge.net/projects/matcont/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sourceforge.net/projects/matcont/files/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation",
+   "dynamical-systems-chaos"
+  ]
+ },
+ {
+  "id": "sf:cocotools",
+  "full_name": "sf:COCO",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/cocotools/",
+  "github_url": "",
+  "description": "Continuation Core and Toolboxes: MATLAB platform for development of continuation problems and bifurcation analysis.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "MATLAB",
+  "license": "",
+  "topics": [
+   "numerical-continuation",
+   "bifurcation",
+   "matlab"
+  ],
+  "homepage": "https://sourceforge.net/projects/cocotools/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sourceforge.net/projects/cocotools/files/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation"
+  ]
+ },
+ {
+  "id": "sf:ddebiftool",
+  "full_name": "sf:DDE-BIFTOOL",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/ddebiftool/",
+  "github_url": "",
+  "description": "MATLAB package for numerical bifurcation analysis of systems of delay differential equations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "MATLAB",
+  "license": "BSD-2-Clause",
+  "topics": [
+   "delay-differential-equations",
+   "bifurcation",
+   "matlab"
+  ],
+  "homepage": "https://sourceforge.net/projects/ddebiftool/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sourceforge.net/projects/ddebiftool/files/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation",
+   "stochastic-delay-de"
+  ]
+ },
+ {
+  "id": "sf:mcmc-jags",
+  "full_name": "sf:JAGS",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/mcmc-jags/",
+  "github_url": "",
+  "description": "Just Another Gibbs Sampler: program for Bayesian hierarchical models using Markov chain Monte Carlo, BUGS-language compatible.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "gibbs-sampling",
+   "bugs",
+   "bayesian"
+  ],
+  "homepage": "https://mcmc-jags.sourceforge.io/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install jags",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ]
+ },
+ {
+  "id": "sf:gretl",
+  "full_name": "sf:gretl",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/gretl/",
+  "github_url": "",
+  "description": "Cross-platform package for econometric analysis: regression, time-series and panel-data methods with a scripting language.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "econometrics",
+   "regression",
+   "time-series"
+  ],
+  "homepage": "https://gretl.sourceforge.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install gretl",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series",
+   "statistical-computing"
+  ]
+ },
+ {
+  "id": "sf:gnuplot",
+  "full_name": "sf:gnuplot",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/gnuplot/",
+  "github_url": "",
+  "description": "Portable command-line driven graphing utility for 2D and 3D plots of functions and data, in use since 1986.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "plotting",
+   "function-plot"
+  ],
+  "homepage": "http://www.gnuplot.info/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install gnuplot",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ]
+ },
+ {
+  "id": "netlib:slatec",
+  "full_name": "netlib:SLATEC",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/slatec/",
+  "github_url": "",
+  "description": "SLATEC Common Mathematical Library: over 1400 Fortran 77 routines for special functions, quadrature, ODEs, linear algebra and approximation.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "fortran",
+   "numerical-library",
+   "special-functions"
+  ],
+  "homepage": "https://www.netlib.org/slatec/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/slatec/slatec_src.tgz",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "special-functions",
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "netlib:quadpack",
+  "full_name": "netlib:QUADPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/quadpack/",
+  "github_url": "",
+  "description": "Fortran subroutines for the numerical computation of one-dimensional definite integrals by adaptive Gauss-Kronrod quadrature.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "numerical-integration",
+   "adaptive-quadrature",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/quadpack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/quadpack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "netlib:odepack",
+  "full_name": "netlib:ODEPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/odepack/",
+  "github_url": "",
+  "description": "Collection of Fortran solvers for initial value problems of ODE systems, including LSODE and LSODA for stiff and non-stiff problems.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "stiff-ode",
+   "lsoda",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/odepack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/odepack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers"
+  ]
+ },
+ {
+  "id": "netlib:minpack",
+  "full_name": "netlib:MINPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/minpack/",
+  "github_url": "",
+  "description": "Fortran library for solving systems of nonlinear equations and nonlinear least-squares problems (Levenberg-Marquardt, Powell hybrid).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "nonlinear-least-squares",
+   "levenberg-marquardt",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/minpack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/minpack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "netlib:fftpack",
+  "full_name": "netlib:FFTPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/fftpack/",
+  "github_url": "",
+  "description": "Fortran subroutines for fast Fourier transforms of periodic and symmetric sequences.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "fft",
+   "fourier-transform",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/fftpack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/fftpack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ]
+ },
+ {
+  "id": "netlib:eispack",
+  "full_name": "netlib:EISPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/eispack/",
+  "github_url": "",
+  "description": "Fortran routines for computing eigenvalues and eigenvectors of matrices; the 1970s precursor of LAPACK.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "eigenvalues",
+   "fortran",
+   "historic"
+  ],
+  "homepage": "https://www.netlib.org/eispack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/eispack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ]
+ },
+ {
+  "id": "netlib:cephes",
+  "full_name": "netlib:Cephes",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/cephes/",
+  "github_url": "",
+  "description": "C library of mathematical special functions (gamma, Bessel, elliptic, hypergeometric and more) with extended precision variants.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "special-functions",
+   "c-library"
+  ],
+  "homepage": "https://www.netlib.org/cephes/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/cephes/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ]
+ },
+ {
+  "id": "netlib:amos",
+  "full_name": "netlib:AMOS",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/amos/",
+  "github_url": "",
+  "description": "Fortran package for Bessel functions of complex argument and nonnegative order (Amos, ACM TOMS 644).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "bessel-functions",
+   "complex-argument",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/amos/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/amos/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ]
+ },
+ {
+  "id": "netlib:fishpack",
+  "full_name": "netlib:FISHPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/fishpack/",
+  "github_url": "",
+  "description": "Fortran subprograms for solving separable elliptic partial differential equations (Poisson, Helmholtz) on rectangular and spherical domains.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "elliptic-pde",
+   "poisson-solver",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/fishpack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/fishpack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ]
+ },
+ {
+  "id": "netlib:linpack",
+  "full_name": "netlib:LINPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/linpack/",
+  "github_url": "",
+  "description": "Fortran subroutines for analyzing and solving linear equations and least-squares problems; origin of the LINPACK benchmark.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "linear-systems",
+   "fortran",
+   "historic"
+  ],
+  "homepage": "https://www.netlib.org/linpack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/linpack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ]
+ },
+ {
+  "id": "netlib:specfun",
+  "full_name": "netlib:SPECFUN",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/specfun/",
+  "github_url": "",
+  "description": "Cody's portable Fortran package of special function routines and test drivers (gamma, Bessel, error function, exponential integrals).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "special-functions",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/specfun/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/specfun/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ]
+ },
+ {
+  "id": "netlib:itpack",
+  "full_name": "netlib:ITPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/itpack/",
+  "github_url": "",
+  "description": "Fortran package of adaptive iterative methods (Jacobi, SOR, conjugate gradient acceleration) for large sparse linear systems.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "iterative-methods",
+   "sparse-linear-systems",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/itpack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/itpack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ]
+ },
+ {
+  "id": "netlib:pppack",
+  "full_name": "netlib:PPPACK",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/pppack/",
+  "github_url": "",
+  "description": "Carl de Boor's Fortran routines for piecewise polynomial and B-spline approximation, from A Practical Guide to Splines.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "splines",
+   "b-splines",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/pppack/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/pppack/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "netlib:dierckx",
+  "full_name": "netlib:FITPACK (Dierckx)",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/dierckx/",
+  "github_url": "",
+  "description": "Paul Dierckx's Fortran package for curve and surface fitting with smoothing splines; the engine behind scipy.interpolate splines.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "spline-fitting",
+   "smoothing-splines",
+   "fortran"
+  ],
+  "homepage": "https://www.netlib.org/dierckx/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/dierckx/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "netlib:blas",
+  "full_name": "netlib:Reference BLAS",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/blas/",
+  "github_url": "",
+  "description": "Reference implementation of the Basic Linear Algebra Subprograms (Levels 1-3) defining the standard BLAS interface.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "blas",
+   "linear-algebra",
+   "reference-implementation"
+  ],
+  "homepage": "https://www.netlib.org/blas/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install libblas-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ]
+ },
+ {
+  "id": "netlib:templates",
+  "full_name": "netlib:Templates for Linear Systems",
+  "platform": "netlib",
+  "source": "netlib",
+  "url": "https://www.netlib.org/templates/",
+  "github_url": "",
+  "description": "Codes accompanying Templates for the Solution of Linear Systems: CG, GMRES, BiCGSTAB, QMR and other Krylov building blocks.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "iterative-methods",
+   "krylov",
+   "templates"
+  ],
+  "homepage": "https://www.netlib.org/templates/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "curl -O https://www.netlib.org/templates/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ]
+ },
+ {
+  "id": "academic:gmp",
+  "full_name": "academic:GMP",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://gmplib.org/",
+  "github_url": "",
+  "description": "GNU Multiple Precision Arithmetic Library: fast arbitrary-precision arithmetic on integers, rationals and floating-point numbers.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "LGPL-3.0",
+  "topics": [
+   "arbitrary-precision",
+   "bignum",
+   "integers"
+  ],
+  "homepage": "https://gmplib.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install libgmp-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "number-theory"
+  ]
+ },
+ {
+  "id": "academic:mpfr",
+  "full_name": "academic:MPFR",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.mpfr.org/",
+  "github_url": "",
+  "description": "C library for multiple-precision floating-point computations with correct rounding.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "LGPL-3.0",
+  "topics": [
+   "multiprecision",
+   "floating-point",
+   "correct-rounding"
+  ],
+  "homepage": "https://www.mpfr.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install libmpfr-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "validated-numerics"
+  ]
+ },
+ {
+  "id": "academic:pari-gp",
+  "full_name": "academic:PARI/GP",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://pari.math.u-bordeaux.fr/",
+  "github_url": "",
+  "description": "Computer algebra system designed for fast computations in number theory: factorizations, algebraic number theory, elliptic curves, modular forms, L-functions.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "algebraic-number-theory",
+   "elliptic-curves",
+   "l-functions"
+  ],
+  "homepage": "https://pari.math.u-bordeaux.fr/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install pari-gp",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "number-theory",
+   "cas-systems"
+  ]
+ },
+ {
+  "id": "academic:gsl",
+  "full_name": "academic:GNU Scientific Library",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.gnu.org/software/gsl/",
+  "github_url": "",
+  "description": "Numerical library for C and C++: special functions, quadrature, random numbers, interpolation, FFT, linear algebra, ODEs and statistics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "numerical-library",
+   "special-functions",
+   "random-numbers"
+  ],
+  "homepage": "https://www.gnu.org/software/gsl/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install libgsl-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "special-functions",
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "academic:glpk",
+  "full_name": "academic:GLPK",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.gnu.org/software/glpk/",
+  "github_url": "",
+  "description": "GNU Linear Programming Kit: simplex and interior-point LP solvers, branch-and-cut MIP solver and the GNU MathProg modeling language.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "linear-programming",
+   "mixed-integer-programming",
+   "mathprog"
+  ],
+  "homepage": "https://www.gnu.org/software/glpk/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install glpk-utils",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip",
+   "modeling-languages"
+  ]
+ },
+ {
+  "id": "academic:octave",
+  "full_name": "academic:GNU Octave",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://octave.org/",
+  "github_url": "",
+  "description": "High-level language for numerical computations, largely MATLAB-compatible: linear algebra, ODEs, optimization, plotting.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "numerical-computing",
+   "matlab-compatible"
+  ],
+  "homepage": "https://octave.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install octave",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra",
+   "approximation-quadrature"
+  ]
+ },
+ {
+  "id": "academic:r",
+  "full_name": "academic:R",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.r-project.org/",
+  "github_url": "",
+  "description": "Language and environment for statistical computing and graphics, with over 20,000 packages on CRAN.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "R",
+  "license": "GPL-2.0",
+  "topics": [
+   "statistics",
+   "r-language",
+   "data-analysis"
+  ],
+  "homepage": "https://www.r-project.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install r-base",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ]
+ },
+ {
+  "id": "academic:nauty-traces",
+  "full_name": "academic:nauty and Traces",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://pallini.di.uniroma1.it/",
+  "github_url": "",
+  "description": "Programs for computing automorphism groups of graphs and digraphs and canonical labelings; the standard tool for graph isomorphism.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "Apache-2.0",
+  "topics": [
+   "graph-isomorphism",
+   "automorphism-group",
+   "canonical-labeling"
+  ],
+  "homepage": "https://pallini.di.uniroma1.it/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install nauty",
+  "is_peer_reviewed": true,
+  "domains": [
+   "discrete-combinatorics",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "graph-theory",
+   "group-representation"
+  ]
+ },
+ {
+  "id": "academic:plantri",
+  "full_name": "academic:plantri",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://users.cecs.anu.edu.au/~bdm/plantri/",
+  "github_url": "",
+  "description": "Generator of non-isomorphic planar triangulations, quadrangulations and other classes of planar graphs.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "planar-graphs",
+   "graph-generation",
+   "enumeration"
+  ],
+  "homepage": "https://users.cecs.anu.edu.au/~bdm/plantri/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install plantri",
+  "is_peer_reviewed": true,
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory",
+   "enumerative-combinatorics"
+  ]
+ },
+ {
+  "id": "academic:cocoa",
+  "full_name": "academic:CoCoA",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://cocoa.dima.unige.it/",
+  "github_url": "",
+  "description": "Computer algebra system for computations in commutative algebra and polynomial rings, with the CoCoALib C++ library.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "groebner-bases",
+   "commutative-algebra"
+  ],
+  "homepage": "https://cocoa.dima.unige.it/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://cocoa.dima.unige.it/cocoa/download/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "polynomial-systems",
+   "rings-commutative-homological"
+  ]
+ },
+ {
+  "id": "academic:mizar",
+  "full_name": "academic:Mizar",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://mizar.org/",
+  "github_url": "",
+  "description": "Formal language and proof checker with the Mizar Mathematical Library, one of the largest bodies of formalized mathematics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Pascal",
+  "license": "",
+  "topics": [
+   "formal-mathematics",
+   "proof-checker",
+   "mml"
+  ],
+  "homepage": "http://mizar.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from http://mizar.org/system/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants",
+   "formal-libraries"
+  ]
+ },
+ {
+  "id": "academic:isabelle",
+  "full_name": "academic:Isabelle",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://isabelle.in.tum.de/",
+  "github_url": "",
+  "description": "Generic proof assistant; Isabelle/HOL supports formalizing mathematics and verifying software with structured Isar proofs and Sledgehammer automation.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Standard ML",
+  "license": "BSD-3-Clause",
+  "topics": [
+   "higher-order-logic",
+   "isabelle-hol",
+   "interactive-theorem-proving"
+  ],
+  "homepage": "https://isabelle.in.tum.de/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://isabelle.in.tum.de/installation.html",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ]
+ },
+ {
+  "id": "academic:prover9",
+  "full_name": "academic:Prover9 and Mace4",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.cs.unm.edu/~mccune/prover9/",
+  "github_url": "",
+  "description": "Resolution/paramodulation automated theorem prover for first-order and equational logic, with the Mace4 finite model searcher.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "automated-theorem-proving",
+   "resolution",
+   "model-finder"
+  ],
+  "homepage": "https://www.cs.unm.edu/~mccune/prover9/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install prover9",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ]
+ },
+ {
+  "id": "academic:spass",
+  "full_name": "academic:SPASS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.spass-prover.org/",
+  "github_url": "",
+  "description": "Saturation-based automated theorem prover for first-order logic with equality, based on the superposition calculus.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "automated-theorem-proving",
+   "superposition",
+   "first-order-logic"
+  ],
+  "homepage": "https://www.spass-prover.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.spass-prover.org/download/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ]
+ },
+ {
+  "id": "academic:matita",
+  "full_name": "academic:Matita",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://matita.cs.unibo.it/",
+  "github_url": "",
+  "description": "Interactive theorem prover based on the Calculus of Inductive Constructions, developed at the University of Bologna.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "OCaml",
+  "license": "GPL-2.0",
+  "topics": [
+   "calculus-of-inductive-constructions",
+   "interactive-theorem-proving"
+  ],
+  "homepage": "https://matita.cs.unibo.it/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://matita.cs.unibo.it/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ]
+ },
+ {
+  "id": "academic:bertini",
+  "full_name": "academic:Bertini",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://bertini.nd.edu/",
+  "github_url": "",
+  "description": "Software for numerical algebraic geometry: solves polynomial systems by homotopy continuation and computes numerical irreducible decompositions.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "homotopy-continuation",
+   "numerical-algebraic-geometry"
+  ],
+  "homepage": "https://bertini.nd.edu/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://bertini.nd.edu/download.html",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "polynomial-systems",
+   "algebraic-geometry"
+  ]
+ },
+ {
+  "id": "academic:mumps",
+  "full_name": "academic:MUMPS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://mumps-solver.org/",
+  "github_url": "",
+  "description": "MUltifrontal Massively Parallel sparse direct Solver for large sparse linear systems.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "CeCILL-C",
+  "topics": [
+   "sparse-direct-solver",
+   "multifrontal",
+   "mpi"
+  ],
+  "homepage": "https://mumps-solver.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install libmumps-dev",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ]
+ },
+ {
+  "id": "academic:alglib",
+  "full_name": "academic:ALGLIB",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.alglib.net/",
+  "github_url": "",
+  "description": "Cross-platform numerical analysis library: interpolation, linear algebra, optimization, FFT, statistics and data analysis.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "numerical-analysis",
+   "interpolation",
+   "optimization"
+  ],
+  "homepage": "https://www.alglib.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.alglib.net/download.php",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "approximation-quadrature",
+   "nonlinear-global"
+  ]
+ },
+ {
+  "id": "academic:giac-xcas",
+  "full_name": "academic:Giac/Xcas",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html",
+  "github_url": "",
+  "description": "Fast computer algebra system (Giac library) with the Xcas interface, used widely in French mathematics education and on calculators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "computer-algebra",
+   "education"
+  ],
+  "homepage": "https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install xcas",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra",
+   "general-education"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "interactive-geometry"
+  ]
+ },
+ {
+  "id": "academic:texmacs",
+  "full_name": "academic:GNU TeXmacs",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.texmacs.org/",
+  "github_url": "",
+  "description": "Structured WYSIWYG scientific text editor with high-quality mathematical typesetting and interfaces to computer algebra systems.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "wysiwyg",
+   "typesetting",
+   "scientific-editor"
+  ],
+  "homepage": "https://www.texmacs.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install texmacs",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ]
+ },
+ {
+  "id": "academic:lyx",
+  "full_name": "academic:LyX",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.lyx.org/",
+  "github_url": "",
+  "description": "Document processor built on LaTeX with a visual mathematics editor.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "latex",
+   "document-processor",
+   "math-editor"
+  ],
+  "homepage": "https://www.lyx.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install lyx",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ]
+ },
+ {
+  "id": "academic:gfan",
+  "full_name": "academic:Gfan",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://users-math.au.dk/jensen/software/gfan/gfan.html",
+  "github_url": "",
+  "description": "Software for computing Gröbner fans and tropical varieties of polynomial ideals.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "groebner-fan",
+   "tropical-geometry"
+  ],
+  "homepage": "https://users-math.au.dk/jensen/software/gfan/gfan.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install gfan",
+  "is_peer_reviewed": true,
+  "domains": [
+   "computer-algebra",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "polynomial-systems",
+   "algebraic-geometry"
+  ]
+ },
+ {
+  "id": "academic:lrs",
+  "full_name": "academic:lrslib",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://cgm.cs.mcgill.ca/~avis/C/lrs.html",
+  "github_url": "",
+  "description": "Reverse-search vertex enumeration and convex hull program for polyhedra, with exact rational arithmetic.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "vertex-enumeration",
+   "polyhedra",
+   "reverse-search"
+  ],
+  "homepage": "https://cgm.cs.mcgill.ca/~avis/C/lrs.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install lrslib",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "convex-polytopes"
+  ]
+ },
+ {
+  "id": "academic:triangle",
+  "full_name": "academic:Triangle",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.cs.cmu.edu/~quake/triangle.html",
+  "github_url": "",
+  "description": "Two-dimensional quality mesh generator and Delaunay triangulator by J. R. Shewchuk.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "Non-Commercial",
+  "topics": [
+   "delaunay-triangulation",
+   "mesh-generation"
+  ],
+  "homepage": "https://www.cs.cmu.edu/~quake/triangle.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.cs.cmu.edu/~quake/triangle.html",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ]
+ },
+ {
+  "id": "academic:tetgen",
+  "full_name": "academic:TetGen",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://wias-berlin.de/software/tetgen/",
+  "github_url": "",
+  "description": "Quality tetrahedral mesh generator and 3D Delaunay triangulator.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "AGPL-3.0",
+  "topics": [
+   "tetrahedral-mesh",
+   "delaunay"
+  ],
+  "homepage": "https://wias-berlin.de/software/tetgen/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install tetgen",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ]
+ },
+ {
+  "id": "academic:surface-evolver",
+  "full_name": "academic:Surface Evolver",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://kenbrakke.com/evolver/evolver.html",
+  "github_url": "",
+  "description": "Interactive program for the study of surfaces shaped by surface tension and other energies, e.g. minimal surfaces.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "minimal-surfaces",
+   "surface-tension",
+   "energy-minimization"
+  ],
+  "homepage": "https://kenbrakke.com/evolver/evolver.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://kenbrakke.com/evolver/evolver.html",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry"
+  ]
+ },
+ {
+  "id": "academic:getfem",
+  "full_name": "academic:GetFEM",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://getfem.org/",
+  "github_url": "",
+  "description": "Generic finite element library in C++ with Python, Scilab and MATLAB interfaces.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "LGPL-3.0",
+  "topics": [
+   "finite-element",
+   "python-interface"
+  ],
+  "homepage": "https://getfem.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install python3-getfem",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ]
+ },
+ {
+  "id": "academic:capd",
+  "full_name": "academic:CAPD",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://capd.ii.uj.edu.pl/",
+  "github_url": "",
+  "description": "Computer Assisted Proofs in Dynamics: C++ library for rigorous numerics of ODEs and maps via interval arithmetic.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "computer-assisted-proof",
+   "interval-arithmetic"
+  ],
+  "homepage": "https://capd.ii.uj.edu.pl/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://capd.ii.uj.edu.pl/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "validated-numerics",
+   "dynamical-systems-chaos"
+  ]
+ },
+ {
+  "id": "academic:xppaut",
+  "full_name": "academic:XPPAUT",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://sites.pitt.edu/~phase/bard/bardware/xpp/xpp.html",
+  "github_url": "",
+  "description": "Tool for simulating, animating and analyzing dynamical systems, with an interface to AUTO for bifurcation analysis.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "ode",
+   "bifurcation",
+   "auto"
+  ],
+  "homepage": "https://sites.pitt.edu/~phase/bard/bardware/xpp/xpp.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install xppaut",
+  "is_peer_reviewed": true,
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation",
+   "dynamical-systems-chaos"
+  ]
+ },
+ {
+  "id": "academic:concorde",
+  "full_name": "academic:Concorde TSP Solver",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.math.uwaterloo.ca/tsp/concorde.html",
+  "github_url": "",
+  "description": "Exact solver for the symmetric traveling salesman problem by branch-and-cut; solved all TSPLIB instances.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "Academic-Free",
+  "topics": [
+   "traveling-salesman",
+   "branch-and-cut"
+  ],
+  "homepage": "https://www.math.uwaterloo.ca/tsp/concorde.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.math.uwaterloo.ca/tsp/concorde/downloads/downloads.htm",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling",
+   "lp-mip"
+  ]
+ },
+ {
+  "id": "academic:pspp",
+  "full_name": "academic:GNU PSPP",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.gnu.org/software/pspp/",
+  "github_url": "",
+  "description": "Program for statistical analysis of sampled data; a free alternative to SPSS.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "statistics",
+   "spss-alternative"
+  ],
+  "homepage": "https://www.gnu.org/software/pspp/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "sudo apt install pspp",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ]
+ },
+ {
+  "id": "academic:dataplot",
+  "full_name": "academic:NIST Dataplot",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.itl.nist.gov/div898/software/dataplot/",
+  "github_url": "",
+  "description": "NIST software system for scientific visualization, statistical analysis and non-linear modeling.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "statistics",
+   "design-of-experiments",
+   "nist"
+  ],
+  "homepage": "https://www.itl.nist.gov/div898/software/dataplot/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.itl.nist.gov/div898/software/dataplot/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing",
+   "multivariate-doe"
+  ]
+ },
+ {
+  "id": "academic:cryptool",
+  "full_name": "academic:CrypTool 2",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.cryptool.org/en/ct2/",
+  "github_url": "",
+  "description": "E-learning application for cryptography and cryptanalysis with visual programming of ciphers.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C#",
+  "license": "Apache-2.0",
+  "topics": [
+   "cryptography",
+   "education",
+   "cryptanalysis"
+  ],
+  "homepage": "https://www.cryptool.org/en/ct2/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.cryptool.org/en/ct2/downloads",
+  "is_peer_reviewed": true,
+  "domains": [
+   "coding-crypto",
+   "general-education"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "courses-problems"
+  ]
+ },
+ {
+  "id": "academic:fractint",
+  "full_name": "academic:Fractint",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.fractint.org/",
+  "github_url": "",
+  "description": "Classic freeware fractal generator for Mandelbrot, Julia and hundreds of other fractal types.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "fractals",
+   "mandelbrot",
+   "julia-sets"
+  ],
+  "homepage": "https://www.fractint.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.fractint.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "fractals-complex-dynamics",
+   "math-animation-viz"
+  ]
+ },
+ {
+  "id": "academic:oeis",
+  "full_name": "academic:OEIS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://oeis.org/",
+  "github_url": "",
+  "description": "On-Line Encyclopedia of Integer Sequences: database of over 380,000 integer sequences with formulas, programs and references.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "CC-BY-SA-4.0",
+  "topics": [
+   "integer-sequences",
+   "database",
+   "combinatorics"
+  ],
+  "homepage": "https://oeis.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "integer-sequences"
+  ]
+ },
+ {
+  "id": "academic:dlmf",
+  "full_name": "academic:NIST DLMF",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://dlmf.nist.gov/",
+  "github_url": "",
+  "description": "NIST Digital Library of Mathematical Functions: authoritative reference for special functions, successor of Abramowitz and Stegun.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "special-functions",
+   "reference",
+   "handbook"
+  ],
+  "homepage": "https://dlmf.nist.gov/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ]
+ },
+ {
+  "id": "academic:findstat",
+  "full_name": "academic:FindStat",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.findstat.org/",
+  "github_url": "",
+  "description": "Database of combinatorial statistics and maps, searchable by values, integrated with SageMath.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "",
+  "topics": [
+   "combinatorial-statistics",
+   "database",
+   "sagemath"
+  ],
+  "homepage": "https://www.findstat.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "enumerative-combinatorics"
+  ]
+ },
+ {
+  "id": "academic:knotinfo",
+  "full_name": "academic:KnotInfo",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://knotinfo.org/",
+  "github_url": "",
+  "description": "Table of knot invariants for prime knots up to 13 crossings, with the companion LinkInfo database.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "knot-invariants",
+   "database"
+  ],
+  "homepage": "https://knotinfo.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install database-knotinfo",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ]
+ },
+ {
+  "id": "academic:house-of-graphs",
+  "full_name": "academic:House of Graphs",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://houseofgraphs.org/",
+  "github_url": "",
+  "description": "Searchable database of interesting graphs and complete lists of graph classes for testing conjectures.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "graph-database",
+   "extremal-graphs"
+  ],
+  "homepage": "https://houseofgraphs.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ]
+ },
+ {
+  "id": "academic:atlas-group-reps",
+  "full_name": "academic:ATLAS of Group Representations",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://brauer.maths.qmul.ac.uk/Atlas/v3/",
+  "github_url": "",
+  "description": "Online ATLAS of Finite Group Representations: generators and representations of finite simple groups and related groups.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "finite-simple-groups",
+   "representations"
+  ],
+  "homepage": "https://brauer.maths.qmul.ac.uk/Atlas/v3/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "group-representation"
+  ]
+ },
+ {
+  "id": "academic:groupnames",
+  "full_name": "academic:GroupNames",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://people.maths.bris.ac.uk/~matyd/GroupNames/",
+  "github_url": "",
+  "description": "Database of finite groups of small order with structure descriptions, subgroup lattices and character tables.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "finite-groups",
+   "database",
+   "character-tables"
+  ],
+  "homepage": "https://people.maths.bris.ac.uk/~matyd/GroupNames/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "group-representation"
+  ]
+ },
+ {
+  "id": "academic:codetables",
+  "full_name": "academic:CodeTables.de",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.codetables.de/",
+  "github_url": "",
+  "description": "Tables of bounds on the minimum distance of linear and quantum error-correcting codes.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "linear-codes",
+   "bounds",
+   "database"
+  ],
+  "homepage": "https://www.codetables.de/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ]
+ },
+ {
+  "id": "academic:tptp",
+  "full_name": "academic:TPTP",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.tptp.org/",
+  "github_url": "",
+  "description": "Thousands of Problems for Theorem Provers: the standard problem library and infrastructure for automated theorem proving.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Prolog",
+  "license": "",
+  "topics": [
+   "automated-theorem-proving",
+   "benchmark",
+   "problem-library"
+  ],
+  "homepage": "https://www.tptp.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal",
+   "ai4math"
+  ],
+  "subcategories": [
+   "atp-smt",
+   "math-benchmarks"
+  ]
+ },
+ {
+  "id": "academic:smt-lib",
+  "full_name": "academic:SMT-LIB",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://smt-lib.org/",
+  "github_url": "",
+  "description": "International initiative providing the SMT-LIB standard language and benchmark library for satisfiability modulo theories.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "smt",
+   "benchmarks",
+   "standard"
+  ],
+  "homepage": "https://smt-lib.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ]
+ },
+ {
+  "id": "academic:miplib",
+  "full_name": "academic:MIPLIB 2017",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://miplib.zib.de/",
+  "github_url": "",
+  "description": "Mixed Integer Programming Library: the standard benchmark set of real-world MIP instances.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "mixed-integer-programming",
+   "benchmark"
+  ],
+  "homepage": "https://miplib.zib.de/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ]
+ },
+ {
+  "id": "academic:or-library",
+  "full_name": "academic:OR-Library",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://people.brunel.ac.uk/~mastjjb/jeb/info.html",
+  "github_url": "",
+  "description": "Collection of test data sets for a variety of operations research problems (scheduling, location, packing, routing).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "operations-research",
+   "benchmark"
+  ],
+  "homepage": "https://people.brunel.ac.uk/~mastjjb/jeb/info.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ]
+ },
+ {
+  "id": "academic:neos-server",
+  "full_name": "academic:NEOS Server",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://neos-server.org/",
+  "github_url": "",
+  "description": "Free internet-based service for solving numerical optimization problems with more than 60 state-of-the-art solvers.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "optimization-service",
+   "solvers"
+  ],
+  "homepage": "https://neos-server.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages",
+   "lp-mip"
+  ]
+ },
+ {
+  "id": "academic:knot-atlas",
+  "full_name": "academic:The Knot Atlas",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://katlas.org/",
+  "github_url": "",
+  "description": "Wiki-based atlas of knots and links with invariants, diagrams and the KnotTheory` Mathematica package.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "knot-tables",
+   "knot-invariants",
+   "wiki"
+  ],
+  "homepage": "https://katlas.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ]
+ },
+ {
+  "id": "academic:suitesparse-collection",
+  "full_name": "academic:SuiteSparse Matrix Collection",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://sparse.tamu.edu/",
+  "github_url": "",
+  "description": "Widely used collection of sparse matrices from real applications, for benchmarking sparse matrix algorithms.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "sparse-matrices",
+   "test-matrices",
+   "benchmark"
+  ],
+  "homepage": "https://sparse.tamu.edu/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install ssgetpy",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ]
+ },
+ {
+  "id": "academic:matrix-market",
+  "full_name": "academic:Matrix Market",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://math.nist.gov/MatrixMarket/",
+  "github_url": "",
+  "description": "NIST repository of test matrices for numerical linear algebra and origin of the Matrix Market exchange format.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "test-matrices",
+   "matrix-market-format",
+   "nist"
+  ],
+  "homepage": "https://math.nist.gov/MatrixMarket/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "dense-linear-algebra"
+  ]
+ },
+ {
+  "id": "academic:nist-strd",
+  "full_name": "academic:NIST StRD",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.itl.nist.gov/div898/strd/",
+  "github_url": "",
+  "description": "NIST Statistical Reference Datasets with certified values for assessing the numerical accuracy of statistical software.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "reference-datasets",
+   "numerical-accuracy",
+   "statistics"
+  ],
+  "homepage": "https://www.itl.nist.gov/div898/strd/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ]
+ },
+ {
+  "id": "academic:qplib",
+  "full_name": "academic:QPLIB",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://qplib.zib.de/",
+  "github_url": "",
+  "description": "Library of quadratic programming instances (continuous, binary and mixed-integer) for benchmarking QP solvers.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "quadratic-programming",
+   "benchmark"
+  ],
+  "homepage": "https://qplib.zib.de/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ]
+ },
+ {
+  "id": "academic:minlplib",
+  "full_name": "academic:MINLPLib",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.minlplib.org/",
+  "github_url": "",
+  "description": "Library of mixed-integer nonlinear programming instances with best known solutions, used to benchmark MINLP solvers.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "minlp",
+   "benchmark",
+   "global-optimization"
+  ],
+  "homepage": "https://www.minlplib.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "lp-mip"
+  ]
+ },
+ {
+  "id": "academic:isa-afp",
+  "full_name": "academic:Archive of Formal Proofs",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.isa-afp.org/",
+  "github_url": "",
+  "description": "Refereed collection of proof libraries, examples and larger scientific developments mechanically checked in Isabelle.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Isabelle",
+  "license": "BSD-3-Clause",
+  "topics": [
+   "isabelle",
+   "formal-mathematics",
+   "refereed"
+  ],
+  "homepage": "https://www.isa-afp.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ]
+ },
+ {
+  "id": "academic:kerodon",
+  "full_name": "academic:Kerodon",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://kerodon.net/",
+  "github_url": "",
+  "description": "Online resource for homotopy-coherent mathematics and infinity-category theory by Jacob Lurie.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "higher-category-theory",
+   "infinity-categories",
+   "reference"
+  ],
+  "homepage": "https://kerodon.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "category-higher-algebra"
+  ]
+ },
+ {
+  "id": "academic:project-euler",
+  "full_name": "academic:Project Euler",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://projecteuler.net/",
+  "github_url": "",
+  "description": "Series of challenging mathematical and computer programming problems.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "math-problems",
+   "programming-challenges"
+  ],
+  "homepage": "https://projecteuler.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ]
+ }
+]

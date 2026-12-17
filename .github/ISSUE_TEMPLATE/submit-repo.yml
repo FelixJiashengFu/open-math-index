@@ -1,0 +1,64 @@
+name: Submit a Math Tool / Repository
+description: Recommend an open-source mathematics tool from any of the 13 supported platforms (GitHub, GitLab/Inria, swMATH, AFP/Lean/Rocq, GAP/Macaulay2, Netlib/TOMS, PyPI/CRAN/Conda, Julia/MATLAB/Octave, Zenodo, Hugging Face, journals, SourceForge, institute websites).
+title: "[Submit] <platform/name>"
+labels: ["submission", "enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Source Platform
+      options:
+        - GitHub (github.com/owner/repo)
+        - GitLab / Codeberg / Institute Forge (gitlab.inria.fr, plmlab.math.cnrs.fr, ...)
+        - swMATH / zbMATH Open
+        - Formal Proof Archive (Isabelle AFP / Lean Reservoir / Rocq opam)
+        - CAS Package (GAP / Macaulay2)
+        - Netlib / ACM TOMS (CALGO)
+        - PyPI / Conda-Forge / CRAN / Spack / Debian
+        - JuliaHub / MATLAB File Exchange / Octave Packages
+        - Zenodo Archive
+        - Hugging Face (Model / Dataset / Space)
+        - Peer-Reviewed Journal (JOSS / ACM TOMS / MPC / JSS)
+        - SourceForge
+        - Institute Website / Standalone Code / Math Database
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Canonical URL or Repository Slug
+      description: "Example: sympy/sympy, https://gitlab.inria.fr/cado-nfs/cado-nfs, or https://pari.math.u-bordeaux.fr/"
+      placeholder: owner/repo or https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Mathematical Field
+      options:
+        - Algebra & Number Theory
+        - Computer Algebra & Symbolic Computation
+        - Geometry & Topology
+        - Analysis
+        - Differential Equations & Dynamical Systems
+        - Numerical Analysis & Scientific Computing
+        - Optimization & Operations Research
+        - Probability & Statistics
+        - Discrete Mathematics, Combinatorics & Graphs
+        - Logic & Formalized Mathematics
+        - Coding, Information & Cryptographic Mathematics
+        - Applied Mathematics & Modeling
+        - AI for Mathematics & Reasoning
+        - General Math, Education & Visualization
+    validations:
+      required: true
+  - type: input
+    id: zh_summary
+    attributes:
+      label: Optional Chinese Summary (中文简介，可选)
+      placeholder: 一句话概括该工具的核心功能与适用场景
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes (Optional)
+      placeholder: Key methods, theorems or algorithms supported, the paper it accompanies, or why it belongs in OpenMathIndex

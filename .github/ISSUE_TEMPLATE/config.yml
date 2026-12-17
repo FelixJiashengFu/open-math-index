@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live OpenMathIndex Web Atlas
+    url: https://felixjiashengfu.github.io/open-math-index/
+    about: Search the catalog of open-source mathematics tools across 13 platforms before submitting a new entry.

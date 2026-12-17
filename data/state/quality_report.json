@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-17T00:24:06Z",
+  "mode": "full",
+  "reclassified": true,
+  "total_repos": 103077,
+  "github_count": 77447,
+  "non_github_count": 25630,
+  "github_before_reclassify": 85275,
+  "github_purged_count": 2550,
+  "carried_over_non_github": 0,
+  "carried_over_purged": 0,
+  "filtered_out_count": 19590,
+  "top_reject_reasons": {
+    "registry_low_usage": 7667,
+    "owner_flood": 5278,
+    "non_github_no_math_evidence": 3541,
+    "no_math_evidence": 1476,
+    "awesome_non_math": 453,
+    "trap:cs_exercises": 225,
+    "insufficient_evidence": 186,
+    "trap:toy_calculator": 100,
+    "placeholder": 96,
+    "trap:stats_product": 57,
+    "trap:game_math": 56,
+    "trap:non_math_optimization": 47,
+    "trap:network topology": 20,
+    "trap:bitcoin": 18,
+    "trap:proof of concept": 18,
+    "trap:knowledge graph": 17,
+    "trap:coding agents": 15,
+    "trap:string interpolation": 14,
+    "trap:backtesting": 10,
+    "trap:dsa": 10,
+    "trap:data structures and algorithms": 9,
+    "trap:gamedev": 9,
+    "trap:leetcode": 9,
+    "empty_record": 8,
+    "trap:game-engine": 8
+  },
+  "top_dropped_github_samples": [
+    {
+      "full_name": "freeCodeCamp/freeCodeCamp",
+      "stars": 460329,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "FFmpeg/FFmpeg",
+      "stars": 69629,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "PDFMathTranslate/PDFMathTranslate",
+      "stars": 39088,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "FreeCodeCampChina/freecodecamp.cn",
+      "stars": 37791,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "d2l-ai/d2l-en",
+      "stars": 30198,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "openai/math",
+      "stars": 21315,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "DLR-RM/stable-baselines3",
+      "stars": 14134,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "kmario23/deep-learning-drizzle",
+      "stars": 13010,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "huseinzol05/Stock-Prediction-Models",
+      "stars": 9528,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "valeman/Awesome_Math_Books",
+      "stars": 7593,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "gorgonia/gorgonia",
+      "stars": 5926,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "teivah/algodeck",
+      "stars": 5847,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "RandyGaul/cute_headers",
+      "stars": 5115,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "BoltzmannEntropy/interviews.ai",
+      "stars": 4906,
+      "reason": "trap:cs_exercises"
+    },
+    {
+      "full_name": "graphif/project-graph",
+      "stars": 4594,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "51bodila/quant-trading-math",
+      "stars": 4041,
+      "reason": "trap:cs_exercises"
+    },
+    {
+      "full_name": "gopherdata/gophernotes",
+      "stars": 3970,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "pyvista/pyvista",
+      "stars": 3921,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "Auburn/FastNoiseLite",
+      "stars": 3619,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "idris-lang/Idris-dev",
+      "stars": 3476,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "sherxon/AlgoDS",
+      "stars": 3425,
+      "reason": "trap:cs_exercises"
+    },
+    {
+      "full_name": "fabio-rovai/open-ontologies",
+      "stars": 3249,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "iart-ai/motion-skills",
+      "stars": 3218,
+      "reason": "trap:coding agent"
+    },
+    {
+      "full_name": "DLR-RM/rl-baselines3-zoo",
+      "stars": 2921,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "google-deepmind/alphatensor",
+      "stars": 2874,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "median-research-group/LibMTL",
+      "stars": 2598,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "NVIDIA/CUDALibrarySamples",
+      "stars": 2576,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "ml874/Data-Science-Cheatsheet",
+      "stars": 2568,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "doorlessai/explainer-video",
+      "stars": 2556,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "anthropics/formal-math",
+      "stars": 2525,
+      "reason": "awesome_non_math"
+    }
+  ],
+  "hygiene": {
+    "unspecified_license_count": 53010,
+    "unspecified_license_pct": 51.43,
+    "other_language_count": 15702,
+    "other_language_pct": 15.23,
+    "malformed_homepage_count": 0,
+    "case_duplicate_licenses": 0,
+    "case_duplicate_languages": 0,
+    "unique_full_names": 103077
+  },
+  "platforms": {
+    "github": 77447,
+    "gitlab": 223,
+    "swmath": 16154,
+    "formal-libs": 750,
+    "cas-packages": 314,
+    "netlib": 583,
+    "conda-pypi": 4749,
+    "julia-matlab": 80,
+    "zenodo": 1090,
+    "huggingface": 491,
+    "journals": 0,
+    "sourceforge": 1140,
+    "academic-web": 56
+  },
+  "domains": {
+    "algebra-number-theory": 7377,
+    "computer-algebra": 4524,
+    "geometry-topology": 5744,
+    "analysis": 6758,
+    "differential-equations": 8762,
+    "numerical-analysis": 16558,
+    "optimization-or": 15999,
+    "probability-statistics": 21967,
+    "discrete-combinatorics": 7534,
+    "logic-formal": 10502,
+    "coding-crypto": 2936,
+    "applied-modeling": 13646,
+    "ai4math": 1982,
+    "general-education": 15844
+  },
+  "thinnest_subcategories": [
+    {
+      "id": "math-benchmarks",
+      "count": 228
+    },
+    {
+      "id": "math-reasoning-llm",
+      "count": 273
+    },
+    {
+      "id": "awesome-math",
+      "count": 281
+    },
+    {
+      "id": "symbolic-calculus",
+      "count": 308
+    },
+    {
+      "id": "validated-numerics",
+      "count": 362
+    },
+    {
+      "id": "bifurcation-continuation",
+      "count": 395
+    },
+    {
+      "id": "stochastic-delay-de",
+      "count": 427
+    },
+    {
+      "id": "tda",
+      "count": 442
+    },
+    {
+      "id": "ml-discovery",
+      "count": 527
+    },
+    {
+      "id": "neural-theorem-proving",
+      "count": 543
+    }
+  ],
+  "repos_json_bytes": 31346745
+}

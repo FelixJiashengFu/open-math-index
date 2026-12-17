@@ -1,0 +1,212 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from taxonomy import (  # noqa: E402
+    ARXIV_SUBCATEGORY,
+    DOMAIN_INDEX,
+    DOMAINS,
+    PLATFORMS,
+    SOURCE_BIT,
+    SOURCES,
+    SUBCATEGORY_LIST,
+    MSC_SUBCATEGORY,
+    arxiv_topic,
+    classify_repo,
+    compute_quality_and_flags,
+    days_since,
+    msc_topic,
+    normalize_platform,
+    normalize_source,
+    score_math_relevance,
+)
+
+
+def accepted(repo, signals=("topic",), **kw):
+    return score_math_relevance(repo, set(signals), **kw)[0]
+
+
+class TaxonomyContractTests(unittest.TestCase):
+    def test_fourteen_domains_sixty_nine_subfields(self):
+        self.assertEqual(len(DOMAINS), 14)
+        self.assertEqual(len(SUBCATEGORY_LIST), 69)
+        ids = [s["id"] for s in SUBCATEGORY_LIST]
+        self.assertEqual(len(ids), len(set(ids)), "subcategory ids must be unique")
+        for d in DOMAINS:
+            self.assertTrue(d["name_zh"] and d["name_en"] and d["icon"])
+
+    def test_platforms_and_sources_contract(self):
+        self.assertEqual(len(PLATFORMS), 13)
+        self.assertEqual(PLATFORMS[0]["id"], "github")
+        self.assertEqual(len(SOURCES), 28)
+        self.assertEqual(SOURCES[:8], ["topic", "readme", "org", "awesome", "joss", "crates", "npm", "seed"])
+        for i, s in enumerate(SOURCES):
+            self.assertEqual(SOURCE_BIT[s], 1 << i)
+        self.assertEqual(normalize_source("zbmath"), "swmath")
+        self.assertEqual(normalize_source("isabelle"), "afp")
+        self.assertEqual(normalize_source("coq"), "rocq")
+        self.assertEqual(normalize_source("macaulay2"), "cas")
+        self.assertEqual(normalize_source("codeberg"), "gitlab")
+        self.assertEqual(normalize_platform("github"), "github")
+        self.assertEqual(normalize_platform("afp"), "formal-libs")
+        self.assertEqual(normalize_platform("lean"), "formal-libs")
+        self.assertEqual(normalize_platform("toms"), "netlib")
+        self.assertEqual(normalize_platform("cran"), "conda-pypi")
+
+    def test_arxiv_and_msc_categories_map_to_known_subfields(self):
+        subs = {s["id"] for s in SUBCATEGORY_LIST}
+        for cat, sub in ARXIV_SUBCATEGORY.items():
+            self.assertIn(sub, subs, f"{cat} -> {sub}")
+        for code, sub in MSC_SUBCATEGORY.items():
+            self.assertIn(sub, subs, f"MSC {code} -> {sub}")
+        self.assertEqual(arxiv_topic("math.AG"), "arxiv-math-ag")
+        self.assertEqual(ARXIV_SUBCATEGORY["math.AG"], "algebraic-geometry")
+        self.assertEqual(msc_topic("11"), "msc-11")
+
+
+class RelevanceTests(unittest.TestCase):
+    def test_flagship_math_repos_accepted(self):
+        cases = [
+            {"full_name": "sympy/sympy", "description": "A computer algebra system written in pure Python",
+             "topics": ["math", "computer-algebra", "symbolic-math"], "stars": 14000},
+            {"full_name": "leanprover-community/mathlib4", "description": "The math library of Lean 4",
+             "topics": ["lean4", "mathlib"], "stars": 2500},
+            {"full_name": "cvxpy/cvxpy", "description": "A Python-embedded modeling language for convex optimization problems.",
+             "topics": ["optimization", "convex-optimization"], "stars": 5900},
+            {"full_name": "GUDHI/gudhi-devel", "description": "The GUDHI library for topological data analysis",
+             "topics": ["topological-data-analysis", "persistent-homology"], "stars": 300},
+            {"full_name": "networkx/networkx", "description": "Network Analysis in Python",
+             "topics": ["graph-theory", "complex-networks"], "stars": 16000},
+        ]
+        for repo in cases:
+            self.assertTrue(accepted(repo), repo["full_name"])
+
+    def test_zero_topic_repo_with_strong_description_accepted(self):
+        repo = {"full_name": "someone/hilbert-series", "description": "Compute Hilbert series and Groebner bases of polynomial ideals",
+                "topics": [], "stars": 3}
+        self.assertTrue(accepted(repo, ("readme",)))
+
+    def test_homonym_traps_rejected(self):
+        traps = [
+            {"full_name": "matrix-org/synapse", "description": "Matrix homeserver written in Python/Twisted",
+             "topics": ["matrix", "chat"], "stars": 12000},
+            {"full_name": "primefaces/primereact", "description": "The Most Complete React UI Component Library",
+             "topics": ["react", "ui"], "stars": 7000},
+            {"full_name": "acme/react-calculator", "description": "Simple calculator app built with React", "topics": ["calculator", "react"], "stars": 40},
+            {"full_name": "acme/leetcode", "description": "LeetCode solutions for coding interviews", "topics": ["leetcode", "interview"], "stars": 900},
+            {"full_name": "acme/seo-optimizer", "description": "WordPress SEO optimization plugin", "topics": ["seo", "optimization"], "stars": 60},
+            {"full_name": "acme/unity-vector-math", "description": "Vector math library for my Unity game", "topics": ["math", "unity", "game"], "stars": 40},
+            {"full_name": "acme/readme-stats", "description": "Dynamically generated stats for your GitHub readmes", "topics": ["statistics", "github"], "stars": 30},
+        ]
+        for repo in traps:
+            self.assertFalse(accepted(repo), repo["full_name"])
+
+    def test_curated_registry_counts_as_math_evidence(self):
+        rec = {"full_name": "gap:HAP", "platform": "cas-packages", "url": "https://gap-packages.github.io/hap",
+               "description": "GAP package - Homological Algebra Programming", "topics": ["gap-system"]}
+        self.assertTrue(accepted(rec, ("cas",)))
+
+    def test_generic_forge_project_needs_math_evidence(self):
+        rec = {"full_name": "gitlab:acme/website", "platform": "gitlab", "url": "https://gitlab.com/acme/website",
+               "description": "Company website built with Hugo", "topics": []}
+        self.assertFalse(accepted(rec, ("gitlab",)))
+
+    def test_registry_placeholders_and_unused_packages_rejected(self):
+        squat = {"full_name": "npm:ts-bign", "platform": "conda-pypi", "description": "security holding package",
+                 "topics": ["arbitrary-precision"], "stars": 5158, "downloads": 23}
+        self.assertEqual(score_math_relevance(squat, {"npm"})[2], "placeholder")
+        tutorial = {"full_name": "npm:mjk_math_example", "platform": "conda-pypi", "description": "An example of creating a package",
+                    "topics": ["math", "example"], "stars": 0, "downloads": 3}
+        self.assertFalse(score_math_relevance(tutorial, {"npm"})[0])
+        unused = {"full_name": "npm:operatormsy", "platform": "conda-pypi", "description": "math operator method add, multiply, divide",
+                  "topics": ["maths", "algebra"], "stars": 0, "downloads": 12}
+        self.assertEqual(score_math_relevance(unused, {"npm"})[2], "registry_low_usage")
+        used = {"full_name": "cargo:microfft", "platform": "conda-pypi", "description": "Embedded-friendly Fast Fourier Transforms",
+                "topics": ["fft"], "stars": 25, "downloads": 1334126}
+        self.assertTrue(score_math_relevance(used, {"crates"})[0])
+        maven = {"full_name": "maven:org.apache.commons:commons-math3", "platform": "conda-pypi", "stars": 659, "downloads": 0,
+                 "description": "The Apache Commons Math project is a library of lightweight mathematics and statistics components",
+                 "topics": ["math", "statistics"]}
+        self.assertTrue(score_math_relevance(maven, {"pypi"})[0])
+        templating = {"full_name": "go:gitlab.com/x/string-interpolation", "platform": "conda-pypi", "stars": 19,
+                      "description": "Haskell string/text/bytestring interpolation that just works", "topics": ["interpolation"]}
+        self.assertFalse(score_math_relevance(templating, {"pypi"})[0])
+
+    def test_github_low_signal_needs_a_vouching_channel(self):
+        repo = {"full_name": "someone/sieve-dynamics", "platform": "github", "stars": 0,
+                "description": "Exact dynamics of the sieve of Eratosthenes and prime gaps",
+                "topics": ["number-theory", "prime-numbers"]}
+        self.assertEqual(score_math_relevance(repo, {"topic"})[2], "low_signal")
+        self.assertEqual(score_math_relevance(repo, {"topic", "pypi"})[2], "low_signal")
+        self.assertTrue(score_math_relevance(repo, {"topic", "swmath"})[0])
+        self.assertTrue(score_math_relevance(repo, {"topic", "arxiv"})[0])
+        self.assertTrue(score_math_relevance({**repo, "stars": 2}, {"topic"})[0])
+
+    def test_exercise_collections_rejected_but_project_euler_kept(self):
+        dump = {"full_name": "someone/Competitive-Programming", "platform": "github", "stars": 40,
+                "description": "My competitive programming solutions: number theory, combinatorics and graph theory",
+                "topics": ["competitive-programming", "number-theory", "graph-theory", "combinatorics"]}
+        self.assertEqual(score_math_relevance(dump, {"topic"})[2], "trap:cs_exercises")
+        euler = {"full_name": "nayuki/Project-Euler-solutions", "platform": "github", "stars": 1960,
+                 "description": "Runnable code for solving Project Euler problems in Java, Python and Mathematica",
+                 "topics": ["project-euler", "number-theory", "competitive-programming"]}
+        self.assertTrue(score_math_relevance(euler, {"topic"})[0])
+
+
+class ClassificationTests(unittest.TestCase):
+    def test_classification_routes_to_expected_domains(self):
+        cases = [
+            ({"full_name": "sympy/sympy", "description": "A computer algebra system written in pure Python",
+              "topics": ["computer-algebra", "symbolic-math"]}, "computer-algebra"),
+            ({"full_name": "x/mcmc", "description": "Hamiltonian Monte Carlo sampler for Bayesian inference",
+              "topics": ["mcmc", "bayesian"]}, "probability-statistics"),
+            ({"full_name": "x/tda", "description": "Persistent homology for topological data analysis",
+              "topics": ["tda", "persistent-homology"]}, "geometry-topology"),
+            ({"full_name": "x/stiff", "description": "Stiff ODE solvers with adaptive step size",
+              "topics": ["ode", "differential-equations"]}, "differential-equations"),
+            ({"full_name": "x/real", "description": "Formalized real analysis in Lean 4 using Mathlib",
+              "topics": ["lean4", "mathlib"]}, "logic-formal"),
+        ]
+        for repo, want in cases:
+            primary, doms, subs, _ = classify_repo(repo, {"topic"})
+            self.assertIn(want, doms, f"{repo['full_name']}: {primary} {doms} {subs}")
+            for s in subs:
+                self.assertIn(s, {x["id"] for x in SUBCATEGORY_LIST})
+
+    def test_seed_entry_overrides_domains(self):
+        seed = {"repo": "x/y", "domains": ["coding-crypto"], "subcategories": ["coding-theory"], "note": ""}
+        primary, doms, subs, _ = classify_repo({"full_name": "x/y", "description": "tool"}, {"seed"}, seed_entry=seed)
+        self.assertEqual(primary, "coding-crypto")
+        self.assertIn("coding-theory", subs)
+
+    def test_awesome_list_flag(self):
+        _, doms, _, is_awesome = classify_repo(
+            {"full_name": "x/awesome-math", "description": "A curated list of awesome mathematics resources", "topics": ["awesome-list", "mathematics"]},
+            {"awesome"},
+        )
+        self.assertTrue(is_awesome)
+        self.assertIn(DOMAINS[DOMAIN_INDEX["general-education"]]["id"], doms)
+
+
+class QualityTests(unittest.TestCase):
+    def test_quality_bounds_archive_penalty_and_release_bonus(self):
+        base = {"full_name": "x/y", "platform": "github", "description": "Sparse linear solver", "stars": 100,
+                "license": "MIT", "release_tag": "v1.0.0", "is_archived": False}
+        q0, f0 = compute_quality_and_flags(base, 60, 10, 200, {"topic"}, False)
+        q_arch, f_arch = compute_quality_and_flags({**base, "is_archived": True}, 60, 10, 200, {"topic"}, False)
+        q_norel, _ = compute_quality_and_flags({**base, "release_tag": ""}, 60, 10, 200, {"topic"}, False)
+        self.assertTrue(1.0 <= q0 <= 100.0)
+        self.assertAlmostEqual(q0 - q_arch, 18.0)
+        self.assertAlmostEqual(q0 - q_norel, 8.0)
+        self.assertTrue(f_arch & 1)
+        self.assertFalse(f0 & 1)
+
+    def test_days_since_accepts_date_only(self):
+        self.assertGreater(days_since("2020-01-01"), 365)
+        self.assertGreaterEqual(days_since(""), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

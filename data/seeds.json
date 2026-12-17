@@ -1,0 +1,8445 @@
+[
+ {
+  "repo": "gap-system/gap",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "group-representation",
+   "cas-systems"
+  ],
+  "note": "Main development repository for GAP - Groups, Algorithms, Programming, a System for Computational Discrete Algebra"
+ },
+ {
+  "repo": "gap-packages/hap",
+  "domains": [
+   "algebra-number-theory",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "group-representation",
+   "rings-commutative-homological",
+   "topology-knots"
+  ],
+  "note": "Homological Algebra Programming"
+ },
+ {
+  "repo": "semigroups/Semigroups",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "rings-commutative-homological",
+   "group-representation"
+  ],
+  "note": "The GAP package Semigroups"
+ },
+ {
+  "repo": "digraphs/Digraphs",
+  "domains": [
+   "discrete-combinatorics",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "graph-theory",
+   "group-representation"
+  ],
+  "note": "The GAP package Digraphs"
+ },
+ {
+  "repo": "gap-packages/anupq",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "group-representation"
+  ],
+  "note": "The ANUPQ GAP package"
+ },
+ {
+  "repo": "gap-packages/polycyclic",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "group-representation"
+  ],
+  "note": "Computation with polycyclic groups"
+ },
+ {
+  "repo": "gap-packages/recog",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "group-representation"
+  ],
+  "note": "The GAP package recog to collect methods for constructive recognition"
+ },
+ {
+  "repo": "gap-packages/smallgrp",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "group-representation"
+  ],
+  "note": "The GAP Small Groups Library"
+ },
+ {
+  "repo": "gap-packages/kbmag",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "group-representation",
+   "symbolic-calculus"
+  ],
+  "note": "Knuth-Bendix on Monoids and Automatic Groups"
+ },
+ {
+  "repo": "gap-packages/qpa",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "rings-commutative-homological"
+  ],
+  "note": "GAP package for quivers and path algebras"
+ },
+ {
+  "repo": "gap-packages/guava",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "coding-theory",
+   "finite-fields-lattices"
+  ],
+  "note": "GAP package guava - computations relative to error-correcting codes"
+ },
+ {
+  "repo": "oscar-system/Oscar.jl",
+  "domains": [
+   "computer-algebra",
+   "geometry-topology",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "algebraic-geometry",
+   "group-representation",
+   "number-theory"
+  ],
+  "note": "A comprehensive open source computer algebra system for computations in algebra, geometry, and number theory."
+ },
+ {
+  "repo": "thofma/Hecke.jl",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "number-theory",
+   "cas-systems"
+  ],
+  "note": "Computational algebraic number theory"
+ },
+ {
+  "repo": "Nemocas/Nemo.jl",
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "number-theory",
+   "exact-arithmetic"
+  ],
+  "note": "Julia bindings for the FLINT number theory C library"
+ },
+ {
+  "repo": "Nemocas/AbstractAlgebra.jl",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "rings-commutative-homological",
+   "cas-systems"
+  ],
+  "note": "Generic abstract algebra functionality in pure Julia (no C dependencies)"
+ },
+ {
+  "repo": "LMFDB/lmfdb",
+  "domains": [
+   "algebra-number-theory",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "number-theory",
+   "integer-sequences"
+  ],
+  "note": "L-Functions and Modular Forms Database"
+ },
+ {
+  "repo": "flintlib/flint",
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "number-theory",
+   "polynomial-systems"
+  ],
+  "note": "FLINT (Fast Library for Number Theory)"
+ },
+ {
+  "repo": "flintlib/arb",
+  "domains": [
+   "computer-algebra",
+   "numerical-analysis",
+   "analysis"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "validated-numerics",
+   "special-functions"
+  ],
+  "note": "Arb has been merged into FLINT -- use https://github.com/flintlib/flint/ instead"
+ },
+ {
+  "repo": "flintlib/python-flint",
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "number-theory"
+  ],
+  "note": "Python bindings for Flint and Arb"
+ },
+ {
+  "repo": "flintlib/calcium",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "cas-systems"
+  ],
+  "note": "Calcium has been merged into FLINT -- use https://github.com/flintlib/flint/ instead"
+ },
+ {
+  "repo": "mpmath/mpmath",
+  "domains": [
+   "computer-algebra",
+   "analysis"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "special-functions"
+  ],
+  "note": "Python library for arbitrary-precision floating-point arithmetic"
+ },
+ {
+  "repo": "gmpy2/gmpy2",
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "number-theory"
+  ],
+  "note": "General Multi-Precision arithmetic for Python (GMP, MPIR, MPFR, MPC)"
+ },
+ {
+  "repo": "libntl/ntl",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "number-theory",
+   "finite-fields-lattices",
+   "exact-arithmetic"
+  ],
+  "note": "NTL: a C++ library for number theory, with fast arithmetic for integers, polynomials, finite fields and lattice basis reduction."
+ },
+ {
+  "repo": "fplll/fplll",
+  "domains": [
+   "algebra-number-theory",
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "finite-fields-lattices",
+   "cryptographic-math"
+  ],
+  "note": "Lattice algorithms using floating-point arithmetic"
+ },
+ {
+  "repo": "fplll/fpylll",
+  "domains": [
+   "algebra-number-theory",
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "finite-fields-lattices",
+   "cryptographic-math"
+  ],
+  "note": "A Python interface for https://github.com/fplll/fplll"
+ },
+ {
+  "repo": "malb/m4ri",
+  "domains": [
+   "algebra-number-theory",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "finite-fields-lattices",
+   "dense-linear-algebra"
+  ],
+  "note": "M4RI is a library for fast arithmetic with dense matrices over GF(2)"
+ },
+ {
+  "repo": "kimwalisch/primesieve",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ],
+  "note": "🚀 Fast prime number generator"
+ },
+ {
+  "repo": "kimwalisch/primecount",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ],
+  "note": "🚀 Fast prime counting function library"
+ },
+ {
+  "repo": "bbuhrow/yafu",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ],
+  "note": "Automated integer factorization"
+ },
+ {
+  "repo": "JohnCremona/eclib",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ],
+  "note": "The eclib package includes mwrank (for 2-descent on elliptic curves over Q) and modular symbol code used to create the elliptic curve database."
+ },
+ {
+  "repo": "JohnCremona/ecdata",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "number-theory"
+  ],
+  "note": "Data files containing the Cremona Database of all elliptic curves over Q of bounded conductor: see also http://www.lmfdb.org/EllipticCurve/Q .  For a description of how most of the data here was computed, see the ANTS 7 Proceedings at http://www.math.tu-berlin.de/~kant/ants/proceedings.html .  For a description of the algorithms used, see the book Algorithms for Modular Elliptic Curves, published by CUP in 1992 (second edition 1997) and available online here: http://www.warwick.ac.uk/staff/J.E.Cremona/book/fulltext/"
+ },
+ {
+  "repo": "sagemath/cypari2",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "number-theory",
+   "cas-systems"
+  ],
+  "note": "Python interface to the number theory library PARI/GP. Source repository for https://pypi.org/project/cypari2/"
+ },
+ {
+  "repo": "mhostetter/galois",
+  "domains": [
+   "algebra-number-theory",
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "finite-fields-lattices",
+   "coding-theory"
+  ],
+  "note": "A performant NumPy extension for Galois fields and their applications"
+ },
+ {
+  "repo": "pygae/clifford",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "finite-fields-lattices"
+  ],
+  "note": "Geometric Algebra for Python"
+ },
+ {
+  "repo": "pygae/galgebra",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "finite-fields-lattices",
+   "symbolic-calculus"
+  ],
+  "note": "Symbolic Geometric Algebra/Calculus package for SymPy :crystal_ball:"
+ },
+ {
+  "repo": "enkimute/ganja.js",
+  "domains": [
+   "algebra-number-theory",
+   "general-education"
+  ],
+  "subcategories": [
+   "finite-fields-lattices",
+   "math-animation-viz"
+  ],
+  "note": ":triangular_ruler: Javascript Geometric Algebra Generator for Javascript, c++, c#, rust, python. (with operator overloading and algebraic literals) -"
+ },
+ {
+  "repo": "moble/quaternion",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "finite-fields-lattices"
+  ],
+  "note": "Add built-in support for quaternions to numpy"
+ },
+ {
+  "repo": "AlgebraicJulia/Catlab.jl",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "category-higher-algebra"
+  ],
+  "note": "A framework for applied category theory in the Julia language"
+ },
+ {
+  "repo": "discopy/discopy",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "category-higher-algebra"
+  ],
+  "note": "The Python toolkit for computing with string diagrams."
+ },
+ {
+  "repo": "agda/agda-categories",
+  "domains": [
+   "algebra-number-theory",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "category-higher-algebra",
+   "formal-libraries"
+  ],
+  "note": "A new Categories library for Agda"
+ },
+ {
+  "repo": "homalg-project/CAP_project",
+  "domains": [
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "category-higher-algebra",
+   "rings-commutative-homological"
+  ],
+  "note": "CAP project -- Categories, Algorithms, and Programming"
+ },
+ {
+  "repo": "homalg-project/homalg_project",
+  "domains": [
+   "algebra-number-theory",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "rings-commutative-homological",
+   "cas-systems"
+  ],
+  "note": "Deposited packages of the homalg project"
+ },
+ {
+  "repo": "Macaulay2/M2",
+  "domains": [
+   "computer-algebra",
+   "geometry-topology",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "polynomial-systems",
+   "algebraic-geometry",
+   "rings-commutative-homological"
+  ],
+  "note": "The primary source code repository for Macaulay2, a system for computing in commutative algebra, algebraic geometry and related fields."
+ },
+ {
+  "repo": "Singular/Singular",
+  "domains": [
+   "computer-algebra",
+   "geometry-topology",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "polynomial-systems",
+   "algebraic-geometry",
+   "rings-commutative-homological"
+  ],
+  "note": "sources for the Singular computer algebra system"
+ },
+ {
+  "repo": "sympy/sympy",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ],
+  "note": "A computer algebra system written in pure Python"
+ },
+ {
+  "repo": "sagemath/sage",
+  "domains": [
+   "computer-algebra",
+   "algebra-number-theory",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "number-theory",
+   "enumerative-combinatorics"
+  ],
+  "note": "Main repository of SageMath"
+ },
+ {
+  "repo": "wxMaxima-developers/wxmaxima",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "A gui for the computer algebra system Maxima built with wxWidgets"
+ },
+ {
+  "repo": "fricas/fricas",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "Official repository of the FriCAS computer algebra system"
+ },
+ {
+  "repo": "Mathics3/mathics-core",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "An open-source Mathematica Kernel. This repository contains the Python modules for WL Built-in functions, variables, core primitives, e.g. Symbol, a parser to create Expressions, and an evaluator to execute them."
+ },
+ {
+  "repo": "symengine/symengine",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ],
+  "note": "SymEngine is a fast symbolic manipulation library, written in C++"
+ },
+ {
+  "repo": "JuliaSymbolics/Symbolics.jl",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ],
+  "note": "Symbolic programming for the next generation of numerical software"
+ },
+ {
+  "repo": "JuliaSymbolics/SymbolicUtils.jl",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "Symbolic expressions, rewriting and simplification"
+ },
+ {
+  "repo": "diofant/diofant",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "A Python CAS library"
+ },
+ {
+  "repo": "reduce-algebra/reduce-algebra",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "reduce-algebra: a portable general-purpose computer algebra system, automatically mirrored from https://svn.code.sf.net/p/reduce-algebra/code/. Please visit the REDUCE Homepage, https://reduce-algebra.sourceforge.io/, to report any bugs or request assistance."
+ },
+ {
+  "repo": "grzegorzmazur/yacas",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "Computer calculations made easy"
+ },
+ {
+  "repo": "kpeeters/cadabra2",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ],
+  "note": "A field-theory motivated approach to computer algebra."
+ },
+ {
+  "repo": "axkr/symja_android_library",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": ":coffee: Symja -  computer algebra language & symbolic math library. A collection of popular algorithms implemented in pure Java."
+ },
+ {
+  "repo": "josdejong/mathjs",
+  "domains": [
+   "general-education",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "general-math",
+   "symbolic-calculus"
+  ],
+  "note": "An extensive math library for JavaScript and Node.js"
+ },
+ {
+  "repo": "jiggzson/nerdamer",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ],
+  "note": "a symbolic math expression evaluator for javascript"
+ },
+ {
+  "repo": "sympy/sympy_gamma",
+  "domains": [
+   "computer-algebra",
+   "general-education"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "interactive-geometry"
+  ],
+  "note": "A SymPy version of WolframAlpha."
+ },
+ {
+  "repo": "WolframResearch/WolframLanguageForJupyter",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "Wolfram Language kernel for Jupyter notebooks"
+ },
+ {
+  "repo": "WolframResearch/WolframClientForPython",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems"
+  ],
+  "note": "Call Wolfram Language functions from Python"
+ },
+ {
+  "repo": "sagemathinc/cocalc",
+  "domains": [
+   "general-education",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "interactive-geometry",
+   "cas-systems"
+  ],
+  "note": "(moved to https://github.com/sagemathinc/cocalc-ai) CoCalc: Collaborative Calculation in the Cloud"
+ },
+ {
+  "repo": "egraphs-good/egg",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "egg is a flexible, high-performance e-graph library"
+ },
+ {
+  "repo": "mathnet/mathnet-symbolics",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus",
+   "cas-systems"
+  ],
+  "note": "Math.NET Symbolics"
+ },
+ {
+  "repo": "RuleBasedIntegration/Rubi",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "Rubi for Mathematica"
+ },
+ {
+  "repo": "form-dev/form",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "cas-systems",
+   "symbolic-calculus"
+  ],
+  "note": "The FORM project for symbolic manipulation of very big expressions"
+ },
+ {
+  "repo": "symforce-org/symforce",
+  "domains": [
+   "computer-algebra",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "symbolic-calculus",
+   "nonlinear-global"
+  ],
+  "note": "Fast symbolic computation, code generation, and nonlinear optimization for robotics"
+ },
+ {
+  "repo": "JuliaHomotopyContinuation/HomotopyContinuation.jl",
+  "domains": [
+   "computer-algebra",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "polynomial-systems",
+   "algebraic-geometry"
+  ],
+  "note": "A Julia package for solving systems of polynomials via homotopy continuation."
+ },
+ {
+  "repo": "algebraic-solving/msolve",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "Library for Polynomial System Solving through Algebraic Methods"
+ },
+ {
+  "repo": "janverschelde/PHCpack",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "The primary source code repository for PHCpack, a software package to solve polynomial systems with homotopy continuation methods."
+ },
+ {
+  "repo": "bertiniteam/b2",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "Bertini 2:  The redevelopment of Bertini in C++ and Python."
+ },
+ {
+  "repo": "sumiya11/Groebner.jl",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "Groebner bases in (almost) pure Julia"
+ },
+ {
+  "repo": "JuliaAlgebra/MultivariatePolynomials.jl",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "Multivariate polynomials interface"
+ },
+ {
+  "repo": "jump-dev/SumOfSquares.jl",
+  "domains": [
+   "computer-algebra",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "polynomial-systems",
+   "convex-conic"
+  ],
+  "note": "Sum of Squares Programming for Julia"
+ },
+ {
+  "repo": "wangjie212/TSSOS",
+  "domains": [
+   "computer-algebra",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "polynomial-systems",
+   "convex-conic"
+  ],
+  "note": "A sparse polynomial optimization tool based on the moment-SOS hierarchy."
+ },
+ {
+  "repo": "robol/MPSolve",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "Multiprecision Polynomial Solver"
+ },
+ {
+  "repo": "JuliaMath/Polynomials.jl",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "polynomial-systems"
+  ],
+  "note": "Polynomial manipulations in Julia"
+ },
+ {
+  "repo": "silentmatt/expr-eval",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "Mathematical expression evaluator in JavaScript"
+ },
+ {
+  "repo": "ArashPartow/exprtk",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "C++ Mathematical Expression Parsing And Evaluation Library   https://www.partow.net/programming/exprtk/index.html"
+ },
+ {
+  "repo": "beltoforion/muparser",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "muparser is a fast math parser library for C/C++ with (optional) OpenMP support."
+ },
+ {
+  "repo": "codeplea/tinyexpr",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "tiny recursive descent expression parser, compiler, and evaluation engine for math expressions"
+ },
+ {
+  "repo": "mkauers/ore_algebra",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "symbolic-calculus"
+  ],
+  "note": "SageMath package for computations with Ore operators: linear differential and recurrence operators, D-finite functions and creative telescoping."
+ },
+ {
+  "repo": "MikeMcl/bignumber.js",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "A JavaScript library for arbitrary-precision decimal and non-decimal arithmetic"
+ },
+ {
+  "repo": "MikeMcl/decimal.js",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "An arbitrary-precision Decimal type for JavaScript"
+ },
+ {
+  "repo": "MikeMcl/big.js",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "A small, fast JavaScript library for arbitrary-precision decimal arithmetic."
+ },
+ {
+  "repo": "peterolson/BigInteger.js",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "An arbitrary length integer library for Javascript"
+ },
+ {
+  "repo": "rust-num/num-bigint",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "Big integer types for Rust"
+ },
+ {
+  "repo": "rust-num/num",
+  "domains": [
+   "computer-algebra",
+   "general-education"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "general-math"
+  ],
+  "note": "A collection of numeric types and traits for Rust."
+ },
+ {
+  "repo": "shopspring/decimal",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "Arbitrary-precision fixed-point decimal numbers in Go"
+ },
+ {
+  "repo": "boostorg/multiprecision",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "Boost.Multiprecision"
+ },
+ {
+  "repo": "rawify/Fraction.js",
+  "domains": [
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "exact-arithmetic"
+  ],
+  "note": "The RAW rational numbers library written in JavaScript"
+ },
+ {
+  "repo": "stillwater-sc/universal",
+  "domains": [
+   "computer-algebra",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "exact-arithmetic",
+   "validated-numerics"
+  ],
+  "note": "Large collection of number systems providing custom arithmetic for mixed-precision algorithm development and optimization for AI, Machine Learning, Computer Vision, Signal Processing, CAE, EDA, control, optimization, estimation, and approximation."
+ },
+ {
+  "repo": "CGAL/cgal",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry",
+   "convex-polytopes"
+  ],
+  "note": "The public CGAL repository, see the README below"
+ },
+ {
+  "repo": "libgeos/geos",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Geometry Engine, Open Source"
+ },
+ {
+  "repo": "shapely/shapely",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Manipulation and analysis of geometric objects"
+ },
+ {
+  "repo": "AngusJohnson/Clipper2",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Polygon Clipping, Offsetting & Triangulation in  C++, C# and Delphi"
+ },
+ {
+  "repo": "mapbox/delaunator",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "An incredibly fast JavaScript library for Delaunay triangulation of 2D points"
+ },
+ {
+  "repo": "mapbox/earcut",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "The fastest and smallest JavaScript polygon triangulation library for your WebGL apps"
+ },
+ {
+  "repo": "BrunoLevy/geogram",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry",
+   "differential-geometry"
+  ],
+  "note": "a programming library with geometric algorithms"
+ },
+ {
+  "repo": "libigl/libigl",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "computational-geometry"
+  ],
+  "note": "Simple MPL-2.0-licensed C++ geometry processing library."
+ },
+ {
+  "repo": "nmwsharp/geometry-central",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry"
+  ],
+  "note": "Applied 3D geometry in C++, with a focus on surface meshes."
+ },
+ {
+  "repo": "nmwsharp/polyscope",
+  "domains": [
+   "geometry-topology",
+   "general-education"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "math-animation-viz"
+  ],
+  "note": "A C++ & Python viewer for 3D data like meshes and point clouds"
+ },
+ {
+  "repo": "pmp-library/pmp-library",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "computational-geometry"
+  ],
+  "note": "The Polygon Mesh Processing Library"
+ },
+ {
+  "repo": "qhull/qhull",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry",
+   "convex-polytopes"
+  ],
+  "note": "Qhull development for www.qhull.org -- Qhull 2020.2 (8.1-alpha1) at https://github.com/qhull/qhull/wiki"
+ },
+ {
+  "repo": "PyMesh/PyMesh",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Geometry Processing Library for Python"
+ },
+ {
+  "repo": "nschloe/meshio",
+  "domains": [
+   "geometry-topology",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "computational-geometry",
+   "pde-methods"
+  ],
+  "note": ":spider_web: input/output for many mesh formats"
+ },
+ {
+  "repo": "drufat/triangle",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Python bindings to the triangle library"
+ },
+ {
+  "repo": "jhasse/poly2tri",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "2D constrained Delaunay triangulation library"
+ },
+ {
+  "repo": "gorhill/Javascript-Voronoi",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "A Javascript implementation of Fortune's algorithm to compute Voronoi cells"
+ },
+ {
+  "repo": "d3/d3-delaunay",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Compute the Voronoi diagram of a set of two-dimensional points."
+ },
+ {
+  "repo": "elalish/manifold",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "computational-geometry"
+  ],
+  "note": "Geometry library for topological robustness"
+ },
+ {
+  "repo": "mourner/robust-predicates",
+  "domains": [
+   "geometry-topology",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "computational-geometry",
+   "validated-numerics"
+  ],
+  "note": "Fast robust predicates for computational geometry in JavaScript"
+ },
+ {
+  "repo": "JuliaPolyhedra/Polyhedra.jl",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "convex-polytopes"
+  ],
+  "note": "Polyhedral Computation Interface"
+ },
+ {
+  "repo": "geomstats/geomstats",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry"
+  ],
+  "note": "Computations and statistics on manifolds with geometric structures."
+ },
+ {
+  "repo": "pymanopt/pymanopt",
+  "domains": [
+   "geometry-topology",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "nonlinear-global"
+  ],
+  "note": "Python toolbox for optimization on Riemannian manifolds with support for automatic differentiation"
+ },
+ {
+  "repo": "NicolasBoumal/manopt",
+  "domains": [
+   "geometry-topology",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "nonlinear-global"
+  ],
+  "note": "Manopt, a Matlab toolbox for optimization on manifolds"
+ },
+ {
+  "repo": "geoopt/geoopt",
+  "domains": [
+   "geometry-topology",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "nonlinear-global"
+  ],
+  "note": "Riemannian Adaptive Optimization Methods with pytorch optim"
+ },
+ {
+  "repo": "JuliaManifolds/Manifolds.jl",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry"
+  ],
+  "note": "Manifolds.jl provides a library of manifolds aiming for an easy-to-use and fast implementation."
+ },
+ {
+  "repo": "JuliaManifolds/Manopt.jl",
+  "domains": [
+   "geometry-topology",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "nonlinear-global"
+  ],
+  "note": "🏔️Optimization on Riemannian Manifolds in Julia"
+ },
+ {
+  "repo": "sagemanifolds/SageManifolds",
+  "domains": [
+   "geometry-topology",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "differential-geometry",
+   "symbolic-calculus"
+  ],
+  "note": "Jupyter notebooks and documentation for SageManifolds"
+ },
+ {
+  "repo": "lezcano/geotorch",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "differential-geometry"
+  ],
+  "note": "Constrained optimization toolkit for PyTorch"
+ },
+ {
+  "repo": "polymake/polymake",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "convex-polytopes",
+   "algebraic-geometry"
+  ],
+  "note": "Read-only mirror (squashed) of the polymake project for convex geometry. For more information please visit"
+ },
+ {
+  "repo": "Normaliz/Normaliz",
+  "domains": [
+   "geometry-topology",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "convex-polytopes",
+   "rings-commutative-homological"
+  ],
+  "note": "Normaliz is an open source tool for computations in affine monoids, vector configurations, lattice polytopes, and rational cones."
+ },
+ {
+  "repo": "latte-int/latte",
+  "domains": [
+   "geometry-topology",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "convex-polytopes",
+   "enumerative-combinatorics"
+  ],
+  "note": "LattE integrale, software for counting lattice points and integration over convex polytopes"
+ },
+ {
+  "repo": "4ti2/4ti2",
+  "domains": [
+   "geometry-topology",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "convex-polytopes",
+   "rings-commutative-homological"
+  ],
+  "note": "A software package for algebraic, geometric and combinatorial problems on linear spaces. By R. Hemmecke, R. Hemmecke, M. Köppe, P. Malkin, M. Walter"
+ },
+ {
+  "repo": "cddlib/cddlib",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "convex-polytopes"
+  ],
+  "note": "An efficient implementation of the Double Description Method"
+ },
+ {
+  "repo": "antiprism/antiprism",
+  "domains": [
+   "geometry-topology",
+   "general-education"
+  ],
+  "subcategories": [
+   "convex-polytopes",
+   "math-animation-viz"
+  ],
+  "note": "Antiprism: Polyhedron Modelling"
+ },
+ {
+  "repo": "isohedral/tactile-js",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "convex-polytopes"
+  ],
+  "note": "A Javascript library for representing, manipulating, and drawing periodic tilings of the plane."
+ },
+ {
+  "repo": "3-manifolds/SnapPy",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ],
+  "note": "SnapPy is a package for studying the topology and geometry of 3-manifolds, with a focus on hyperbolic structures. It is based on the SnapPea kernel written by Jeff Weeks."
+ },
+ {
+  "repo": "regina-normal/regina",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ],
+  "note": "The main source code for Regina"
+ },
+ {
+  "repo": "gheber/kenzo",
+  "domains": [
+   "geometry-topology",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "topology-knots",
+   "rings-commutative-homological"
+  ],
+  "note": "A repackaged version of the Kenzo program by Francis Sergeraert and collaborators."
+ },
+ {
+  "repo": "soehms/database_knotinfo",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ],
+  "note": "Complete contents of the KnotInfo and LinkInfo databases in CSV format"
+ },
+ {
+  "repo": "SPOCKnots/pyknotid",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ],
+  "note": "A Python package for analysing knots and links, in space-curves or from standard topological notations"
+ },
+ {
+  "repo": "MarkCBell/flipper",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots"
+  ],
+  "note": "Program for computing with mapping classes and measured laminations on punctured surfaces via ideal triangulations and flips."
+ },
+ {
+  "repo": "shaunharker/CHomP",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "topology-knots",
+   "tda"
+  ],
+  "note": "CHomP -- Computation Homology Project software"
+ },
+ {
+  "repo": "GUDHI/gudhi-devel",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda",
+   "computational-geometry"
+  ],
+  "note": "The GUDHI library is a generic open source C++ library, with a Python interface, for Topological Data Analysis (TDA) and Higher Dimensional Geometry Understanding."
+ },
+ {
+  "repo": "scikit-tda/ripser.py",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "A Lean Persistent Homology Library for Python"
+ },
+ {
+  "repo": "Ripser/ripser",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Ripser: efficient computation of Vietoris–Rips persistence barcodes"
+ },
+ {
+  "repo": "scikit-tda/kepler-mapper",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Kepler Mapper: A flexible Python implementation of the Mapper algorithm."
+ },
+ {
+  "repo": "scikit-tda/persim",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Distances and representations of persistence diagrams"
+ },
+ {
+  "repo": "giotto-ai/giotto-tda",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "A high-performance topological machine learning toolbox in Python maintained by Giotto, a Swiss AI research lab."
+ },
+ {
+  "repo": "mrzv/dionysus",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Library for computing persistent homology"
+ },
+ {
+  "repo": "topology-tool-kit/ttk",
+  "domains": [
+   "geometry-topology",
+   "general-education"
+  ],
+  "subcategories": [
+   "tda",
+   "math-animation-viz"
+  ],
+  "note": "TTK - Topological Data Analysis and Visualization - Source Code"
+ },
+ {
+  "repo": "appliedtopology/javaplex",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Persistent Homology and Topological Data Analysis Library"
+ },
+ {
+  "repo": "blazs/phat",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Persistent Homology Algorithm Toolbox (PHAT)."
+ },
+ {
+  "repo": "mtsch/Ripserer.jl",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Flexible and efficient persistent homology computation."
+ },
+ {
+  "repo": "simonzhang00/ripser-plusplus",
+  "domains": [
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "tda"
+  ],
+  "note": "Ripser++: GPU-accelerated computation of Vietoris–Rips persistence barcodes"
+ },
+ {
+  "repo": "nschloe/cplot",
+  "domains": [
+   "analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "real-complex-analysis",
+   "math-animation-viz"
+  ],
+  "note": ":rainbow: Plot complex functions"
+ },
+ {
+  "repo": "tobydriscoll/sc-toolbox",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "real-complex-analysis"
+  ],
+  "note": "Schwarz-Christoffel Toolbox for conformal mapping"
+ },
+ {
+  "repo": "FFTW/fftw3",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "DO NOT CHECK OUT THESE FILES FROM GITHUB UNLESS YOU KNOW WHAT YOU ARE DOING. (See below.)"
+ },
+ {
+  "repo": "PyWavelets/pywt",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "PyWavelets - Wavelet Transforms in Python"
+ },
+ {
+  "repo": "flatironinstitute/finufft",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "Non-uniform fast Fourier transform library of types 1,2,3 in dimensions 1,2,3 on the CPU or GPU"
+ },
+ {
+  "repo": "mreineck/pocketfft",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "Fork of https://gitlab.mpcdf.mpg.de/mtr/pocketfft to simplify external contributions"
+ },
+ {
+  "repo": "JuliaMath/FFTW.jl",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "Julia bindings to the FFTW library for fast Fourier transforms"
+ },
+ {
+  "repo": "JuliaMath/NFFT.jl",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "Julia implementation of the Non-equidistant Fast Fourier Transform (NFFT)"
+ },
+ {
+  "repo": "ltfat/ltfat",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "Official development repository of the Large Time Frequency Analysis Toolbox"
+ },
+ {
+  "repo": "SHTOOLS/SHTOOLS",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets",
+   "special-functions"
+  ],
+  "note": "SHTOOLS - Spherical Harmonic Tools"
+ },
+ {
+  "repo": "mborgerding/kissfft",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "a Fast Fourier Transform (FFT) library that tries to Keep it Simple, Stupid"
+ },
+ {
+  "repo": "DTolm/VkFFT",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "harmonic-wavelets"
+  ],
+  "note": "Vulkan/CUDA/HIP/OpenCL/Level Zero/Metal Fast Fourier Transform library"
+ },
+ {
+  "repo": "JuliaMath/SpecialFunctions.jl",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ],
+  "note": "Special mathematical functions in Julia"
+ },
+ {
+  "repo": "boostorg/math",
+  "domains": [
+   "analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "special-functions",
+   "general-math"
+  ],
+  "note": "Boost.org math module"
+ },
+ {
+  "repo": "JuliaMath/HypergeometricFunctions.jl",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ],
+  "note": "A Julia package for calculating hypergeometric functions"
+ },
+ {
+  "repo": "JuliaMath/Bessels.jl",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions"
+  ],
+  "note": "Bessel functions for real arguments and orders"
+ },
+ {
+  "repo": "JuliaApproximation/FastTransforms.jl",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "special-functions",
+   "harmonic-wavelets"
+  ],
+  "note": ":rocket: Julia package for orthogonal polynomial transforms :snowboarder:"
+ },
+ {
+  "repo": "xaos-project/XaoS",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "fractals-complex-dynamics"
+  ],
+  "note": "Real-time interactive fractal zoomer"
+ },
+ {
+  "repo": "HackerPoet/Chaos-Equations",
+  "domains": [
+   "differential-equations",
+   "general-education"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos",
+   "math-animation-viz"
+  ],
+  "note": "Simple mathematical art"
+ },
+ {
+  "repo": "mfeemster/fractorium",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "fractals-complex-dynamics"
+  ],
+  "note": "A Qt-based fractal flame editor and animator with GPU rendering support via OpenCL."
+ },
+ {
+  "repo": "thargor6/JWildfire",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "fractals-complex-dynamics"
+  ],
+  "note": "JWildfire - powerful, flexible and user-friendly fractal flame editor"
+ },
+ {
+  "repo": "buddhi1980/mandelbulber2",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "fractals-complex-dynamics"
+  ],
+  "note": "Official repository for Mandelbulber v2"
+ },
+ {
+  "repo": "Syntopia/Fragmentarium",
+  "domains": [
+   "analysis"
+  ],
+  "subcategories": [
+   "fractals-complex-dynamics"
+  ],
+  "note": "Fragmentarium is a cross-platform application for exploring pixel based graphics on the GPU."
+ },
+ {
+  "repo": "SciML/DifferentialEquations.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers",
+   "pde-methods",
+   "stochastic-delay-de"
+  ],
+  "note": "Multi-language suite for high-performance solvers of differential equations and scientific machine learning (SciML) components. Ordinary differential equations (ODEs), stochastic differential equations (SDEs), delay differential equations (DDEs), differential-algebraic equations (DAEs), and more in Julia."
+ },
+ {
+  "repo": "SciML/OrdinaryDiffEq.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers"
+  ],
+  "note": "High performance ordinary differential equation (ODE) and differential-algebraic equation (DAE) solvers, including neural ordinary differential equations (neural ODEs) and scientific machine learning (SciML)"
+ },
+ {
+  "repo": "llnl/sundials",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers"
+  ],
+  "note": "Official development repository for SUNDIALS - a SUite of Nonlinear and DIfferential/ALgebraic equation Solvers. Pull requests are welcome for bug fixes and minor changes."
+ },
+ {
+  "repo": "patrick-kidger/diffrax",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers",
+   "stochastic-delay-de"
+  ],
+  "note": "Numerical differential equation solvers in JAX. Autodifferentiable and GPU-capable. https://docs.kidger.site/diffrax/"
+ },
+ {
+  "repo": "headmyshoulder/odeint-v2",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers"
+  ],
+  "note": "odeint - solving ordinary differential equations in c++ v2"
+ },
+ {
+  "repo": "SciML/ModelingToolkit.jl",
+  "domains": [
+   "differential-equations",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "ode-solvers",
+   "math-modeling"
+  ],
+  "note": "An acausal modeling framework for automatically parallelized scientific machine learning (SciML) in Julia. A computer algebra system for integrated symbolics for physics-informed machine learning and automated transformations of differential equations"
+ },
+ {
+  "repo": "modelon-community/Assimulo",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ode-solvers"
+  ],
+  "note": "Assimulo is a simulation package for solving ordinary differential equations."
+ },
+ {
+  "repo": "FEniCS/dolfinx",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Next generation FEniCS problem solving environment for solving finite element problems"
+ },
+ {
+  "repo": "firedrakeproject/firedrake",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Firedrake is an automated system for the portable solution of partial differential equations using the finite element method (FEM)"
+ },
+ {
+  "repo": "dealii/dealii",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "The development repository for the deal.II finite element library"
+ },
+ {
+  "repo": "mfem/mfem",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Lightweight, general, scalable C++ library for finite element methods"
+ },
+ {
+  "repo": "NGSolve/ngsolve",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Netgen/NGSolve is a high performance multiphysics finite element software. It is widely used to analyze models from solid mechanics, fluid dynamics and electromagnetics. Due to its flexible Python interface new physical equations and solution algorithms can be implemented easily."
+ },
+ {
+  "repo": "NGSolve/netgen",
+  "domains": [
+   "differential-equations",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "pde-methods",
+   "computational-geometry"
+  ],
+  "note": "Netgen: automatic 2D and 3D tetrahedral mesh generator with CAD (OpenCascade) geometry support, part of NGSolve."
+ },
+ {
+  "repo": "FreeFem/FreeFem-sources",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "FreeFEM source code"
+ },
+ {
+  "repo": "DedalusProject/dedalus",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "A flexible framework for solving PDEs with modern spectral methods."
+ },
+ {
+  "repo": "sfepy/sfepy",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Main SfePy repository"
+ },
+ {
+  "repo": "kinnala/scikit-fem",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Simple finite element assemblers"
+ },
+ {
+  "repo": "gridap/Gridap.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Grid-based approximation of partial differential equations in Julia"
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Trixi.jl: Adaptive high-order numerical simulations of conservation laws in Julia"
+ },
+ {
+  "repo": "libMesh/libmesh",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "libMesh github repository"
+ },
+ {
+  "repo": "idaholab/moose",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Multiphysics Object Oriented Simulation Environment: A robust, modern, extendable, finite element/finite volume framework that excels at creating complex multiphysics simulations."
+ },
+ {
+  "repo": "petsc/petsc",
+  "domains": [
+   "numerical-analysis",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "pde-methods"
+  ],
+  "note": "Mirror of https://gitlab.com/petsc/petsc"
+ },
+ {
+  "repo": "spectralDNS/shenfun",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "High performance computational platform in Python for the spectral Galerkin method"
+ },
+ {
+  "repo": "bempp/bempp-cl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "A fast Python based just-in-time compiling boundary element library"
+ },
+ {
+  "repo": "zwicker-group/py-pde",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Python package for solving partial differential equations using finite differences."
+ },
+ {
+  "repo": "SciML/MethodOfLines.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Automatic Finite Difference PDE solving with Julia SciML"
+ },
+ {
+  "repo": "devitocodes/devito",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "DSL and compiler framework for automated finite-differences and stencil computation"
+ },
+ {
+  "repo": "feelpp/feelpp",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": ":gem: Feel++: Finite Element Embedded Language and Library in C++"
+ },
+ {
+  "repo": "oomph-lib/oomph-lib",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "An object-oriented, open-source finite-element library for the simulation of multi-physics problems"
+ },
+ {
+  "repo": "clawpack/clawpack",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Package for solving hyperbolic systems of partial differential equations"
+ },
+ {
+  "repo": "Ferrite-FEM/Ferrite.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "pde-methods"
+  ],
+  "note": "Finite element toolbox for Julia"
+ },
+ {
+  "repo": "JuliaDynamics/DynamicalSystems.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos"
+  ],
+  "note": "Award winning software library for nonlinear dynamics and nonlinear timeseries analysis"
+ },
+ {
+  "repo": "JuliaDynamics/ChaosTools.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos"
+  ],
+  "note": "Tools for the exploration of chaos and nonlinear dynamics"
+ },
+ {
+  "repo": "PyDMD/PyDMD",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos"
+  ],
+  "note": "Python Dynamic Mode Decomposition"
+ },
+ {
+  "repo": "CSchoel/nolds",
+  "domains": [
+   "differential-equations",
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos",
+   "information-theory"
+  ],
+  "note": "Nonlinear measures for dynamical systems (based on one-dimensional time series)"
+ },
+ {
+  "repo": "gboeing/pynamical",
+  "domains": [
+   "differential-equations",
+   "general-education"
+  ],
+  "subcategories": [
+   "dynamical-systems-chaos",
+   "math-animation-viz"
+  ],
+  "note": "Model, simulate, and visualize discrete nonlinear dynamical systems, chaos, and fractals"
+ },
+ {
+  "repo": "bifurcationkit/BifurcationKit.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation"
+  ],
+  "note": "A Julia package to perform Bifurcation Analysis"
+ },
+ {
+  "repo": "auto-07p/auto-07p",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation"
+  ],
+  "note": "AUTO is a publicly available software for continuation and bifurcation problems in ordinary differential equations originally written in 1980 and widely used in the dynamical systems community."
+ },
+ {
+  "repo": "robclewley/pydstool",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation",
+   "dynamical-systems-chaos"
+  ],
+  "note": "PyDSTool main development repo"
+ },
+ {
+  "repo": "DDE-BifTool/DDE-Biftool",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "bifurcation-continuation",
+   "stochastic-delay-de"
+  ],
+  "note": "DDE-BIFTOOL is a set of routines for performing numerical bifurcation analysis of delay-differential equations, running in MATLAB or GNU Octave"
+ },
+ {
+  "repo": "SciML/StochasticDiffEq.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "stochastic-delay-de"
+  ],
+  "note": "Solvers for stochastic differential equations which connect with the scientific machine learning (SciML) ecosystem"
+ },
+ {
+  "repo": "SciML/DelayDiffEq.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "stochastic-delay-de"
+  ],
+  "note": "Delay differential equation (DDE) solvers in Julia for the SciML scientific machine learning ecosystem. Covers neutral and retarded delay differential equations, and differential-algebraic equations."
+ },
+ {
+  "repo": "google-research/torchsde",
+  "domains": [
+   "differential-equations",
+   "ai4math"
+  ],
+  "subcategories": [
+   "stochastic-delay-de",
+   "neural-numerics"
+  ],
+  "note": "Differentiable SDE solvers with GPU support and efficient sensitivity analysis."
+ },
+ {
+  "repo": "mattja/sdeint",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "stochastic-delay-de"
+  ],
+  "note": "Numerical integration of Ito or Stratonovich SDEs"
+ },
+ {
+  "repo": "neurophysik/jitcdde",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "stochastic-delay-de"
+  ],
+  "note": "Just-in-time compilation for delay differential equations"
+ },
+ {
+  "repo": "SciFracX/FractionalDiffEq.jl",
+  "domains": [
+   "differential-equations"
+  ],
+  "subcategories": [
+   "stochastic-delay-de"
+  ],
+  "note": "Solve Fractional Differential Equations using high performance numerical methods"
+ },
+ {
+  "repo": "Reference-LAPACK/lapack",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "LAPACK development repository"
+ },
+ {
+  "repo": "OpenMathLib/OpenBLAS",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "OpenBLAS is an optimized BLAS library based on GotoBLAS2 1.13 BSD version."
+ },
+ {
+  "repo": "flame/blis",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "BLAS-like Library Instantiation Software Framework"
+ },
+ {
+  "repo": "flame/libflame",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "High-performance object-based library for DLA computations"
+ },
+ {
+  "repo": "icl-utk-edu/slate",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "SLATE is a distributed, GPU-accelerated, dense linear algebra library targetting current and upcoming high-performance computing (HPC) systems. It is developed as part of the U.S. Department of Energy Exascale Computing Project (ECP)."
+ },
+ {
+  "repo": "icl-utk-edu/magma",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "MAGMA: Matrix Algebra on GPU and Multicore Architectures, dense linear algebra (LAPACK-style) for heterogeneous systems."
+ },
+ {
+  "repo": "Reference-ScaLAPACK/scalapack",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "ScaLAPACK development repository"
+ },
+ {
+  "repo": "elemental/Elemental",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "Distributed-memory, arbitrary-precision, dense and sparse-direct linear algebra, conic optimization, and lattice reduction"
+ },
+ {
+  "repo": "xtensor-stack/xtensor",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays",
+   "dense-linear-algebra"
+  ],
+  "note": "C++ tensors with broadcasting and lazy computing"
+ },
+ {
+  "repo": "dimforge/nalgebra",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "Linear algebra library for Rust."
+ },
+ {
+  "repo": "gonum/gonum",
+  "domains": [
+   "numerical-analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "dense-linear-algebra",
+   "general-math"
+  ],
+  "note": "Gonum is a set of numeric libraries for the Go programming language. It contains libraries for matrices, statistics, optimization, and more"
+ },
+ {
+  "repo": "mathnet/mathnet-numerics",
+  "domains": [
+   "numerical-analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "dense-linear-algebra",
+   "general-math"
+  ],
+  "note": "Math.NET Numerics"
+ },
+ {
+  "repo": "recp/cglm",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "📽 Highly Optimized 2D / 3D Graphics Math (glm) for C"
+ },
+ {
+  "repo": "HandmadeMath/HandmadeMath",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "A simple math library for games and computer graphics. Compatible with both C and C++. Public domain and easy to modify."
+ },
+ {
+  "repo": "datenwolf/linmath.h",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "a lean linear math library, aimed at graphics programming. Supports vec3, vec4, mat4x4 and quaternions"
+ },
+ {
+  "repo": "lessthanoptimal/ejml",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "dense-linear-algebra"
+  ],
+  "note": "A fast and easy to use linear algebra library written in Java for dense, sparse, real, and complex matrices."
+ },
+ {
+  "repo": "numpy/numpy",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays",
+   "dense-linear-algebra"
+  ],
+  "note": "The fundamental package for scientific computing with Python."
+ },
+ {
+  "repo": "scipy/scipy",
+  "domains": [
+   "general-education",
+   "numerical-analysis",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "general-math",
+   "approximation-quadrature",
+   "nonlinear-global"
+  ],
+  "note": "SciPy library main repository"
+ },
+ {
+  "repo": "DrTimothyAldenDavis/SuiteSparse",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "The official SuiteSparse library: a suite of sparse matrix algorithms authored or co-authored by Tim Davis, Texas A&M University."
+ },
+ {
+  "repo": "DrTimothyAldenDavis/GraphBLAS",
+  "domains": [
+   "numerical-analysis",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "graph-theory"
+  ],
+  "note": "SuiteSparse:GraphBLAS: graph algorithms in the language of linear algebra.  For production: (default) STABLE branch.  Code development: ask me for the right branch before submitting a PR. video intro: https://youtu.be/Tj5y6d7FegI"
+ },
+ {
+  "repo": "xiaoyeli/superlu",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Supernodal sparse direct solver.  https://portal.nersc.gov/project/sparse/superlu/"
+ },
+ {
+  "repo": "hypre-space/hypre",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Parallel solvers for sparse linear systems featuring multigrid methods."
+ },
+ {
+  "repo": "trilinos/Trilinos",
+  "domains": [
+   "numerical-analysis",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "pde-methods"
+  ],
+  "note": "Primary repository for the Trilinos Project"
+ },
+ {
+  "repo": "pyamg/pyamg",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Algebraic Multigrid Solvers in Python"
+ },
+ {
+  "repo": "ddemidov/amgcl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "C++ library for solving large sparse linear systems with algebraic multigrid method"
+ },
+ {
+  "repo": "ginkgo-project/ginkgo",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Numerical linear algebra software package"
+ },
+ {
+  "repo": "opencollab/arpack-ng",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Collection of Fortran77 subroutines designed to solve large scale eigenvalue problems."
+ },
+ {
+  "repo": "primme/primme",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "PReconditioned Iterative MultiMethod Eigensolver for solving symmetric/Hermitian eigenvalue problems and singular value problems"
+ },
+ {
+  "repo": "KarypisLab/METIS",
+  "domains": [
+   "numerical-analysis",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sparse-iterative",
+   "graph-theory"
+  ],
+  "note": "METIS - Serial Graph Partitioning and Fill-reducing Matrix Ordering"
+ },
+ {
+  "repo": "JuliaLinearAlgebra/IterativeSolvers.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Iterative algorithms for solving linear systems, eigensystems, and singular value problems"
+ },
+ {
+  "repo": "JuliaLinearAlgebra/AlgebraicMultigrid.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Algebraic Multigrid in Julia"
+ },
+ {
+  "repo": "JuliaSmoothOptimizers/Krylov.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "A Julia Basket of Hand-Picked Krylov Methods"
+ },
+ {
+  "repo": "pghysels/STRUMPACK",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "sparse-iterative"
+  ],
+  "note": "Structured Matrix Package (LBNL)"
+ },
+ {
+  "repo": "tensor-compiler/taco",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays",
+   "sparse-iterative"
+  ],
+  "note": "The Tensor Algebra Compiler (taco) computes sparse tensor expressions on CPUs and GPUs"
+ },
+ {
+  "repo": "chebfun/chebfun",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Chebfun:  numerical computing with functions."
+ },
+ {
+  "repo": "JuliaApproximation/ApproxFun.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Julia package for function approximation"
+ },
+ {
+  "repo": "JuliaMath/QuadGK.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "adaptive 1d numerical Gauss–Kronrod integration in Julia"
+ },
+ {
+  "repo": "JuliaMath/Interpolations.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Fast, continuous interpolation of discrete datasets in Julia"
+ },
+ {
+  "repo": "stevengj/cubature",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "multi-dimensional adaptive integration (cubature) in C"
+ },
+ {
+  "repo": "JuliaApproximation/FastGaussQuadrature.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Julia package for Gaussian quadrature"
+ },
+ {
+  "repo": "msteinbeck/tinyspline",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "ANSI C library for NURBS, B-Splines, and Bézier curves with interfaces for C++, C#, D, Go, Java, Javascript, Lua, Octave, PHP, Python, R, and Ruby."
+ },
+ {
+  "repo": "treverhines/RBF",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Python package containing the tools necessary for radial basis function (RBF) applications"
+ },
+ {
+  "repo": "chebpy/chebpy",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "A Python implementation of Chebfun"
+ },
+ {
+  "repo": "JuliaNLSolvers/NLsolve.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Julia solvers for systems of nonlinear equations and mixed complementarity problems"
+ },
+ {
+  "repo": "JuliaMath/Roots.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Root finding functions for Julia"
+ },
+ {
+  "repo": "SciML/NonlinearSolve.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "High-performance and differentiation-enabled nonlinear solvers (Newton methods), bracketed rootfinding (bisection, Falsi), with sparsity and Newton-Krylov support."
+ },
+ {
+  "repo": "jacobwilliams/bspline-fortran",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "Multidimensional B-Spline Interpolation of Data on a Regular Grid"
+ },
+ {
+  "repo": "SGpp/SGpp",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "SG⁺⁺ – the numerical library for Sparse Grids in all their variants."
+ },
+ {
+  "repo": "ORNL/TASMANIAN",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "approximation-quadrature"
+  ],
+  "note": "The Toolkit for Adaptive Stochastic Modeling and Non-Intrusive ApproximatioN"
+ },
+ {
+  "repo": "ampl/gsl",
+  "domains": [
+   "general-education",
+   "analysis"
+  ],
+  "subcategories": [
+   "general-math",
+   "special-functions"
+  ],
+  "note": "GNU Scientific Library with CMake build support and AMPL bindings"
+ },
+ {
+  "repo": "jax-ml/jax",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "Composable transformations of Python+NumPy programs: differentiate, vectorize, JIT to GPU/TPU, and more"
+ },
+ {
+  "repo": "HIPS/autograd",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "Efficiently computes derivatives of Python and NumPy code."
+ },
+ {
+  "repo": "karpathy/micrograd",
+  "domains": [
+   "numerical-analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "autodiff-arrays",
+   "courses-problems"
+  ],
+  "note": "A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API"
+ },
+ {
+  "repo": "EnzymeAD/Enzyme",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "High-performance automatic differentiation of LLVM and MLIR."
+ },
+ {
+  "repo": "FluxML/Zygote.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "21st century AD"
+ },
+ {
+  "repo": "JuliaDiff/ForwardDiff.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "Forward Mode Automatic Differentiation for Julia"
+ },
+ {
+  "repo": "JuliaDiff/ChainRules.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "forward and reverse mode automatic differentiation primitives for Julia Base + StdLibs"
+ },
+ {
+  "repo": "coin-or/CppAD",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "A C++ Algorithmic Differentiation Package: Home Page"
+ },
+ {
+  "repo": "coin-or/ADOL-C",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "A Package for Automatic Differentiation of Algorithms Written in C/C++"
+ },
+ {
+  "repo": "tensorly/tensorly",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "TensorLy: Tensor Learning in Python."
+ },
+ {
+  "repo": "dgasmith/opt_einsum",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "⚡️Optimizing einsum functions in NumPy, Tensorflow, Dask, and more with contraction order optimization."
+ },
+ {
+  "repo": "cupy/cupy",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "NumPy & SciPy for GPU"
+ },
+ {
+  "repo": "autodiff/autodiff",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "automatic differentiation made easier for C++"
+ },
+ {
+  "repo": "SciCompKL/CoDiPack",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "autodiff-arrays"
+  ],
+  "note": "Fast gradient evaluation in C++ based on Expression Templates."
+ },
+ {
+  "repo": "JuliaIntervals/IntervalArithmetic.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "Library for validated numerics using interval arithmetic"
+ },
+ {
+  "repo": "JuliaIntervals/TaylorModels.jl",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "Rigorous function approximation using Taylor models in Julia"
+ },
+ {
+  "repo": "herbie-fp/herbie",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "Optimize floating-point expressions for accuracy"
+ },
+ {
+  "repo": "FPBench/FPBench",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "A standard for floating point accuracy benchmarks"
+ },
+ {
+  "repo": "ulfjack/ryu",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "Converts floating point numbers to decimal strings"
+ },
+ {
+  "repo": "jk-jeon/dragonbox",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "Reference implementation of Dragonbox in C++"
+ },
+ {
+  "repo": "mskashi/kv",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "kv - a C++ Library for Verified Numerical Computation"
+ },
+ {
+  "repo": "evanw/float-toy",
+  "domains": [
+   "numerical-analysis",
+   "general-education"
+  ],
+  "subcategories": [
+   "validated-numerics",
+   "math-animation-viz"
+  ],
+  "note": "Use this to build intuition for the IEEE floating-point format"
+ },
+ {
+  "repo": "ucb-bar/berkeley-softfloat-3",
+  "domains": [
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "validated-numerics"
+  ],
+  "note": "SoftFloat release 3"
+ },
+ {
+  "repo": "ERGO-Code/HiGHS",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "Linear optimization software"
+ },
+ {
+  "repo": "scipopt/scip",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip",
+   "nonlinear-global"
+  ],
+  "note": "SCIP - Solving Constraint Integer Programs"
+ },
+ {
+  "repo": "scipopt/PySCIPOpt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip",
+   "modeling-languages"
+  ],
+  "note": "Python interface for the SCIP Optimization Suite"
+ },
+ {
+  "repo": "scipopt/soplex",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "Sequential object-oriented simPlex"
+ },
+ {
+  "repo": "coin-or/Cbc",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "COIN-OR Branch-and-Cut solver"
+ },
+ {
+  "repo": "coin-or/Clp",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "COIN-OR Linear Programming Solver"
+ },
+ {
+  "repo": "coin-or/Cgl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "Cut Generator Library"
+ },
+ {
+  "repo": "coin-or/python-mip",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip",
+   "modeling-languages"
+  ],
+  "note": "Python-MIP: collection of Python tools for the modeling and solution of Mixed-Integer Linear programs"
+ },
+ {
+  "repo": "coin-or/SYMPHONY",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "SYMPHONY is an open-source solver, callable library, and development framework for mixed-integer linear programs (MILPs) written in C with a number of unique features"
+ },
+ {
+  "repo": "google/or-tools",
+  "domains": [
+   "optimization-or",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling",
+   "lp-mip",
+   "sat-constraint"
+  ],
+  "note": "Google's Operations Research tools:"
+ },
+ {
+  "repo": "Gurobi/modeling-examples",
+  "domains": [
+   "optimization-or",
+   "general-education"
+  ],
+  "subcategories": [
+   "lp-mip",
+   "courses-problems"
+  ],
+  "note": "Gurobi modeling examples"
+ },
+ {
+  "repo": "NVIDIA/cuopt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip",
+   "combinatorial-scheduling"
+  ],
+  "note": "GPU accelerated decision optimization"
+ },
+ {
+  "repo": "jinwen-yang/cuPDLP.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "GPU-based first-order solver for linear programming."
+ },
+ {
+  "repo": "atoptima/Coluna.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "lp-mip"
+  ],
+  "note": "Branch-and-Price-and-Cut in Julia"
+ },
+ {
+  "repo": "cvxpy/cvxpy",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic",
+   "modeling-languages"
+  ],
+  "note": "A Python-embedded modeling language for convex optimization problems."
+ },
+ {
+  "repo": "cvxpy/cvxpylayers",
+  "domains": [
+   "optimization-or",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "convex-conic",
+   "autodiff-arrays"
+  ],
+  "note": "Differentiable convex optimization layers"
+ },
+ {
+  "repo": "cvxgrp/scs",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "Splitting Conic Solver"
+ },
+ {
+  "repo": "osqp/osqp",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "The Operator Splitting QP Solver"
+ },
+ {
+  "repo": "oxfordcontrol/Clarabel.rs",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "Clarabel.rs: Interior-point solver for convex conic optimisation problems in Rust."
+ },
+ {
+  "repo": "oxfordcontrol/COSMO.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "COSMO: Accelerated ADMM-based solver for convex conic optimisation problems (LP, QP, SOCP, SDP, ExpCP, PowCP). Automatic chordal decomposition of sparse semidefinite programs."
+ },
+ {
+  "repo": "embotech/ecos",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "A lightweight conic solver for second-order cone programming."
+ },
+ {
+  "repo": "cvxopt/cvxopt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "CVXOPT -- Python Software for Convex Optimization"
+ },
+ {
+  "repo": "jump-dev/Convex.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic",
+   "modeling-languages"
+  ],
+  "note": "A Julia package for disciplined convex programming"
+ },
+ {
+  "repo": "cvxr/CVX",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "A MATLAB system for disciplined convex programming"
+ },
+ {
+  "repo": "qpsolvers/qpsolvers",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "Quadratic programming solvers in Python with a unified API"
+ },
+ {
+  "repo": "sqlp/sedumi",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "SeDuMi: A linear/quadratic/semidefinite solver for Matlab and Octave"
+ },
+ {
+  "repo": "sqlp/sdpt3",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "SDPT3: MATLAB/Octave software for semidefinite-quadratic-linear programming"
+ },
+ {
+  "repo": "jump-dev/Hypatia.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "interior point solver for general convex conic optimization problems"
+ },
+ {
+  "repo": "Simple-Robotics/proxsuite",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "The Advanced Proximal Optimization Toolbox"
+ },
+ {
+  "repo": "PREDICT-EPFL/piqp",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "A Proximal Interior Point Quadratic Programming solver"
+ },
+ {
+  "repo": "JuliaFirstOrder/ProximalOperators.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "convex-conic"
+  ],
+  "note": "Proximal operators for nonsmooth optimization in Julia"
+ },
+ {
+  "repo": "PythonOT/POT",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "POT : Python Optimal Transport"
+ },
+ {
+  "repo": "ott-jax/ott",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Optimal transport tools implemented with the JAX framework, to solve large scale matching problems of any flavor."
+ },
+ {
+  "repo": "jeanfeydy/geomloss",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Geometric loss functions between point clouds, images and volumes"
+ },
+ {
+  "repo": "coin-or/Ipopt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "COIN-OR Interior Point Optimizer IPOPT"
+ },
+ {
+  "repo": "stevengj/nlopt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "library for nonlinear optimization, wrapping many algorithms for global and local, constrained or unconstrained, optimization"
+ },
+ {
+  "repo": "JuliaNLSolvers/Optim.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Optimization functions for Julia"
+ },
+ {
+  "repo": "ceres-solver/ceres-solver",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "A large scale non-linear optimization library"
+ },
+ {
+  "repo": "casadi/casadi",
+  "domains": [
+   "optimization-or",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "control-systems",
+   "modeling-languages"
+  ],
+  "note": "CasADi is a symbolic framework for numeric optimization implementing automatic differentiation in forward and reverse modes on sparse matrix-valued computational graphs. It supports self-contained C-code generation and interfaces state-of-the-art codes such as SUNDIALS, IPOPT etc. It can be used from C++, Python, Matlab/Octave, Julia or Javascript"
+ },
+ {
+  "repo": "lanl-ansi/Alpine.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "lp-mip"
+  ],
+  "note": "A Julia/JuMP-based Global Optimization Solver for Non-convex Programs"
+ },
+ {
+  "repo": "coin-or/Couenne",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Convex Over and Under Envelopes for Nonlinear Estimation"
+ },
+ {
+  "repo": "coin-or/Bonmin",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "lp-mip"
+  ],
+  "note": "Basic Open-source Nonlinear Mixed INteger programming"
+ },
+ {
+  "repo": "SciML/Optimization.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Mathematical Optimization in Julia. Local, global, gradient-based and derivative-free. Linear, Quadratic, Convex, Mixed-Integer, and Nonlinear Optimization in one simple, fast, and differentiable interface."
+ },
+ {
+  "repo": "bayesian-optimization/BayesianOptimization",
+  "domains": [
+   "optimization-or",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "bayesian-mcmc"
+  ],
+  "note": "A Python implementation of global optimization with gaussian processes."
+ },
+ {
+  "repo": "meta-pytorch/botorch",
+  "domains": [
+   "optimization-or",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "nonlinear-global",
+   "bayesian-mcmc"
+  ],
+  "note": "Bayesian optimization in PyTorch"
+ },
+ {
+  "repo": "scikit-optimize/scikit-optimize",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Sequential model-based optimization with a  `scipy.optimize` interface"
+ },
+ {
+  "repo": "chokkan/liblbfgs",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "libLBFGS: a library of Limited-memory Broyden-Fletcher-Goldfarb-Shanno (L-BFGS)"
+ },
+ {
+  "repo": "yixuan/LBFGSpp",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "A header-only C++ library for L-BFGS and L-BFGS-B algorithms"
+ },
+ {
+  "repo": "facebookresearch/nevergrad",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics",
+   "nonlinear-global"
+  ],
+  "note": "A Python toolbox for performing gradient-free optimization"
+ },
+ {
+  "repo": "optuna/optuna",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics",
+   "nonlinear-global"
+  ],
+  "note": "A hyperparameter optimization framework"
+ },
+ {
+  "repo": "hyperopt/hyperopt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Distributed Asynchronous Hyperparameter Optimization in Python"
+ },
+ {
+  "repo": "numericalalgorithmsgroup/pybobyqa",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Python-based Derivative-Free Optimization with Bound Constraints"
+ },
+ {
+  "repo": "libprima/prima",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "PRIMA is a package for solving general nonlinear optimization problems without using derivatives. It provides the reference implementation for Powell's derivative-free optimization methods, i.e., COBYLA, UOBYQA, NEWUOA, BOBYQA, and LINCOA. PRIMA means Reference Implementation for Powell's methods with Modernization and Amelioration,  P for Powell."
+ },
+ {
+  "repo": "Stefan-Endres/shgo",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "nonlinear-global"
+  ],
+  "note": "Simplicial Homology Global Optimization"
+ },
+ {
+  "repo": "DEAP/deap",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Distributed Evolutionary Algorithms in Python"
+ },
+ {
+  "repo": "the-dual-space/pymoo",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "NSGA2, NSGA3, R-NSGA3, MOEAD, Genetic Algorithms (GA), Differential Evolution (DE), CMAES, PSO"
+ },
+ {
+  "repo": "CMA-ES/pycma",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Python implementation of CMA-ES"
+ },
+ {
+  "repo": "CyberAgentAILab/cmaes",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Python library for CMA Evolution Strategy."
+ },
+ {
+  "repo": "jMetal/jMetalPy",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A framework for single/multi-objective optimization with metaheuristics"
+ },
+ {
+  "repo": "jMetal/jMetal",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "jMetal: a framework for multi-objective optimization with metaheuristics"
+ },
+ {
+  "repo": "MOEAFramework/MOEAFramework",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A Free and Open Source Java Framework for Multiobjective Optimization"
+ },
+ {
+  "repo": "BIMK/PlatEMO",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Evolutionary multi-objective optimization platform"
+ },
+ {
+  "repo": "esa/pagmo2",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A C++ platform to perform parallel computations of optimisation tasks (global and local) via the asynchronous generalized island model."
+ },
+ {
+  "repo": "esa/pygmo2",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A Python platform to perform parallel computations of optimisation tasks (global and local) via the asynchronous generalized island model."
+ },
+ {
+  "repo": "Project-Platypus/Platypus",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A Free and Open Source Python Library for Multiobjective Optimization"
+ },
+ {
+  "repo": "thieu1995/mealpy",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A Collection Of The State-of-the-art Metaheuristic Algorithms In Python (Metaheuristic/Optimizer/Nature-inspired/Biology)"
+ },
+ {
+  "repo": "ljvmiranda921/pyswarms",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "A research toolkit for particle swarm optimization in Python"
+ },
+ {
+  "repo": "guofei9987/scikit-opt",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics",
+   "combinatorial-scheduling"
+  ],
+  "note": "Genetic Algorithm, Particle Swarm Optimization, Simulated Annealing, Ant Colony Optimization Algorithm,Immune Algorithm, Artificial Fish Swarm Algorithm, Differential Evolution and TSP(Traveling salesman)"
+ },
+ {
+  "repo": "ahmedfgad/GeneticAlgorithmPython",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Source code of PyGAD, a Python 3 library for building the genetic algorithm and training machine learning algorithms (Keras & PyTorch)."
+ },
+ {
+  "repo": "nnaisense/evotorch",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Advanced evolutionary computation library built directly on top of PyTorch, created at NNAISENSE."
+ },
+ {
+  "repo": "RobertTLange/evosax",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Evolution Strategies in JAX 🦎"
+ },
+ {
+  "repo": "aarongarrett/inspyred",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "Python library for bio-inspired computational intelligence"
+ },
+ {
+  "repo": "nojhan/paradiseo",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "An evolutionary computation framework to (automatically) build fast parallel stochastic optimization solvers"
+ },
+ {
+  "repo": "heal-research/HeuristicLab",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "metaheuristics"
+  ],
+  "note": "HeuristicLab - An environment for heuristic and evolutionary optimization"
+ },
+ {
+  "repo": "jump-dev/JuMP.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages",
+   "lp-mip"
+  ],
+  "note": "Modeling language for Mathematical Optimization (linear, mixed-integer, conic, semidefinite, nonlinear)"
+ },
+ {
+  "repo": "jump-dev/MathOptInterface.jl",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages"
+  ],
+  "note": "A data structure for mathematical optimization problems"
+ },
+ {
+  "repo": "Pyomo/pyomo",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages"
+  ],
+  "note": "An object-oriented algebraic modeling language in Python for structured optimization problems."
+ },
+ {
+  "repo": "coin-or/pulp",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages",
+   "lp-mip"
+  ],
+  "note": "A python Linear Programming API"
+ },
+ {
+  "repo": "MiniZinc/libminizinc",
+  "domains": [
+   "optimization-or",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "modeling-languages",
+   "sat-constraint"
+  ],
+  "note": "The MiniZinc compiler"
+ },
+ {
+  "repo": "PyPSA/linopy",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages"
+  ],
+  "note": "Linear optimization with N-D labeled arrays in Python"
+ },
+ {
+  "repo": "BYU-PRISM/GEKKO",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages",
+   "nonlinear-global"
+  ],
+  "note": "GEKKO Python for Machine Learning and Dynamic Optimization"
+ },
+ {
+  "repo": "ampl/amplpy",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages"
+  ],
+  "note": "Python API for AMPL"
+ },
+ {
+  "repo": "GAMS-dev/gamspy",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages"
+  ],
+  "note": "Fast algebraic modeling and mathematical optimization in Python"
+ },
+ {
+  "repo": "IBMDecisionOptimization/docplex",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "modeling-languages"
+  ],
+  "note": "IBM Decision Optimization Modeling for Python"
+ },
+ {
+  "repo": "kiegroup/optaplanner",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "Midstream of https://github.com/apache/incubator-kie-optaplanner"
+ },
+ {
+  "repo": "TimefoldAI/timefold-solver",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "The open source Solver AI for Java and Kotlin to optimize scheduling and routing. Solve the vehicle routing problem, employee rostering, task assignment, maintenance scheduling and other planning problems."
+ },
+ {
+  "repo": "PyVRP/PyVRP",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "Open-source, state-of-the-art vehicle routing problem solver in an easy-to-use Python package."
+ },
+ {
+  "repo": "vidalt/HGS-CVRP",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "Modern implementation of the hybrid genetic search (HGS) algorithm specialized to the capacitated vehicle routing problem (CVRP). This code also includes an additional neighborhood called SWAP*."
+ },
+ {
+  "repo": "VROOM-Project/vroom",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "Vehicle Routing Open-source Optimization Machine"
+ },
+ {
+  "repo": "graphhopper/jsprit",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "jsprit is a java based, open source toolkit for solving rich vehicle routing problems"
+ },
+ {
+  "repo": "fillipe-gsm/python-tsp",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "Library to solve Traveling Salesperson Problems with pure Python code"
+ },
+ {
+  "repo": "PyJobShop/PyJobShop",
+  "domains": [
+   "optimization-or"
+  ],
+  "subcategories": [
+   "combinatorial-scheduling"
+  ],
+  "note": "Solve production scheduling problems with constraint programming in Python."
+ },
+ {
+  "repo": "KaHIP/KaHIP",
+  "domains": [
+   "discrete-combinatorics",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "graph-theory",
+   "combinatorial-scheduling"
+  ],
+  "note": "KaHIP -- HIGH Quality Partitioning."
+ },
+ {
+  "repo": "kahypar/kahypar",
+  "domains": [
+   "discrete-combinatorics",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "graph-theory",
+   "combinatorial-scheduling"
+  ],
+  "note": "KaHyPar (Karlsruhe Hypergraph Partitioning) is a multilevel hypergraph partitioning framework providing direct k-way and recursive bisection based partitioning algorithms that compute solutions of very high quality."
+ },
+ {
+  "repo": "statsmodels/statsmodels",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing",
+   "time-series"
+  ],
+  "note": "Statsmodels: statistical modeling and econometrics in Python"
+ },
+ {
+  "repo": "JuliaStats/StatsBase.jl",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Basic statistics for Julia"
+ },
+ {
+  "repo": "JuliaStats/GLM.jl",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Generalized linear models in Julia"
+ },
+ {
+  "repo": "JuliaStats/MixedModels.jl",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "A Julia package for fitting (statistical) mixed-effects models"
+ },
+ {
+  "repo": "lme4/lme4",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Mixed-effects models in R using S4 classes and methods with RcppEigen"
+ },
+ {
+  "repo": "raphaelvallat/pingouin",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Statistical package in Python based on Pandas"
+ },
+ {
+  "repo": "easystats/easystats",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": ":milky_way: The R easystats-project"
+ },
+ {
+  "repo": "jasp-stats/jasp-desktop",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing",
+   "bayesian-mcmc"
+  ],
+  "note": "JASP aims to be a complete statistical package for both Bayesian and Frequentist statistical methods, that is easy to use and familiar to users of SPSS"
+ },
+ {
+  "repo": "jamovi/jamovi",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "jamovi - open software to bridge the gap between researcher and statistician"
+ },
+ {
+  "repo": "wch/r-source",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Read-only mirror of R source code from https://svn.r-project.org/R/, updated hourly. See the build instructions on the wiki page."
+ },
+ {
+  "repo": "py-why/dowhy",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "DoWhy is a Python library for causal inference that supports explicit modeling and testing of causal assumptions. DoWhy is based on a unified language for causal inference, combining causal graphical models and potential outcomes frameworks."
+ },
+ {
+  "repo": "bashtage/linearmodels",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Additional linear models including instrumental variable and panel data models that are missing from statsmodels."
+ },
+ {
+  "repo": "maximtrp/scikit-posthocs",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "Multiple Pairwise Comparisons (Post Hoc) Tests in Python"
+ },
+ {
+  "repo": "scikit-learn-contrib/MAPIE",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "statistical-computing"
+  ],
+  "note": "A scikit-learn-compatible library for estimating prediction intervals and controlling risks, based on conformal predictions."
+ },
+ {
+  "repo": "stan-dev/stan",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Stan development repository. The master branch contains the current release. The develop branch contains the latest stable development.  See the Developer Process Wiki for details."
+ },
+ {
+  "repo": "stan-dev/cmdstanpy",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "CmdStanPy is a lightweight interface to Stan for Python users which provides the necessary objects and functions to compile a Stan program and fit the model to data using CmdStan."
+ },
+ {
+  "repo": "stan-dev/rstan",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "RStan, the R interface to Stan"
+ },
+ {
+  "repo": "paul-buerkner/brms",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "brms R package for Bayesian generalized multivariate non-linear multilevel models using Stan"
+ },
+ {
+  "repo": "pymc-devs/pymc",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Bayesian Modeling and Probabilistic Programming in Python"
+ },
+ {
+  "repo": "pyro-ppl/pyro",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Deep universal probabilistic programming with Python and PyTorch"
+ },
+ {
+  "repo": "pyro-ppl/numpyro",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Probabilistic programming with NumPy powered by JAX for autograd and JIT compilation to GPU/TPU/CPU."
+ },
+ {
+  "repo": "TuringLang/Turing.jl",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Bayesian inference with probabilistic programming."
+ },
+ {
+  "repo": "arviz-devs/arviz",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Exploratory analysis of Bayesian models with Python"
+ },
+ {
+  "repo": "blackjax-devs/blackjax",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "BlackJAX is a Bayesian Inference library designed for ease of use, speed and modularity."
+ },
+ {
+  "repo": "dfm/emcee",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "The Python ensemble sampling toolkit for affine-invariant MCMC"
+ },
+ {
+  "repo": "joshspeagle/dynesty",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Dynamic Nested Sampling package for computing Bayesian posteriors and evidences"
+ },
+ {
+  "repo": "nimble-dev/nimble",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "The base NIMBLE package for R"
+ },
+ {
+  "repo": "tensorflow/probability",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc",
+   "distributions-rng"
+  ],
+  "note": "Probabilistic reasoning and statistical analysis in TensorFlow"
+ },
+ {
+  "repo": "cornellius-gp/gpytorch",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "A highly efficient implementation of Gaussian Processes in PyTorch"
+ },
+ {
+  "repo": "GPflow/GPflow",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Gaussian processes in TensorFlow"
+ },
+ {
+  "repo": "SheffieldML/GPy",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "Gaussian processes framework in python"
+ },
+ {
+  "repo": "bambinos/bambi",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "BAyesian Model-Building Interface (Bambi) in Python."
+ },
+ {
+  "repo": "sbi-dev/sbi",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "sbi is a Python package for simulation-based inference, designed to meet the needs of both researchers and practitioners. Whether you need fine-grained control or an easy-to-use interface, sbi has you covered."
+ },
+ {
+  "repo": "probcomp/Gen.jl",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "bayesian-mcmc"
+  ],
+  "note": "A general-purpose probabilistic programming system with programmable inference"
+ },
+ {
+  "repo": "probml/pml-book",
+  "domains": [
+   "probability-statistics",
+   "general-education"
+  ],
+  "subcategories": [
+   "bayesian-mcmc",
+   "courses-problems"
+  ],
+  "note": "\"Probabilistic Machine Learning\" - a book series by Kevin Murphy"
+ },
+ {
+  "repo": "CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers",
+  "domains": [
+   "probability-statistics",
+   "general-education"
+  ],
+  "subcategories": [
+   "bayesian-mcmc",
+   "courses-problems"
+  ],
+  "note": "aka \"Bayesian Methods for Hackers\": An introduction to Bayesian methods + probabilistic programming with a computation/understanding-first, mathematics-second point of view. All in pure Python ;)"
+ },
+ {
+  "repo": "rmcelreath/rethinking",
+  "domains": [
+   "probability-statistics",
+   "general-education"
+  ],
+  "subcategories": [
+   "bayesian-mcmc",
+   "courses-problems"
+  ],
+  "note": "Statistical Rethinking course and book package"
+ },
+ {
+  "repo": "crflynn/stochastic",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "stochastic-processes"
+  ],
+  "note": "Generate realizations of stochastic processes in python."
+ },
+ {
+  "repo": "hmmlearn/hmmlearn",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "stochastic-processes",
+   "time-series"
+  ],
+  "note": "Hidden Markov Models in Python, with scikit-learn like API"
+ },
+ {
+  "repo": "jmschrei/pomegranate",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "stochastic-processes",
+   "distributions-rng"
+  ],
+  "note": "Fast, flexible and easy to use probabilistic modelling in Python."
+ },
+ {
+  "repo": "StochSS/GillesPy2",
+  "domains": [
+   "probability-statistics",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "stochastic-processes",
+   "math-biology"
+  ],
+  "note": "Modeling toolkit for biochemical simulation"
+ },
+ {
+  "repo": "QuantEcon/QuantEcon.py",
+  "domains": [
+   "probability-statistics",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "stochastic-processes",
+   "financial-math",
+   "game-theory"
+  ],
+  "note": "A community based Python library for quantitative economics"
+ },
+ {
+  "repo": "TommasoBelluzzo/PyDTMC",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "stochastic-processes"
+  ],
+  "note": "Python library for analyzing, simulating, and visualizing discrete-time Markov chains and hidden Markov models."
+ },
+ {
+  "repo": "CiwPython/Ciw",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "stochastic-processes"
+  ],
+  "note": "Ciw is a simulation library for open queueing networks."
+ },
+ {
+  "repo": "alkaline-ml/pmdarima",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series"
+  ],
+  "note": "A statistical library designed to fill the void in Python's time series analysis capabilities, including the equivalent of R's auto.arima function."
+ },
+ {
+  "repo": "bashtage/arch",
+  "domains": [
+   "probability-statistics",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "time-series",
+   "financial-math"
+  ],
+  "note": "ARCH models in Python"
+ },
+ {
+  "repo": "Nixtla/statsforecast",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series"
+  ],
+  "note": "Lightning ⚡️ fast forecasting with statistical and econometric models."
+ },
+ {
+  "repo": "meta/prophet",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series"
+  ],
+  "note": "Tool for producing high quality forecasts for time series data that has multiple seasonality with linear or non-linear growth."
+ },
+ {
+  "repo": "sktime/sktime",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series"
+  ],
+  "note": "A unified framework for machine learning with time series"
+ },
+ {
+  "repo": "pykalman/pykalman",
+  "domains": [
+   "probability-statistics",
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "time-series",
+   "control-systems"
+  ],
+  "note": "Kalman Filter, Smoother, and EM Algorithm for Python"
+ },
+ {
+  "repo": "rlabbe/Kalman-and-Bayesian-Filters-in-Python",
+  "domains": [
+   "applied-modeling",
+   "probability-statistics",
+   "general-education"
+  ],
+  "subcategories": [
+   "control-systems",
+   "time-series",
+   "courses-problems"
+  ],
+  "note": "Kalman Filter book using Jupyter Notebook. Focuses on building intuition and experience, not formal proofs.  Includes Kalman filters,extended Kalman filters, unscented Kalman filters, particle filters, and more. All exercises include solutions."
+ },
+ {
+  "repo": "rlabbe/filterpy",
+  "domains": [
+   "applied-modeling",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "control-systems",
+   "time-series"
+  ],
+  "note": "Python Kalman filtering and optimal estimation library. Implements Kalman filter, particle filter, Extended Kalman filter, Unscented Kalman filter, g-h (alpha-beta), least squares, H Infinity, smoothers, and more. Has companion book 'Kalman and Bayesian Filters in Python'."
+ },
+ {
+  "repo": "deepcharles/ruptures",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series"
+  ],
+  "note": "ruptures: change point detection in Python"
+ },
+ {
+  "repo": "laszukdawid/PyEMD",
+  "domains": [
+   "probability-statistics",
+   "analysis"
+  ],
+  "subcategories": [
+   "time-series",
+   "harmonic-wavelets"
+  ],
+  "note": "Python implementation of Empirical Mode Decompoisition (EMD) method"
+ },
+ {
+  "repo": "robjhyndman/forecast",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "time-series"
+  ],
+  "note": "Forecasting Functions for Time Series and Linear Models"
+ },
+ {
+  "repo": "imneme/pcg-cpp",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "PCG — C++ Implementation"
+ },
+ {
+  "repo": "imneme/pcg-c",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "PCG — C Implementation"
+ },
+ {
+  "repo": "JuliaStats/Distributions.jl",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "A Julia package for probability distributions and associated functions."
+ },
+ {
+  "repo": "lemire/testingRNG",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "Testing common random-number generators (RNG)"
+ },
+ {
+  "repo": "DEShawResearch/random123",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "Counter-based random number generators for C, C++ and CUDA."
+ },
+ {
+  "repo": "rust-random/rand",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "A Rust library for random number generation."
+ },
+ {
+  "repo": "SALib/SALib",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe",
+   "distributions-rng"
+  ],
+  "note": "Sensitivity Analysis Library in Python. Contains Sobol, Morris, FAST, and other methods."
+ },
+ {
+  "repo": "jonathf/chaospy",
+  "domains": [
+   "probability-statistics",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "distributions-rng",
+   "approximation-quadrature"
+  ],
+  "note": "Chaospy - Toolbox for performing uncertainty quantification."
+ },
+ {
+  "repo": "openturns/openturns",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng",
+   "multivariate-doe"
+  ],
+  "note": "Probabilistic modelling and uncertainty quantification library"
+ },
+ {
+  "repo": "SURGroup/UQpy",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "UQpy (Uncertainty Quantification with python) is a general purpose Python toolbox for modeling uncertainty in physical and mathematical systems."
+ },
+ {
+  "repo": "sdv-dev/Copulas",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "A library to model multivariate data using copulas."
+ },
+ {
+  "repo": "georgebv/pyextremes",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "distributions-rng"
+  ],
+  "note": "Extreme Value Analysis (EVA) in Python"
+ },
+ {
+  "repo": "CamDavidsonPilon/lifelines",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "Survival analysis in Python"
+ },
+ {
+  "repo": "sebp/scikit-survival",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "Survival analysis built on top of scikit-learn"
+ },
+ {
+  "repo": "therneau/survival",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "Survival package for R"
+ },
+ {
+  "repo": "EducationalTestingService/factor_analyzer",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "A Python module to perform exploratory & confirmatory factor analyses."
+ },
+ {
+  "repo": "MaxHalford/prince",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": ":crown: Multivariate exploratory data analysis in Python — PCA, CA, MCA, MFA, FAMD, GPA"
+ },
+ {
+  "repo": "yrosseel/lavaan",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "an R package for structural equation modeling and more"
+ },
+ {
+  "repo": "OpenMx/OpenMx",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "Repository for the OpenMx Structural Equation Modeling package"
+ },
+ {
+  "repo": "tommyod/KDEpy",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe",
+   "distributions-rng"
+  ],
+  "note": "Kernel Density Estimation in Python"
+ },
+ {
+  "repo": "GeoStat-Framework/GSTools",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "GSTools - A geostatistical toolbox: random fields, variogram estimation, covariance models, kriging and much more"
+ },
+ {
+  "repo": "mmaelicke/scikit-gstat",
+  "domains": [
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "multivariate-doe"
+  ],
+  "note": "Geostatistical variogram estimation expansion in the scipy style"
+ },
+ {
+  "repo": "GeoStat-Framework/PyKrige",
+  "domains": [
+   "probability-statistics",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "multivariate-doe",
+   "approximation-quadrature"
+  ],
+  "note": "Kriging Toolkit for Python"
+ },
+ {
+  "repo": "networkx/networkx",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Network Analysis in Python"
+ },
+ {
+  "repo": "igraph/igraph",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Library for the analysis of networks"
+ },
+ {
+  "repo": "igraph/python-igraph",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Python interface for igraph"
+ },
+ {
+  "repo": "JuliaGraphs/Graphs.jl",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "An optimized graphs package for the Julia programming language"
+ },
+ {
+  "repo": "networkit/networkit",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "NetworKit is a growing open-source toolkit for large-scale network analysis."
+ },
+ {
+  "repo": "boostorg/graph",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Boost.org graph module"
+ },
+ {
+  "repo": "snap-stanford/snap",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Stanford Network Analysis Platform (SNAP) is a general purpose network analysis and graph mining library."
+ },
+ {
+  "repo": "Qiskit/rustworkx",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "A high performance Python graph library implemented in Rust."
+ },
+ {
+  "repo": "petgraph/petgraph",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Graph data structure library for Rust."
+ },
+ {
+  "repo": "rapidsai/cugraph",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "cuGraph - RAPIDS Graph Analytics Library"
+ },
+ {
+  "repo": "gephi/gephi",
+  "domains": [
+   "discrete-combinatorics",
+   "general-education"
+  ],
+  "subcategories": [
+   "graph-theory",
+   "math-animation-viz"
+  ],
+  "note": "Gephi - The Open Graph Viz Platform"
+ },
+ {
+  "repo": "graph-algorithms/edge-addition-planarity-suite",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "graph-theory"
+  ],
+  "note": "Reference implementation of the Boyer-Myrvold edge addition planarity algorithm: planarity testing, embedding and Kuratowski subgraph isolation."
+ },
+ {
+  "repo": "PermutaTriangle/Permuta",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "enumerative-combinatorics"
+  ],
+  "note": "A native Python library for permutation pattern research"
+ },
+ {
+  "repo": "PermutaTriangle/Tilings",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "enumerative-combinatorics"
+  ],
+  "note": "a Python library for working with gridded permutation and tilings"
+ },
+ {
+  "repo": "oeis/oeisdata",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "integer-sequences"
+  ],
+  "note": "Content of Online Encyclopedia of Integer Sequences (OEIS)"
+ },
+ {
+  "repo": "bbchallenge/bbchallenge-proofs",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "logic-computability",
+   "formal-libraries"
+  ],
+  "note": "Mathematical proofs of the bbchallenge project."
+ },
+ {
+  "repo": "RamanujanMachine/RamanujanMachine",
+  "domains": [
+   "ai4math",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "ml-discovery",
+   "integer-sequences"
+  ],
+  "note": "The Ramanujan Machine: algorithms that conjecture continued-fraction formulas for fundamental constants."
+ },
+ {
+  "repo": "teorth/erdosproblems",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "integer-sequences"
+  ],
+  "note": "A community database for the problems on the erdosproblems.com site"
+ },
+ {
+  "repo": "google-deepmind/formal-conjectures",
+  "domains": [
+   "logic-formal",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "integer-sequences"
+  ],
+  "note": "A collection of formalized statements of conjectures in Lean."
+ },
+ {
+  "repo": "loda-lang/loda-cpp",
+  "domains": [
+   "discrete-combinatorics",
+   "ai4math"
+  ],
+  "subcategories": [
+   "integer-sequences",
+   "ml-discovery"
+  ],
+  "note": "Runtime and miner for the LODA language written in C++"
+ },
+ {
+  "repo": "arminbiere/kissat",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "Kissat: a state-of-the-art CDCL SAT solver written in C, winner of several SAT Competitions."
+ },
+ {
+  "repo": "arminbiere/cadical",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "CaDiCaL SAT Solver"
+ },
+ {
+  "repo": "msoos/cryptominisat",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "An advanced SAT solver"
+ },
+ {
+  "repo": "niklasso/minisat",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "A minimalistic and high-performance SAT solver"
+ },
+ {
+  "repo": "pysathq/pysat",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "A toolkit for SAT-based prototyping in Python"
+ },
+ {
+  "repo": "audemard/glucose",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "The glucose SAT solver"
+ },
+ {
+  "repo": "chocoteam/choco-solver",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "An open-source Java library for Constraint Programming"
+ },
+ {
+  "repo": "Gecode/gecode",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "Generic Constraint Development Environment"
+ },
+ {
+  "repo": "meelgroup/approxmc",
+  "domains": [
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "sat-constraint"
+  ],
+  "note": "Approximate Model Counter"
+ },
+ {
+  "repo": "potassco/clingo",
+  "domains": [
+   "discrete-combinatorics",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "sat-constraint",
+   "logic-computability"
+  ],
+  "note": "🦉 A grounder and solver for logic programs."
+ },
+ {
+  "repo": "leanprover/lean4",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Lean 4 programming language and theorem prover"
+ },
+ {
+  "repo": "rocq-prover/rocq",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "The Rocq Prover is an interactive theorem prover, or proof assistant. It provides a formal language to write mathematical definitions, executable algorithms and theorems together with an environment for semi-interactive development of machine-checked proofs."
+ },
+ {
+  "repo": "agda/agda",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Agda is a dependently typed programming language / interactive theorem prover."
+ },
+ {
+  "repo": "isabelle-prover/mirror-isabelle",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Git mirror of https://isabelle.in.tum.de/repos/isabelle"
+ },
+ {
+  "repo": "HOL-Theorem-Prover/HOL",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Canonical sources for HOL4 theorem-proving system.   Branch develop is where “mainline development” occurs; when develop passes our regression tests, master is merged forward to catch up."
+ },
+ {
+  "repo": "jrh13/hol-light",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "The HOL Light theorem prover"
+ },
+ {
+  "repo": "metamath/metamath-exe",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Metamath program - source code for the Metamath executable"
+ },
+ {
+  "repo": "idris-lang/Idris2",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "A purely functional programming language with first class types"
+ },
+ {
+  "repo": "FStarLang/FStar",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "A Proof-oriented Programming Language"
+ },
+ {
+  "repo": "acl2/acl2",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants",
+   "atp-smt"
+  ],
+  "note": "ACL2 System and Books as Maintained by the Community"
+ },
+ {
+  "repo": "naproche/naproche",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Write formal proofs in natural language and LaTeX."
+ },
+ {
+  "repo": "JetBrains/Arend",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "The Arend Proof Assistant"
+ },
+ {
+  "repo": "rzk-lang/rzk",
+  "domains": [
+   "logic-formal",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "proof-assistants",
+   "category-higher-algebra"
+  ],
+  "note": "An experimental proof assistant based on a type theory for synthetic ∞-categories."
+ },
+ {
+  "repo": "mortberg/cubicaltt",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Experimental implementation of Cubical Type Theory"
+ },
+ {
+  "repo": "leanprover/vscode-lean4",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "VS Code extension for the Lean 4 programming language and theorem prover"
+ },
+ {
+  "repo": "leanprover/theorem_proving_in_lean4",
+  "domains": [
+   "general-education",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "proof-assistants"
+  ],
+  "note": "Theorem Proving in Lean 4"
+ },
+ {
+  "repo": "leanprover-community/mathematics_in_lean",
+  "domains": [
+   "general-education",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "formal-libraries"
+  ],
+  "note": "The user home repository for the Mathematics in Lean tutorial."
+ },
+ {
+  "repo": "leanprover-community/NNG4",
+  "domains": [
+   "general-education",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "proof-assistants"
+  ],
+  "note": "Natural Number Game"
+ },
+ {
+  "repo": "LPCIC/coq-elpi",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Rocq plugin embedding Elpi"
+ },
+ {
+  "repo": "Deducteam/Dedukti",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Type-checker for the λΠ-calculus modulo rewriting"
+ },
+ {
+  "repo": "Deducteam/lambdapi",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "Proof assistant based on the λΠ-calculus modulo rewriting"
+ },
+ {
+  "repo": "gwaithimirdain/narya",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "A proof assistant for higher-dimensional type theory"
+ },
+ {
+  "repo": "aya-prover/aya-dev",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "proof-assistants"
+  ],
+  "note": "A proof assistant and a dependently-typed language"
+ },
+ {
+  "repo": "the1lab/1lab",
+  "domains": [
+   "logic-formal",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "category-higher-algebra"
+  ],
+  "note": "A formalised, cross-linked reference resource for mathematics done in Homotopy Type Theory"
+ },
+ {
+  "repo": "agda/cubical",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "An experimental library for Cubical Agda"
+ },
+ {
+  "repo": "agda/agda-stdlib",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "The Agda standard library"
+ },
+ {
+  "repo": "leanprover-community/mathlib4",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "The math library of Lean 4"
+ },
+ {
+  "repo": "leanprover-community/mathlib3",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "Lean 3's obsolete mathematical components library: please use mathlib4"
+ },
+ {
+  "repo": "math-comp/math-comp",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "Mathematical Components"
+ },
+ {
+  "repo": "math-comp/analysis",
+  "domains": [
+   "logic-formal",
+   "analysis"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "real-complex-analysis"
+  ],
+  "note": "Mathematical Components compliant Analysis Library (HTML rendering: https://math-comp.github.io/analysis/htmldoc/1_20_0/index.html)"
+ },
+ {
+  "repo": "UniMath/UniMath",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "This rocq library aims to formalize a substantial body of mathematics using the univalent point of view."
+ },
+ {
+  "repo": "HoTT/Coq-HoTT",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "A Coq library for Homotopy Type Theory"
+ },
+ {
+  "repo": "isabelle-prover/mirror-afp-devel",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "Git mirror of https://foss.heptapod.net/isa-afp/afp-devel"
+ },
+ {
+  "repo": "metamath/set.mm",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "Metamath source file for logic and set theory"
+ },
+ {
+  "repo": "ImperialCollegeLondon/FLT",
+  "domains": [
+   "logic-formal",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "number-theory"
+  ],
+  "note": "Ongoing Lean formalisation of the proof of Fermat's Last Theorem"
+ },
+ {
+  "repo": "teorth/pfr",
+  "domains": [
+   "logic-formal",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "enumerative-combinatorics"
+  ],
+  "note": "Repository for formalization of the Polynomial Freiman Ruzsa conjecture (and related results)"
+ },
+ {
+  "repo": "teorth/equational_theories",
+  "domains": [
+   "logic-formal",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "rings-commutative-homological"
+  ],
+  "note": "A project to map out the relations between different equational theories of Magmas."
+ },
+ {
+  "repo": "teorth/analysis",
+  "domains": [
+   "logic-formal",
+   "general-education"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "courses-problems"
+  ],
+  "note": "A Lean companion to Analysis I"
+ },
+ {
+  "repo": "AlexKontorovich/PrimeNumberTheoremAnd",
+  "domains": [
+   "logic-formal",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "number-theory"
+  ],
+  "note": "Blueprint for the PNT+ Project"
+ },
+ {
+  "repo": "leanprover-community/sphere-eversion",
+  "domains": [
+   "logic-formal",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "differential-geometry"
+  ],
+  "note": "Formalization of the existence of sphere eversions"
+ },
+ {
+  "repo": "leanprover-community/lean-liquid",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "💧 Liquid Tensor Experiment"
+ },
+ {
+  "repo": "flyspeck/flyspeck",
+  "domains": [
+   "logic-formal",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "convex-polytopes"
+  ],
+  "note": "The formal proof of the Kepler conjecture"
+ },
+ {
+  "repo": "rocq-community/fourcolor",
+  "domains": [
+   "logic-formal",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "graph-theory"
+  ],
+  "note": "Formal proof of the Four Color Theorem [maintainer=@ybertot]"
+ },
+ {
+  "repo": "math-comp/odd-order",
+  "domains": [
+   "logic-formal",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "group-representation"
+  ],
+  "note": "The formal proof of the Odd Order Theorem"
+ },
+ {
+  "repo": "rocq-community/corn",
+  "domains": [
+   "logic-formal",
+   "analysis"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "real-complex-analysis"
+  ],
+  "note": "Coq Repository at Nijmegen [maintainers=@spitters,@VincentSe,@Lysxia]"
+ },
+ {
+  "repo": "rocq-community/math-classes",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "A library of abstract interfaces for mathematical structures in Coq [maintainer=@spitters,@Lysxia]"
+ },
+ {
+  "repo": "FormalizedFormalLogic/Foundation",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "logic-computability"
+  ],
+  "note": "Formalization of Mathematical Logic"
+ },
+ {
+  "repo": "PatrickMassot/leanblueprint",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "formal-libraries"
+  ],
+  "note": "plasTeX plugin to build formalization blueprints."
+ },
+ {
+  "repo": "fpvandoorn/carleson",
+  "domains": [
+   "logic-formal",
+   "analysis"
+  ],
+  "subcategories": [
+   "formal-libraries",
+   "harmonic-wavelets"
+  ],
+  "note": "A formalized proof of Carleson's theorem in Lean"
+ },
+ {
+  "repo": "Z3Prover/z3",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "The Z3 Theorem Prover"
+ },
+ {
+  "repo": "cvc5/cvc5",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "cvc5 is an open-source automatic theorem prover for Satisfiability Modulo Theories (SMT) problems."
+ },
+ {
+  "repo": "vprover/vampire",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "The Vampire Theorem Prover"
+ },
+ {
+  "repo": "eprover/eprover",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "E: an equational automated theorem prover for full first-order logic with equality, based on superposition."
+ },
+ {
+  "repo": "SRI-CSL/yices2",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "SRI Yices SMT Solver"
+ },
+ {
+  "repo": "bitwuzla/bitwuzla",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "Bitwuzla is a Satisfiability Modulo Theories (SMT) solver for the theories of fixed-size bit-vectors, floating-point arithmetic, arrays and uninterpreted functions and their combinations. Its name is derived from an Austrian dialect expression that can be translated as “someone who tinkers with bits”."
+ },
+ {
+  "repo": "sneeuwballen/zipperposition",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "An automatic theorem prover in OCaml for typed higher-order logic with equality and datatypes, based on superposition+rewriting; and Logtk, a supporting library for manipulating terms, formulas, clauses, etc."
+ },
+ {
+  "repo": "lukaszcz/coqhammer",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt",
+   "proof-assistants"
+  ],
+  "note": "CoqHammer: An Automated Reasoning Hammer Tool for Rocq - Proof Automation for Dependent Type Theory"
+ },
+ {
+  "repo": "dreal/dreal4",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "Automated Reasoning in Nonlinear Theories of Reals"
+ },
+ {
+  "repo": "Boolector/boolector",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "A Satisfiability Modulo Theories (SMT) solver for the theories of fixed-size bit-vectors, arrays and uninterpreted functions."
+ },
+ {
+  "repo": "leanprover-community/duper",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt",
+   "proof-assistants"
+  ],
+  "note": "Duper: a superposition-based automated theorem prover written in and for Lean 4, used as a proof-search tactic."
+ },
+ {
+  "repo": "nick8325/twee",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "(now moved to Codeberg) An equational theorem prover based on Knuth-Bendix completion"
+ },
+ {
+  "repo": "leoprover/Leo-III",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "An Automated Theorem Prover for Classical Higher-Order Logic with Henkin Semantics"
+ },
+ {
+  "repo": "OCamlPro/alt-ergo",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "atp-smt"
+  ],
+  "note": "OCamlPro public development repository for Alt-Ergo"
+ },
+ {
+  "repo": "eprover/PyRes",
+  "domains": [
+   "logic-formal",
+   "general-education"
+  ],
+  "subcategories": [
+   "atp-smt",
+   "courses-problems"
+  ],
+  "note": "Pedagogical first-order prover in Python"
+ },
+ {
+  "repo": "Carnap/Carnap",
+  "domains": [
+   "logic-formal",
+   "general-education"
+  ],
+  "subcategories": [
+   "logic-computability",
+   "courses-problems"
+  ],
+  "note": "A formal logic framework that runs in the browser"
+ },
+ {
+  "repo": "OpenLogicProject/OpenLogic",
+  "domains": [
+   "logic-formal",
+   "general-education"
+  ],
+  "subcategories": [
+   "logic-computability",
+   "courses-problems"
+  ],
+  "note": "An open-source, customizable teaching resource for intermediate and advanced logic, including several open textbooks."
+ },
+ {
+  "repo": "wo/tpg",
+  "domains": [
+   "logic-formal"
+  ],
+  "subcategories": [
+   "logic-computability"
+  ],
+  "note": "Tree Proof Generator"
+ },
+ {
+  "repo": "aff3ct/aff3ct",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Fast multi-thread FEC simulator & library of efficient digital communication algorithms for SDR."
+ },
+ {
+  "repo": "NVlabs/sionna",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory",
+   "information-theory"
+  ],
+  "note": "Sionna: An Open-Source Library for Research on Communication Systems"
+ },
+ {
+  "repo": "quiet/libcorrect",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "C library for Convolutional codes and Reed-Solomon"
+ },
+ {
+  "repo": "klauspost/reedsolomon",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Reed-Solomon Erasure Coding in Go"
+ },
+ {
+  "repo": "Backblaze/JavaReedSolomon",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Backblaze Reed-Solomon Implementation in Java"
+ },
+ {
+  "repo": "tomerfiliba-org/reedsolomon",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "⏳🛡 Pythonic universal errors-and-erasures Reed-Solomon codec to protect your data from errors and bitrot. Includes a future-proof zero-dependencies pure-python implementation 🔮 and an optional speed-optimized Cython/C extension 🚀"
+ },
+ {
+  "repo": "catid/wirehair",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Wirehair : O(N) Fountain Code for Large Data"
+ },
+ {
+  "repo": "catid/leopard",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Leopard-RS : O(N Log N) MDS Reed-Solomon Block Erasure Code for Large Data"
+ },
+ {
+  "repo": "radfordneal/LDPC-codes",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Software for Low Density Parity Check codes"
+ },
+ {
+  "repo": "qec-codes/ldpc",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "coding-theory"
+  ],
+  "note": "Software for decoding classical and quantum codes"
+ },
+ {
+  "repo": "dit/dit",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "**dit** is a Python package for information theory."
+ },
+ {
+  "repo": "ELIFE-ASU/PyInform",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "A Python Wrapper for the Inform Information Analysis Library"
+ },
+ {
+  "repo": "jlizier/jidt",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "JIDT: Java Information Dynamics Toolkit for studying information-theoretic measures of computation in complex systems"
+ },
+ {
+  "repo": "raphaelvallat/antropy",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "AntroPy: entropy and complexity of (EEG) time-series in Python"
+ },
+ {
+  "repo": "pwollstadt/IDTxl",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "The Information Dynamics Toolkit xl (IDTxl) is a comprehensive software package for efficient inference of networks and their node dynamics from multivariate time series data using information theory."
+ },
+ {
+  "repo": "gregversteeg/NPEET",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "Non-parametric Entropy Estimation Toolbox"
+ },
+ {
+  "repo": "pafoster/pyitlib",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "A library of information-theoretic methods for data analysis and machine learning, implemented in Python and NumPy."
+ },
+ {
+  "repo": "MattWillFlood/EntropyHub",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "information-theory"
+  ],
+  "note": "An open-source toolkit for entropic data analysis."
+ },
+ {
+  "repo": "arkworks-rs/algebra",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "finite-fields-lattices"
+  ],
+  "note": "Libraries for finite field, elliptic curve, and polynomial arithmetic"
+ },
+ {
+  "repo": "arkworks-rs/curves",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Implementations of popular elliptic curves"
+ },
+ {
+  "repo": "zkcrypto/bls12_381",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Implementation of the BLS12-381 pairing-friendly elliptic curve group"
+ },
+ {
+  "repo": "zkcrypto/ff",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "finite-fields-lattices"
+  ],
+  "note": "Traits and utilities for working with finite fields."
+ },
+ {
+  "repo": "zkcrypto/group",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Elliptic curve group traits and utilities."
+ },
+ {
+  "repo": "malb/lattice-estimator",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "finite-fields-lattices"
+  ],
+  "note": "An attempt at a new LWE estimator"
+ },
+ {
+  "repo": "SQISign/the-sqisign",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Official SQIsign code, version under continuous development"
+ },
+ {
+  "repo": "microsoft/PQCrypto-SIDH",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "SIDH Library is a fast and portable software library that implements state-of-the-art supersingular isogeny cryptographic schemes. The chosen parameters aim to provide security against attackers running a large-scale quantum computer, and security against classical algorithms."
+ },
+ {
+  "repo": "RustCrypto/elliptic-curves",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Collection of pure Rust elliptic curve implementations: NIST P-224, P-256, P-384, P-521, secp256k1, SM2"
+ },
+ {
+  "repo": "dalek-cryptography/curve25519-dalek",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "A pure-Rust implementation of group operations on Ristretto and Curve25519"
+ },
+ {
+  "repo": "supranational/blst",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Multilingual BLS12-381 signature library"
+ },
+ {
+  "repo": "herumi/mcl",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "a portable and fast pairing-based cryptography library"
+ },
+ {
+  "repo": "Consensys-Incorporated/gnark-crypto",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "gnark-crypto provides elliptic curve and pairing-based cryptography on BN, BLS12, BLS24 and BW6 curves. It also provides various algorithms (algebra, crypto) of particular interest to zero knowledge proof systems"
+ },
+ {
+  "repo": "AntonKueltz/fastecdsa",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Python library for fast elliptic curve crypto"
+ },
+ {
+  "repo": "jvdsn/crypto-attacks",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "number-theory"
+  ],
+  "note": "Python implementations of cryptographic attacks and utilities."
+ },
+ {
+  "repo": "defund/coppersmith",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "finite-fields-lattices"
+  ],
+  "note": "Coppersmith's method for multivariate polynomials"
+ },
+ {
+  "repo": "mimoo/RSA-and-LLL-attacks",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "finite-fields-lattices"
+  ],
+  "note": "attacking RSA via lattice reductions (LLL)"
+ },
+ {
+  "repo": "RsaCtfTool/RsaCtfTool",
+  "domains": [
+   "coding-crypto",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "cryptographic-math",
+   "number-theory"
+  ],
+  "note": "RSA attack tool (mainly for ctf) - retrieve private key from weak public key and/or uncipher data"
+ },
+ {
+  "repo": "openfheorg/openfhe-development",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "This is the development repository for the OpenFHE library. The current version is 1.6.1 (released on October 9, 2026)."
+ },
+ {
+  "repo": "microsoft/SEAL",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "Microsoft SEAL is an easy-to-use and powerful homomorphic encryption library."
+ },
+ {
+  "repo": "zama-ai/tfhe-rs",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data."
+ },
+ {
+  "repo": "tuneinsight/lattigo",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "A library for lattice-based multiparty homomorphic encryption in Go"
+ },
+ {
+  "repo": "lambdaclass/lambdaworks",
+  "domains": [
+   "coding-crypto"
+  ],
+  "subcategories": [
+   "cryptographic-math"
+  ],
+  "note": "lambdaworks offers implementations for both SNARKs and STARKs provers, along with the flexibility to leverage their individual components for constructing customized SNARKs."
+ },
+ {
+  "repo": "python-control/python-control",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "The Python Control Systems Library is a Python module that implements basic operations for analysis and design of feedback control systems."
+ },
+ {
+  "repo": "acados/acados",
+  "domains": [
+   "applied-modeling",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "control-systems",
+   "nonlinear-global"
+  ],
+  "note": "Fast and embedded solvers for nonlinear optimal control and nonlinear model predictive control"
+ },
+ {
+  "repo": "do-mpc/do-mpc",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "Model predictive control python toolbox"
+ },
+ {
+  "repo": "JuliaControl/ControlSystems.jl",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "A Control Systems Toolbox for Julia"
+ },
+ {
+  "repo": "wilsonrljr/sysidentpy",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "A Python Package For System Identification Using NARMAX Models"
+ },
+ {
+  "repo": "ilayn/harold",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "An open-source systems and controls toolbox for Python3"
+ },
+ {
+  "repo": "python-control/Slycot",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "Python wrapper for the Subroutine Library in Systems and Control Theory (SLICOT)"
+ },
+ {
+  "repo": "StanfordASL/hj_reachability",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "Hamilton-Jacobi reachability analysis in JAX."
+ },
+ {
+  "repo": "TUMcps/CORA",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "A Tool for Continuous Reachability Analysis"
+ },
+ {
+  "repo": "JuliaReach/ReachabilityAnalysis.jl",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "control-systems"
+  ],
+  "note": "Computing reachable states of dynamical systems in Julia"
+ },
+ {
+  "repo": "odlgroup/odl",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "Operator Discretization Library  https://odl.readthedocs.io/"
+ },
+ {
+  "repo": "PyLops/pylops",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "PyLops – A Linear-Operator Library for Python"
+ },
+ {
+  "repo": "PyLops/pyproximal",
+  "domains": [
+   "applied-modeling",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "inverse-signal",
+   "convex-conic"
+  ],
+  "note": "PyProximal – Proximal Operators and Algorithms in Python"
+ },
+ {
+  "repo": "TomographicImaging/CIL",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "A versatile python framework for tomographic imaging"
+ },
+ {
+  "repo": "astra-toolbox/astra-toolbox",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "ASTRA Tomography Toolbox"
+ },
+ {
+  "repo": "deepinv/deepinv",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "DeepInverse: a PyTorch library for solving imaging inverse problems using deep learning"
+ },
+ {
+  "repo": "mikgroup/sigpy",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "Python package for signal processing, with emphasis on iterative methods"
+ },
+ {
+  "repo": "epfl-lts2/pyunlocbox",
+  "domains": [
+   "applied-modeling",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "inverse-signal",
+   "convex-conic"
+  ],
+  "note": "A Python convex optimization package using proximal splitting methods"
+ },
+ {
+  "repo": "epfl-lts2/pygsp",
+  "domains": [
+   "applied-modeling",
+   "discrete-combinatorics"
+  ],
+  "subcategories": [
+   "inverse-signal",
+   "graph-theory"
+  ],
+  "note": "Graph Signal Processing in Python"
+ },
+ {
+  "repo": "tomopy/tomopy",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "inverse-signal"
+  ],
+  "note": "Tomographic Reconstruction in Python"
+ },
+ {
+  "repo": "dolfin-adjoint/pyadjoint",
+  "domains": [
+   "applied-modeling",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "inverse-signal",
+   "pde-methods"
+  ],
+  "note": "The algorithmic differentation tool pyadjoint and add-ons."
+ },
+ {
+  "repo": "hippylib/hippylib",
+  "domains": [
+   "applied-modeling",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "inverse-signal",
+   "bayesian-mcmc"
+  ],
+  "note": "An Extensible Software Framework for Large-Scale Inverse Problems"
+ },
+ {
+  "repo": "epiforecasts/EpiNow2",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "Estimate Realtime Case Counts and Time-varying Epidemiological Parameters"
+ },
+ {
+  "repo": "mrc-ide/covid-sim",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "This is the COVID-19 CovidSim microsimulation model developed by the MRC Centre for Global Infectious Disease Analysis hosted at Imperial College, London."
+ },
+ {
+  "repo": "starsimhub/covasim",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "COVID-19 Agent-based Simulator (Covasim): a model for exploring coronavirus dynamics and interventions"
+ },
+ {
+  "repo": "ryansmcgee/seirsplus",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "Models of SEIRS epidemic dynamics with extensions, including network-structured populations, testing, contact tracing, and social distancing."
+ },
+ {
+  "repo": "sys-bio/tellurium",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "Python Environment for Modeling and Simulating Biological Systems"
+ },
+ {
+  "repo": "copasi/COPASI",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "COPASI is a software application for simulation and analysis of biochemical networks and their dynamics."
+ },
+ {
+  "repo": "pysb/pysb",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "Python framework for Systems Biology modeling"
+ },
+ {
+  "repo": "SciML/Catalyst.jl",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "Chemical reaction network and systems biology interface for scientific machine learning (SciML). High performance, GPU-parallelized, and O(1) solvers in open source software."
+ },
+ {
+  "repo": "EpiModel/EpiModel",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-biology"
+  ],
+  "note": "Mathematical Modeling of Infectious Disease Dynamics"
+ },
+ {
+  "repo": "tskit-dev/msprime",
+  "domains": [
+   "applied-modeling",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "math-biology",
+   "stochastic-processes"
+  ],
+  "note": "Simulate ARGs and genomic sequence data using population genetic models"
+ },
+ {
+  "repo": "lballabio/QuantLib",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "The QuantLib C++ library"
+ },
+ {
+  "repo": "google/tf-quant-finance",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "High-performance TensorFlow library for quantitative finance."
+ },
+ {
+  "repo": "FinancePy-Org/FinancePy",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "A Python Finance Library that focuses on the pricing and risk-management of Financial Derivatives, including fixed-income, equity, FX and credit derivatives."
+ },
+ {
+  "repo": "dcajasn/Riskfolio-Lib",
+  "domains": [
+   "applied-modeling",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "financial-math",
+   "convex-conic"
+  ],
+  "note": "Portfolio Optimization in Python"
+ },
+ {
+  "repo": "PyPortfolio/PyPortfolioOpt",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "Financial portfolio optimization in python, including classical efficient frontier, Black-Litterman, Hierarchical Risk Parity"
+ },
+ {
+  "repo": "attack68/rateslib",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "A fixed income library for pricing bonds and bond futures, and derivatives such as interest rate swaps (IRS), cross-currency swaps (XCS) and FX swaps. Contains tools for full curveset construction with market standard optimisers and automatic differentiation (AD) and risk sensitivity calculations including delta and cross-gamma."
+ },
+ {
+  "repo": "vollib/py_vollib",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "Python library for option pricing, implied volatility and Greeks under Black, Black-Scholes and Black-Scholes-Merton models."
+ },
+ {
+  "repo": "casact/chainladder-python",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "Actuarial reserving in Python, triangle data manipulation, link ratios calculation, and IBNR models."
+ },
+ {
+  "repo": "lifelib-dev/lifelib",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "Python package of actuarial models, tools, examples and learning materials."
+ },
+ {
+  "repo": "quants-net/PyFENG",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "financial-math"
+  ],
+  "note": "Python Financial ENGineering (PyFENG package in PyPI.org)"
+ },
+ {
+  "repo": "gambitproject/gambit",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "Gambit: The package for computation in game theory"
+ },
+ {
+  "repo": "drvinceknight/Nashpy",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "A python library for 2 player games."
+ },
+ {
+  "repo": "Axelrod-Python/Axelrod",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "A research tool for the Iterated Prisoner's Dilemma"
+ },
+ {
+  "repo": "google-deepmind/open_spiel",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "OpenSpiel is a collection of environments and algorithms for research in general reinforcement learning and search/planning in games."
+ },
+ {
+  "repo": "QuantEcon/GameTheory.jl",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "Algorithms and data structures for game theory in Julia"
+ },
+ {
+  "repo": "voting-tools/pref_voting",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "pref_voting is a Python package that can be used to study and run elections with different preferential voting methods (graded voting methods and cardinal voting methods are also included for comparison)."
+ },
+ {
+  "repo": "mggg/VoteKit",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "A Swiss Army Knife for computational social choice research"
+ },
+ {
+  "repo": "mggg/GerryChain",
+  "domains": [
+   "applied-modeling",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "game-theory",
+   "stochastic-processes"
+  ],
+  "note": "Use MCMC to analyze districting plans and gerrymanders"
+ },
+ {
+  "repo": "erelsgl/fairpy",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "An open-source library of fair division algorithms in Python"
+ },
+ {
+  "repo": "daffidwilde/matching",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "A package for solving matching games"
+ },
+ {
+  "repo": "Socrats/EGTTools",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "game-theory"
+  ],
+  "note": "Toolbox for Evolutionary Game Theory."
+ },
+ {
+  "repo": "zhanwen/MathModel",
+  "domains": [
+   "applied-modeling",
+   "general-education"
+  ],
+  "subcategories": [
+   "math-modeling",
+   "awesome-math"
+  ],
+  "note": "研究生数学建模，本科生数学建模、数学建模竞赛优秀论文，数学建模算法，LaTeX论文模板，算法思维导图，参考书籍，Matlab软件教程，PPT"
+ },
+ {
+  "repo": "HuangCongQing/Algorithms_MathModels",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-modeling"
+  ],
+  "note": "【国赛】【美赛】数学建模相关算法 MATLAB实现（2018年初整理）"
+ },
+ {
+  "repo": "personqianduixue/Math_Model",
+  "domains": [
+   "applied-modeling"
+  ],
+  "subcategories": [
+   "math-modeling"
+  ],
+  "note": "数学建模、美赛、美国大学生数学建模竞赛、全国大学生数学建模竞赛、华为杯研究生数学建模、国赛LaTeX模板、美赛LaTeX模板、mathorcup、电工杯、华中赛、APMCM、深圳杯、中青杯、华东杯、数维杯、东三省数学建模、认证杯、数学建模书籍、常用matlab算法、国赛评阅要点、软件模型算法汇总、智能算法、优化算法、现代的算法"
+ },
+ {
+  "repo": "lean-dojo/LeanDojo",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Tool for data extraction and interacting with Lean programmatically."
+ },
+ {
+  "repo": "lean-dojo/ReProver",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Retrieval-Augmented Theorem Provers for Lean"
+ },
+ {
+  "repo": "lean-dojo/LeanCopilot",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "LLMs as Copilots for Theorem Proving in Lean"
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-Prover-V1.5",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "DeepSeek-Prover-V1.5: open LLM for Lean 4 theorem proving using proof-assistant feedback, RL and Monte-Carlo tree search."
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-Prover-V2",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "DeepSeek-Prover-V2: open LLM for formal theorem proving in Lean 4 with recursive subgoal decomposition."
+ },
+ {
+  "repo": "Goedel-LM/Goedel-Prover",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Goedel-Prover: open-source LLM for automated formal theorem proving in Lean 4, trained by expert iteration on autoformalized problems."
+ },
+ {
+  "repo": "Goedel-LM/Goedel-Prover-V2",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Goedel-Prover-V2: Lean 4 theorem-proving models trained with scaffolded data synthesis and verifier-guided self-correction."
+ },
+ {
+  "repo": "trishullab/copra",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "COPRA: An in-COntext PRoof Agent which uses LLMs like GPTs to prove theorems in formal languages."
+ },
+ {
+  "repo": "wellecks/llmstep",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "llmstep: [L]LM proofstep suggestions in Lean 4."
+ },
+ {
+  "repo": "facebookresearch/Evariste",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "HyperTree Proof Search for Neural Theorem Proving -- \"La science est l'œuvre de l'esprit humain, qui est plutôt destiné à étudier qu'à connaître, à chercher qu'à trouver la vérité.\""
+ },
+ {
+  "repo": "albertqjiang/draft_sketch_prove",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Draft, Sketch, and Prove: guiding formal theorem provers with informal proofs (Isabelle)."
+ },
+ {
+  "repo": "cmu-l3/llmlean",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "LLMs + Lean, on your laptop or in the cloud"
+ },
+ {
+  "repo": "ByteDance-Seed/Seed-Prover",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Seed-Prover: Lean 4 formal proof models and solutions, including IMO-level results."
+ },
+ {
+  "repo": "wellecks/naturalprover",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "NaturalProver: Grounded Mathematical Proof Generation with Language Models"
+ },
+ {
+  "repo": "coq-tactician/coq-tactician",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "A Seamless, Interactive Tactic Learner and Prover for Coq"
+ },
+ {
+  "repo": "UCSD-PL/proverbot9001",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "Proverbot9001: neural network based proof search for the Coq proof assistant."
+ },
+ {
+  "repo": "princeton-vl/CoqGym",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving",
+   "math-benchmarks"
+  ],
+  "note": "A Learning Environment for Theorem Proving with the Coq proof assistant"
+ },
+ {
+  "repo": "albertqjiang/Portal-to-ISAbelle",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-theorem-proving"
+  ],
+  "note": "https://albertqjiang.github.io/Portal-to-ISAbelle/"
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-Math",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+ },
+ {
+  "repo": "QwenLM/Qwen2.5-Math",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "A series of math-specific large language models of our Qwen2 series."
+ },
+ {
+  "repo": "InternLM/InternLM-Math",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm",
+   "neural-theorem-proving"
+  ],
+  "note": "State-of-the-art bilingual open-sourced Math reasoning LLMs."
+ },
+ {
+  "repo": "EleutherAI/math-lm",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "Llemma: open language models for mathematics trained on the Proof-Pile-2 corpus, with evaluation code."
+ },
+ {
+  "repo": "TIGER-AI-Lab/MAmmoTH",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "Code and data for \"MAmmoTH: Building Math Generalist Models through Hybrid Instruction Tuning\" [ICLR 2024]"
+ },
+ {
+  "repo": "microsoft/ToRA",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "ToRA is a series of Tool-integrated Reasoning LLM Agents designed to solve challenging mathematical reasoning problems by interacting with tools [ICLR'24]."
+ },
+ {
+  "repo": "google-deepmind/alphageometry",
+  "domains": [
+   "ai4math",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "math-reasoning-llm",
+   "computational-geometry"
+  ],
+  "note": "AlphaGeometry: neuro-symbolic system that solves olympiad Euclidean geometry problems."
+ },
+ {
+  "repo": "openai/prm800k",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm",
+   "math-benchmarks"
+  ],
+  "note": "800,000 step-level correctness labels on LLM solutions to MATH problems"
+ },
+ {
+  "repo": "project-numina/aimo-progress-prize",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "NuminaMath solution to the first AI Mathematical Olympiad progress prize: training and inference code for tool-integrated reasoning."
+ },
+ {
+  "repo": "hkust-nlp/simpleRL-reason",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "Simple RL training for reasoning"
+ },
+ {
+  "repo": "lupantech/InterGPS",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "Data and Code for ACL 2021 Paper \"Inter-GPS: Interpretable Geometry Problem Solving with Formal Language and Symbolic Reasoning\""
+ },
+ {
+  "repo": "huggingface/Math-Verify",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm",
+   "math-benchmarks"
+  ],
+  "note": "Math-Verify: robust mathematical expression evaluation and answer verification for LLM math benchmarks."
+ },
+ {
+  "repo": "meta-math/MetaMath",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "MetaMath: Bootstrap Your Own Mathematical Questions for Large Language Models"
+ },
+ {
+  "repo": "GAIR-NLP/LIMO",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-reasoning-llm"
+  ],
+  "note": "[COLM 2025] LIMO: Less is More for Reasoning"
+ },
+ {
+  "repo": "GAIR-NLP/MathPile",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "[NeurlPS D&B 2024] Generative AI for Math: MathPile"
+ },
+ {
+  "repo": "hendrycks/math",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "The MATH Dataset (NeurIPS 2021)"
+ },
+ {
+  "repo": "openai/grade-school-math",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "GSM8K: dataset of 8.5K grade school math word problems for evaluating multi-step mathematical reasoning."
+ },
+ {
+  "repo": "google-deepmind/mathematics_dataset",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "This dataset code generates mathematical question and answer pairs, from a range of question types at roughly school-level difficulty."
+ },
+ {
+  "repo": "openai/miniF2F",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks",
+   "neural-theorem-proving"
+  ],
+  "note": "Formal to Formal Mathematics Benchmark"
+ },
+ {
+  "repo": "trishullab/PutnamBench",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks",
+   "neural-theorem-proving"
+  ],
+  "note": "An evaluation benchmark for undergraduate competition math in Lean4, Isabelle, Coq, and natural language."
+ },
+ {
+  "repo": "zhangir-azerbayev/ProofNet",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks",
+   "neural-theorem-proving"
+  ],
+  "note": "Benchmark for undergraduate-level formal mathematics"
+ },
+ {
+  "repo": "lupantech/MathVista",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "MathVista: data, code, and evaluation for Mathematical Reasoning in Visual Contexts"
+ },
+ {
+  "repo": "KbsdJames/Omni-MATH",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "The official repository of the Omni-MATH benchmark."
+ },
+ {
+  "repo": "OpenBMB/OlympiadBench",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "[ACL 2024]Official GitHub repo for OlympiadBench: A Challenging Benchmark for Promoting AGI with Olympiad-Level Bilingual Multimodal Scientific Problems."
+ },
+ {
+  "repo": "wenhuchen/TheoremQA",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "The dataset and code for paper: TheoremQA: A Theorem-driven Question Answering dataset"
+ },
+ {
+  "repo": "arkilpatel/SVAMP",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "NAACL 2021: Are NLP Models really able to Solve Simple Math Word Problems?"
+ },
+ {
+  "repo": "chaochun/nlu-asdiv-dataset",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "ASDiv: a diverse corpus of English math word problems for evaluating math word problem solvers."
+ },
+ {
+  "repo": "google-deepmind/AQuA",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "A algebraic word problem dataset, with multiple choice questions annotated with rationales."
+ },
+ {
+  "repo": "keirp/OpenWebMath",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "OpenWebMath: pipeline and dataset of 14.7B tokens of mathematical web text extracted from Common Crawl."
+ },
+ {
+  "repo": "wellecks/naturalproofs",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "NaturalProofs: Mathematical Theorem Proving in Natural Language (NeurIPS 2021 Datasets & Benchmarks)"
+ },
+ {
+  "repo": "ZrrSkywalker/MathVerse",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "[ECCV 2024] Does Your Multi-modal LLM Truly See the Diagrams in Visual Math Problems?"
+ },
+ {
+  "repo": "open-compass/MathBench",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "math-benchmarks"
+  ],
+  "note": "[ACL 2024 Findings] MathBench: A Comprehensive Multi-Level Difficulty Mathematics Evaluation Dataset"
+ },
+ {
+  "repo": "google-deepmind/funsearch",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "FunSearch: LLM-guided evolutionary program search for new constructions in combinatorics (e.g. cap sets) and bin packing heuristics."
+ },
+ {
+  "repo": "astroautomata/PySR",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "Symbolic Learning in Python and Julia"
+ },
+ {
+  "repo": "astroautomata/SymbolicRegression.jl",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "Distributed High-Performance Symbolic Regression in Julia"
+ },
+ {
+  "repo": "dynamicslab/pysindy",
+  "domains": [
+   "ai4math",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "ml-discovery",
+   "dynamical-systems-chaos"
+  ],
+  "note": "A package for the sparse identification of nonlinear dynamical systems from data"
+ },
+ {
+  "repo": "trevorstephens/gplearn",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "Genetic Programming in Python, with a scikit-learn inspired API"
+ },
+ {
+  "repo": "heal-research/operon",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "C++ Large Scale Genetic Programming"
+ },
+ {
+  "repo": "facebookresearch/SymbolicMathematics",
+  "domains": [
+   "ai4math",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "ml-discovery",
+   "symbolic-calculus"
+  ],
+  "note": "Deep Learning for Symbolic Mathematics"
+ },
+ {
+  "repo": "dso-org/deep-symbolic-optimization",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "A deep learning framework for symbolic optimization."
+ },
+ {
+  "repo": "SJ001/AI-Feynman",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "AI Feynman: physics-inspired symbolic regression that discovers closed-form equations from data."
+ },
+ {
+  "repo": "google-deepmind/alphaevolve_results",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery"
+  ],
+  "note": "Mathematical results and constructions found by AlphaEvolve, with notebooks to verify them."
+ },
+ {
+  "repo": "cavalab/srbench",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "ml-discovery",
+   "math-benchmarks"
+  ],
+  "note": "A living benchmark framework for symbolic regression"
+ },
+ {
+  "repo": "neuraloperator/neuraloperator",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-numerics"
+  ],
+  "note": "Learning in infinite dimension with neural operators."
+ },
+ {
+  "repo": "lululxvi/deepxde",
+  "domains": [
+   "ai4math",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "neural-numerics",
+   "pde-methods"
+  ],
+  "note": "A library for scientific machine learning and physics-informed learning"
+ },
+ {
+  "repo": "SciML/NeuralPDE.jl",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-numerics"
+  ],
+  "note": "Physics-Informed Neural Networks (PINN) Solvers of (Partial) Differential Equations for Scientific Machine Learning (SciML) accelerated simulation"
+ },
+ {
+  "repo": "SciML/DiffEqFlux.jl",
+  "domains": [
+   "ai4math",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "neural-numerics",
+   "ode-solvers"
+  ],
+  "note": "Pre-built implicit layer architectures with O(1) backprop, GPUs, and stiff+non-stiff DE solvers, demonstrating scientific machine learning (SciML) and physics-informed machine learning methods"
+ },
+ {
+  "repo": "rtqichen/torchdiffeq",
+  "domains": [
+   "ai4math",
+   "differential-equations"
+  ],
+  "subcategories": [
+   "neural-numerics",
+   "ode-solvers"
+  ],
+  "note": "Differentiable ODE solvers with full GPU support and O(1)-memory backpropagation."
+ },
+ {
+  "repo": "patrick-kidger/torchcde",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-numerics"
+  ],
+  "note": "Differentiable controlled differential equation solvers for PyTorch with GPU support and memory-efficient adjoint backpropagation."
+ },
+ {
+  "repo": "maziarraissi/PINNs",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-numerics"
+  ],
+  "note": "Physics Informed Deep Learning: Data-driven Solutions and Discovery of Nonlinear Partial Differential Equations"
+ },
+ {
+  "repo": "KindXiaoming/pykan",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-numerics",
+   "ml-discovery"
+  ],
+  "note": "Kolmogorov Arnold Networks"
+ },
+ {
+  "repo": "pdebench/PDEBench",
+  "domains": [
+   "ai4math"
+  ],
+  "subcategories": [
+   "neural-numerics",
+   "math-benchmarks"
+  ],
+  "note": "PDEBench: An Extensive Benchmark for Scientific Machine Learning"
+ },
+ {
+  "repo": "3b1b/manim",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ],
+  "note": "Animation engine for explanatory math videos"
+ },
+ {
+  "repo": "ManimCommunity/manim",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ],
+  "note": "A community-maintained Python framework for creating mathematical animations."
+ },
+ {
+  "repo": "3b1b/videos",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz",
+   "courses-problems"
+  ],
+  "note": "Code for the manim-generated scenes used in 3blue1brown videos"
+ },
+ {
+  "repo": "unconed/mathbox",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ],
+  "note": "Presentation-quality WebGL math graphing"
+ },
+ {
+  "repo": "helblazer811/ManimML",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ],
+  "note": "ManimML is a project focused on providing animations and visualizations of common machine learning concepts with the Manim Community Library."
+ },
+ {
+  "repo": "reanimate/reanimate",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ],
+  "note": "Haskell library for building declarative animations based on SVG graphics"
+ },
+ {
+  "repo": "jeertmans/manim-slides",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz"
+  ],
+  "note": "Tool for live presentations using manim"
+ },
+ {
+  "repo": "seeingtheory/Seeing-Theory",
+  "domains": [
+   "general-education",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "math-animation-viz",
+   "stochastic-processes",
+   "courses-problems"
+  ],
+  "note": "A visual introduction to probability and statistics."
+ },
+ {
+  "repo": "mauriciopoppe/function-plot",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-animation-viz",
+   "interactive-geometry"
+  ],
+  "note": "A versatile 2d function plotter"
+ },
+ {
+  "repo": "penrose/penrose",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting",
+   "math-animation-viz"
+  ],
+  "note": "Create beautiful diagrams just by typing notation in plain text."
+ },
+ {
+  "repo": "geogebra/geogebra",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "GeoGebra apps (mirror)"
+ },
+ {
+  "repo": "jsxgraph/jsxgraph",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "JSXGraph is a cross-browser library for interactive geometry, function plotting, charting, and data visualization in a web browser."
+ },
+ {
+  "repo": "CindyJS/CindyJS",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "A JavaScript framework for interactive (mathematical) content."
+ },
+ {
+  "repo": "KDE/kig",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "Interactive Geometry"
+ },
+ {
+  "repo": "numworks/epsilon",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "Modern graphing calculator operating system."
+ },
+ {
+  "repo": "Qalculate/libqalculate",
+  "domains": [
+   "general-education",
+   "computer-algebra"
+  ],
+  "subcategories": [
+   "interactive-geometry",
+   "exact-arithmetic"
+  ],
+  "note": "Qalculate! library and CLI"
+ },
+ {
+  "repo": "Qalculate/qalculate-gtk",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "Qalculate! GTK UI"
+ },
+ {
+  "repo": "sharkdp/numbat",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "interactive-geometry"
+  ],
+  "note": "A statically typed programming language for scientific computations with first class support for physical dimensions and units"
+ },
+ {
+  "repo": "mathjax/MathJax",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Beautiful and accessible math in all browsers"
+ },
+ {
+  "repo": "mathjax/MathJax-src",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "MathJax source code for version 3 and beyond"
+ },
+ {
+  "repo": "KaTeX/KaTeX",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Fast math typesetting for the web."
+ },
+ {
+  "repo": "arnog/mathlive",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Web components for math display and input"
+ },
+ {
+  "repo": "mathquill/mathquill",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Easily type math in your webapp"
+ },
+ {
+  "repo": "lukas-blecher/LaTeX-OCR",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "pix2tex: Using a ViT to convert images of equations into LaTeX code."
+ },
+ {
+  "repo": "VikParuchuri/texify",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Math OCR model that outputs LaTeX and markdown"
+ },
+ {
+  "repo": "facebookresearch/nougat",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Implementation of Nougat Neural Optical Understanding for Academic Documents"
+ },
+ {
+  "repo": "breezedeus/Pix2Text",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "An Open-Source Python3 tool with SMALL models for recognizing layouts, tables, math formulas (LaTeX), and text in images, converting them into Markdown format. A free alternative to Mathpix, empowering seamless conversion of visual content into text-based representations. 80+ languages are supported."
+ },
+ {
+  "repo": "harvardnlp/im2markup",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Neural model for converting Image-to-Markup (by Yuntian Deng yuntiandeng.com)"
+ },
+ {
+  "repo": "pgf-tikz/pgf",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "A Portable Graphic Format for TeX"
+ },
+ {
+  "repo": "vectorgraphics/asymptote",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting",
+   "math-animation-viz"
+  ],
+  "note": "2D & 3D TeX-Aware Vector Graphics Language"
+ },
+ {
+  "repo": "texmacs/texmacs",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Mirror of the GNU TeXmacs SVN"
+ },
+ {
+  "repo": "varkor/quiver",
+  "domains": [
+   "general-education",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "math-typesetting",
+   "category-higher-algebra"
+  ],
+  "note": "A modern commutative diagram editor for the web."
+ },
+ {
+  "repo": "ronkok/Temml",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "TeX-to-MathML conversion library in JavaScript"
+ },
+ {
+  "repo": "asciimath/asciimathml",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "A new home for asciimathml"
+ },
+ {
+  "repo": "Speech-Rule-Engine/speech-rule-engine",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Generating speech descriptions for XML structures"
+ },
+ {
+  "repo": "latex3/unicode-math",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "XeLaTeX/LuaLaTeX package for using unicode/OpenType maths fonts"
+ },
+ {
+  "repo": "stipub/stixfonts",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "OpenType Unicode fonts for Scientific, Technical, and Mathematical texts"
+ },
+ {
+  "repo": "brucemiller/LaTeXML",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "LaTeXML: a TeX and LaTeX to XML/HTML/ePub/MathML translator."
+ },
+ {
+  "repo": "kirel/detexify",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "math-typesetting"
+  ],
+  "note": "Latex Symbol Classifier Web Frontend"
+ },
+ {
+  "repo": "Experience-Monks/math-as-code",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "a cheat-sheet for mathematical notation in code form"
+ },
+ {
+  "repo": "hmemcpy/milewski-ctfp-pdf",
+  "domains": [
+   "general-education",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "category-higher-algebra"
+  ],
+  "note": "Bartosz Milewski's 'Category Theory for Programmers' unofficial PDF and LaTeX source"
+ },
+ {
+  "repo": "fastai/numerical-linear-algebra",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "dense-linear-algebra"
+  ],
+  "note": "Free online textbook of Jupyter notebooks for fast.ai Computational Linear Algebra course"
+ },
+ {
+  "repo": "mml-book/mml-book.github.io",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "Companion webpage to the book \"Mathematics For Machine Learning\""
+ },
+ {
+  "repo": "ossu/math",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "awesome-math"
+  ],
+  "note": "🧮  Path to a free self-taught education in Mathematics!"
+ },
+ {
+  "repo": "nayuki/Project-Euler-solutions",
+  "domains": [
+   "general-education",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "number-theory"
+  ],
+  "note": "Runnable code for solving Project Euler problems in Java, Python, Mathematica, Haskell."
+ },
+ {
+  "repo": "Khan/perseus",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "interactive-geometry"
+  ],
+  "note": "Perseus is Khan Academy's exercise question editor and renderer."
+ },
+ {
+  "repo": "jonkrohn/ML-foundations",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "Machine Learning Foundations: Linear Algebra, Calculus, Statistics & Computer Science"
+ },
+ {
+  "repo": "mitmath/1806",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "dense-linear-algebra"
+  ],
+  "note": "18.06 course at MIT"
+ },
+ {
+  "repo": "mitmath/18S096",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "18.S096 three-week course at MIT"
+ },
+ {
+  "repo": "mitmath/18335",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "approximation-quadrature"
+  ],
+  "note": "18.335 - Introduction to Numerical Methods course"
+ },
+ {
+  "repo": "mitmath/matrixcalc",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "autodiff-arrays"
+  ],
+  "note": "MIT IAP short course: Matrix Calculus for Machine Learning and Beyond"
+ },
+ {
+  "repo": "kenjihiranabe/The-Art-of-Linear-Algebra",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "dense-linear-algebra"
+  ],
+  "note": "Graphic notes on Gilbert Strang's \"Linear Algebra for Everyone\""
+ },
+ {
+  "repo": "Visualize-ML/Book4_Power-of-Matrix",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "dense-linear-algebra"
+  ],
+  "note": "Book_4_《矩阵力量》 |   鸢尾花书：从加减乘除到机器学习；上架！"
+ },
+ {
+  "repo": "Visualize-ML/Book3_Elements-of-Mathematics",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "Book_3_《数学要素》 |   鸢尾花书：从加减乘除到机器学习；上架；欢迎继续纠错，纠错多的同学还会有赠书！"
+ },
+ {
+  "repo": "Visualize-ML/Book5_Essentials-of-Probability-and-Statistics",
+  "domains": [
+   "general-education",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "statistical-computing"
+  ],
+  "note": "Book_5_《统计至简》 |   鸢尾花书：从加减乘除到机器学习；上架！"
+ },
+ {
+  "repo": "zlotus/notes-linear-algebra",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "dense-linear-algebra"
+  ],
+  "note": "线性代数笔记"
+ },
+ {
+  "repo": "vEnhance/napkin",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "An Infinitely Large Napkin"
+ },
+ {
+  "repo": "twjudson/aata",
+  "domains": [
+   "general-education",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "courses-problems",
+   "group-representation"
+  ],
+  "note": "Public repository for Abstact Algebra Theory and Applications"
+ },
+ {
+  "repo": "mathigon/textbooks",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-problems"
+  ],
+  "note": "Source code of Mathigon's interactive textbooks"
+ },
+ {
+  "repo": "rossant/awesome-math",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-math"
+  ],
+  "note": "A curated list of awesome mathematics resources"
+ },
+ {
+  "repo": "nschloe/awesome-scientific-computing",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-math"
+  ],
+  "note": ":sunglasses: Curated list of awesome software for numerical analysis and scientific computing"
+ },
+ {
+  "repo": "rocq-community/awesome-coq",
+  "domains": [
+   "general-education",
+   "logic-formal"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "proof-assistants"
+  ],
+  "note": "A curated list of awesome Coq libraries, plugins, tools, verification projects, and resources [maintainer=@palmskog]"
+ },
+ {
+  "repo": "FatemehTarashi/awesome-tda",
+  "domains": [
+   "general-education",
+   "geometry-topology"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "tda"
+  ],
+  "note": "A curated list of topological data analysis (TDA) resources and links."
+ },
+ {
+  "repo": "statebox/awesome-applied-ct",
+  "domains": [
+   "general-education",
+   "algebra-number-theory"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "category-higher-algebra"
+  ],
+  "note": "ACT community resources"
+ },
+ {
+  "repo": "kilianFatras/awesome-optimal-transport",
+  "domains": [
+   "general-education",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "nonlinear-global"
+  ],
+  "note": "A list of awesome papers and cool resources on optimal transport and its applications in general! As you will notice, this list is currently mostly focused on optimal transport for machine learning topics."
+ },
+ {
+  "repo": "lupantech/dl4math",
+  "domains": [
+   "general-education",
+   "ai4math"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "math-reasoning-llm"
+  ],
+  "note": "Resources of deep learning for mathematical reasoning (DL4MATH)."
+ },
+ {
+  "repo": "zhaoyu-li/DL4TP",
+  "domains": [
+   "general-education",
+   "ai4math"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "neural-theorem-proving"
+  ],
+  "note": "[COLM 2024] A Survey on Deep Learning for Theorem Proving"
+ },
+ {
+  "repo": "valeman/awesome-conformal-prediction",
+  "domains": [
+   "general-education",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "statistical-computing"
+  ],
+  "note": "A professionally curated list of awesome Conformal Prediction videos, tutorials, books, papers, PhD and MSc theses, articles and open-source libraries."
+ },
+ {
+  "repo": "dair-ai/Mathematics-for-ML",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "courses-problems"
+  ],
+  "note": "🧮  A collection of resources to learn mathematics for machine learning"
+ },
+ {
+  "repo": "ebrahimpichka/awesome-optimization",
+  "domains": [
+   "general-education",
+   "optimization-or"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "nonlinear-global"
+  ],
+  "note": "A curated list of mathematical optimization courses, lectures, books, notes, libraries, frameworks and software."
+ },
+ {
+  "repo": "xiaohanyu/awesome-tikz",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-math",
+   "math-typesetting"
+  ],
+  "note": "A curated list of awesome TikZ documentations, libraries and resources"
+ },
+ {
+  "repo": "apache/commons-math",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "general-math"
+  ],
+  "note": "Apache Commons Math"
+ },
+ {
+  "repo": "Hipparchus-Math/hipparchus",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "general-math"
+  ],
+  "note": "An efficient, general-purpose mathematics components library in the Java programming language"
+ },
+ {
+  "repo": "stdlib-js/stdlib",
+  "domains": [
+   "general-education",
+   "probability-statistics"
+  ],
+  "subcategories": [
+   "general-math",
+   "statistical-computing"
+  ],
+  "note": "✨ The fundamental numerical library for JavaScript and TypeScript. ✨                    ⭐️ Star to support our work!"
+ },
+ {
+  "repo": "gnu-octave/octave",
+  "domains": [
+   "general-education",
+   "numerical-analysis"
+  ],
+  "subcategories": [
+   "general-math",
+   "dense-linear-algebra"
+  ],
+  "note": "GNU Octave Mirror (https://www.octave.org/hg/octave).  Report bugs and submit pull requests (patches) at https://bugs.octave.org"
+ },
+ {
+  "repo": "SciRuby/sciruby",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "general-math"
+  ],
+  "note": "Tools for scientific computation in Ruby"
+ }
+]
