@@ -217,8 +217,6 @@ class MergeDedupTests(unittest.TestCase):
             self.assertEqual(qreport["hygiene"]["malformed_homepage_count"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class OwnerFloodCapTests(unittest.TestCase):
@@ -251,3 +249,41 @@ class SpuriousGoModuleTests(unittest.TestCase):
         self.assertFalse(is_spurious_go_module({"id": "go:github.com/foo/bar", "language": "Go"}))
         self.assertFalse(is_spurious_go_module({"id": "go:github.com/foo/bar", "language": ""}))
         self.assertFalse(is_spurious_go_module({"id": "pypi:uproot", "language": "Python"}))
+
+
+def _rec(full_name, platform_idx, desc, stars, src, url=""):
+    return {"full_name": full_name, "platform_idx": platform_idx, "desc": desc, "stars": stars, "forks": 0,
+            "src_mask": src, "flags": 0, "quality": 50.0, "install_cmd": "", "url": url}
+
+
+class ForgeMirrorFoldTests(unittest.TestCase):
+    def test_forge_mirror_slug(self) -> None:
+        self.assertEqual(map_mod.forge_mirror_slug("https://gitlab.com/PETSc/petsc.git"), "petsc/petsc")
+        self.assertEqual(map_mod.forge_mirror_slug("https://codeberg.org/a/b/"), "a/b")
+        self.assertIsNone(map_mod.forge_mirror_slug("https://gitlab.com/group/sub/repo"))
+        self.assertIsNone(map_mod.forge_mirror_slug("https://gitlab.inria.fr/why3/why3"))
+        self.assertIsNone(map_mod.forge_mirror_slug(""))
+
+    def test_github_mirror_folds_into_forge_card(self) -> None:
+        gh = _rec("petsc/petsc", 0, "Mirror of https://gitlab.com/petsc/petsc", 557, taxonomy.SOURCE_BIT["topic"])
+        gl = _rec("gitlab:petsc/petsc", 1, "PETSc", 190, taxonomy.SOURCE_BIT["gitlab"], "https://gitlab.com/petsc/petsc")
+        out, n = map_mod.fold_forge_mirrors([gh, gl])
+        self.assertEqual(n, 1)
+        self.assertEqual([r["full_name"] for r in out], ["gitlab:petsc/petsc"])
+        self.assertEqual(out[0]["stars"], 557)
+        self.assertTrue(out[0]["src_mask"] & taxonomy.SOURCE_BIT["topic"])
+
+    def test_forge_copy_folds_into_github_card(self) -> None:
+        gh = _rec("chakravala/Grassmann.jl", 0, "Differential geometric algebra", 521, taxonomy.SOURCE_BIT["topic"])
+        gl = _rec("gitlab:chakravala/Grassmann.jl", 1, "same", 2, taxonomy.SOURCE_BIT["gitlab"],
+                  "https://gitlab.com/chakravala/Grassmann.jl")
+        other = _rec("gitlab:acme/other", 1, "x", 1, taxonomy.SOURCE_BIT["gitlab"], "https://gitlab.com/acme/other")
+        out, n = map_mod.fold_forge_mirrors([gh, gl, other])
+        self.assertEqual(n, 1)
+        self.assertEqual([r["full_name"] for r in out], ["chakravala/Grassmann.jl", "gitlab:acme/other"])
+        self.assertEqual(out[0]["stars"], 521)
+        self.assertTrue(out[0]["src_mask"] & taxonomy.SOURCE_BIT["gitlab"])
+
+
+if __name__ == "__main__":
+    unittest.main()

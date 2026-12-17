@@ -1,56 +1,207 @@
 {
-  "generated_at": "2026-12-17T05:12:28Z",
+  "generated_at": "2026-12-17T22:57:03Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 106440,
-  "github_count": 79551,
-  "non_github_count": 26889,
-  "github_before_reclassify": 80488,
-  "github_purged_count": 0,
-  "carried_over_non_github": 14769,
+  "total_repos": 105770,
+  "github_count": 78892,
+  "non_github_count": 26878,
+  "github_before_reclassify": 79551,
+  "github_purged_count": 653,
+  "carried_over_non_github": 26780,
   "carried_over_purged": 0,
-  "filtered_out_count": 5101,
+  "filtered_out_count": 653,
   "top_reject_reasons": {
-    "registry_low_usage": 2342,
-    "non_github_no_math_evidence": 1688,
-    "owner_flood": 937,
-    "trap:stats_product": 19,
-    "placeholder": 15,
-    "trap:non_math_optimization": 13,
-    "trap:toy_calculator": 12,
-    "trap:game_math": 11,
-    "trap:network topology": 5,
-    "trap:tensorboard": 4,
-    "trap:image optimization": 3,
-    "trap:performance optimization": 3,
-    "trap:seo": 3,
-    "trap:text-to-speech": 3,
-    "trap:trading strategies": 3,
-    "trap:knowledge graph": 2,
-    "trap:proof of concept": 2,
-    "trap:raspberry pi": 2,
-    "trap:string interpolation": 2,
-    "empty_record": 1,
-    "trap:agent framework": 1,
-    "trap:backtesting": 1,
-    "trap:chatbot": 1,
+    "no_math_evidence": 569,
+    "insufficient_evidence": 22,
+    "awesome_non_math": 16,
+    "trap:ethereum": 6,
+    "trap:backtesting": 4,
+    "trap:android calculator": 2,
+    "trap:coding agents": 2,
+    "trap:game_math": 2,
+    "trap:non_math_optimization": 2,
+    "trap:solidity": 2,
+    "trap:toy_calculator": 2,
+    "trap:algorithmic trading": 1,
+    "trap:bitcoin": 1,
+    "trap:blockchain": 1,
     "trap:coding agent": 1,
-    "trap:cryptocurrency": 1
+    "trap:copilot": 1,
+    "trap:cs_exercises": 1,
+    "trap:defi": 1,
+    "trap:dsa": 1,
+    "trap:fault injection": 1,
+    "trap:game engine": 1,
+    "trap:godot": 1,
+    "trap:graph database": 1,
+    "trap:graphql": 1,
+    "trap:knowledge graph": 1
   },
-  "top_dropped_github_samples": [],
+  "top_dropped_github_samples": [
+    {
+      "full_name": "freeCodeCamp/freeCodeCamp",
+      "stars": 460315,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "microsoft/TypeScript",
+      "stars": 112064,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "deepseek-ai/DeepSeek-V3",
+      "stars": 105049,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "NationalSecurityAgency/ghidra",
+      "stars": 103228,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "elastic/elasticsearch",
+      "stars": 79539,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "tesseract-ocr/tesseract",
+      "stars": 77952,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "FFmpeg/FFmpeg",
+      "stars": 69647,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "deepfakes/faceswap",
+      "stars": 57648,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "ReactiveX/RxJava",
+      "stars": 48136,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "mitmproxy/mitmproxy",
+      "stars": 47706,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "grpc/grpc",
+      "stars": 45503,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "google/googletest",
+      "stars": 39886,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "PDFMathTranslate/PDFMathTranslate",
+      "stars": 39091,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "CMU-Perceptual-Computing-Lab/openpose",
+      "stars": 34665,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "zxing/zxing",
+      "stars": 34403,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "explosion/spaCy",
+      "stars": 34151,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "open-mmlab/mmdetection",
+      "stars": 33066,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "facebookresearch/fairseq",
+      "stars": 32199,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "openssl/openssl",
+      "stars": 31735,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "JaidedAI/EasyOCR",
+      "stars": 30226,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "taichi-dev/taichi",
+      "stars": 28501,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "rethinkdb/rethinkdb",
+      "stars": 27012,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "mozilla/DeepSpeech",
+      "stars": 26761,
+      "reason": "trap:raspberry pi"
+    },
+    {
+      "full_name": "argotorg/solidity",
+      "stars": 25780,
+      "reason": "trap:solidity"
+    },
+    {
+      "full_name": "processing/p5.js",
+      "stars": 24545,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "AlDanial/cloc",
+      "stars": 23719,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "meta/flow",
+      "stars": 22326,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "apache/mxnet",
+      "stars": 20785,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "plotly/plotly.py",
+      "stars": 18985,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "microsoft/CNTK",
+      "stars": 17581,
+      "reason": "no_math_evidence"
+    }
+  ],
   "hygiene": {
-    "unspecified_license_count": 57822,
-    "unspecified_license_pct": 54.32,
-    "other_language_count": 16513,
-    "other_language_pct": 15.51,
+    "unspecified_license_count": 57619,
+    "unspecified_license_pct": 54.48,
+    "other_language_count": 16477,
+    "other_language_pct": 15.58,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 106440
+    "unique_full_names": 105770
   },
   "platforms": {
-    "github": 79551,
-    "gitlab": 223,
+    "github": 78892,
+    "gitlab": 212,
     "swmath": 16128,
     "formal-libs": 750,
     "cas-packages": 314,
@@ -64,25 +215,25 @@
     "academic-web": 56
   },
   "domains": {
-    "algebra-number-theory": 7783,
-    "computer-algebra": 4910,
-    "geometry-topology": 6051,
-    "analysis": 6874,
-    "differential-equations": 9190,
-    "numerical-analysis": 17132,
-    "optimization-or": 16459,
-    "probability-statistics": 22934,
-    "discrete-combinatorics": 7691,
-    "logic-formal": 10996,
-    "coding-crypto": 3003,
-    "applied-modeling": 13853,
-    "ai4math": 2003,
-    "general-education": 16644
+    "algebra-number-theory": 7760,
+    "computer-algebra": 4886,
+    "geometry-topology": 6029,
+    "analysis": 6829,
+    "differential-equations": 9176,
+    "numerical-analysis": 17081,
+    "optimization-or": 16409,
+    "probability-statistics": 22874,
+    "discrete-combinatorics": 7638,
+    "logic-formal": 10958,
+    "coding-crypto": 2976,
+    "applied-modeling": 13778,
+    "ai4math": 1987,
+    "general-education": 16386
   },
   "thinnest_subcategories": [
     {
       "id": "math-benchmarks",
-      "count": 232
+      "count": 231
     },
     {
       "id": "math-reasoning-llm",
@@ -90,11 +241,11 @@
     },
     {
       "id": "awesome-math",
-      "count": 289
+      "count": 286
     },
     {
       "id": "symbolic-calculus",
-      "count": 318
+      "count": 316
     },
     {
       "id": "validated-numerics",
@@ -102,24 +253,24 @@
     },
     {
       "id": "stochastic-delay-de",
-      "count": 443
+      "count": 442
     },
     {
       "id": "bifurcation-continuation",
-      "count": 471
+      "count": 470
     },
     {
       "id": "tda",
-      "count": 508
+      "count": 506
     },
     {
       "id": "ml-discovery",
-      "count": 533
+      "count": 532
     },
     {
       "id": "neural-theorem-proving",
-      "count": 547
+      "count": 533
     }
   ],
-  "repos_json_bytes": 31745467
+  "repos_json_bytes": 31531708
 }

@@ -3,7 +3,7 @@ OpenMathIndex Multi-Platform Merger & Catalog Builder.
 
 Preserves all verified GitHub repositories from public/data/repos.json (and any
 snapshotted non-GitHub records on weekly runs), merges external platform crawls:
-  - .cache/ext_forges_pkgs.json   (gitlab.com, CERN/LIGO/DESY/IN2P3/ESRF/MPCDF GitLabs, SourceForge)
+  - .cache/ext_forges_pkgs.json   (gitlab.com, Inria/PLMlab and other institutional GitLabs, SourceForge)
   - .cache/ext_ecosystems.json    (ecosyste.ms PyPI/conda/CRAN/crates/Julia, CRAN Task Views, Spack, Debian Science, Octave, MATLAB)
   - .cache/ext_science_ai.json    (swMATH, AFP, Lean Reservoir, Rocq opam, GAP, Macaulay2, ACM TOMS, Zenodo, Hugging Face, OpenAlex)
   - .cache/ext_pkg_installs.json  (Optional GitHub slug -> crates/npm install command map)
@@ -457,6 +457,78 @@ def _reclassify_existing_record(
     return True, "accepted", updated
 
 
+# Public forges where a project's path is the same owner/repo its GitHub copy uses
+MIRROR_FORGE_HOSTS = ("gitlab.com", "codeberg.org", "framagit.org")
+# A GitHub description that says the repository is only a copy of the forge one
+_MIRROR_DESC_RE = re.compile(
+    r"\b(mirror(?:ed)? (?:of|from)|read-?only mirror|only a mirror|automatically mirrored|"
+    r"this is a mirror|github mirror)\b",
+    re.IGNORECASE,
+)
+
+
+def forge_mirror_slug(url: str | None) -> str | None:
+    """Lowercase owner/repo of a project URL on a public forge, or None for anything else."""
+    if not url:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(str(url).strip())
+    except ValueError:
+        return None
+    host = parsed.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if host not in MIRROR_FORGE_HOSTS:
+        return None
+    parts = [p for p in parsed.path.split("/") if p]
+    if len(parts) != 2:
+        return None
+    owner, repo = parts
+    if repo.lower().endswith(".git"):
+        repo = repo[:-4]
+    return f"{owner}/{repo}".lower() if owner and repo else None
+
+
+def fold_forge_mirrors(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """Show a project once when it is listed both on GitHub and on gitlab.com/codeberg.org/framagit.org.
+
+    The GitHub card stays, carrying the forge's source bit, unless its description says it is only a
+    mirror: then the forge card is the real home and takes over the GitHub card's stars and sources.
+    """
+    gh_by_slug = {
+        str(r["full_name"]).lower(): r for r in records if int(r.get("platform_idx") or 0) == 0
+    }
+    drop_ids: set[int] = set()
+    gitlab_bit = SOURCE_BIT["gitlab"]
+    for rec in records:
+        if int(rec.get("platform_idx") or 0) == 0:
+            continue
+        slug = forge_mirror_slug(rec.get("url"))
+        gh = gh_by_slug.get(slug) if slug else None
+        if gh is None or id(gh) in drop_ids:
+            continue
+        if _MIRROR_DESC_RE.search(str(gh.get("desc") or "")):
+            keep, gone = rec, gh
+            keep["stars"] = max(int(keep.get("stars") or 0), int(gone.get("stars") or 0))
+            keep["forks"] = max(int(keep.get("forks") or 0), int(gone.get("forks") or 0))
+            keep["quality"] = max(float(keep.get("quality") or 0), float(gone.get("quality") or 0))
+        else:
+            keep, gone = gh, rec
+            keep["src_mask"] = int(keep.get("src_mask") or 0) | gitlab_bit
+        keep["src_mask"] = int(keep.get("src_mask") or 0) | int(gone.get("src_mask") or 0)
+        keep["flags"] = int(keep.get("flags") or 0) | (int(gone.get("flags") or 0) & 8)
+        keep["install_cmd"] = prefer_install_cmd(
+            str(keep.get("install_cmd") or ""), str(gone.get("install_cmd") or "")
+        )
+        drop_ids.add(id(gone))
+    if not drop_ids:
+        return records, 0
+    return [r for r in records if id(r) not in drop_ids], len(drop_ids)
+
+
+# The no-reclassify audit stands down when it would drop more than this share of GitHub records
+AUDIT_MAX_DROP_RATIO = 0.05
+
 OWNER_FLOOD_CAP = 20
 OWNER_FLOOD_STARS = 5
 
@@ -590,8 +662,12 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     reject_reasons: dict[str, int] = {}
     filtered_out = 0
 
-    if reclassify and gh_records:
+    # Without --reclassify the same audit still runs, but only to drop records the current rules reject:
+    # carried-over fields stay as they are. Otherwise a taxonomy fix would never reach the catalog
+    # between full rebuilds, because weekly runs carry every earlier GitHub record over unchecked.
+    if gh_records:
         kept_gh: dict[str, dict[str, Any]] = {}
+        audit_drops: list[tuple[str, str]] = []
         for k, rec in gh_records.items():
             accepted, reason, updated = _reclassify_existing_record(
                 rec,
@@ -601,15 +677,27 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 seed_entry=gh_seeds_map.get(k),
             )
             if accepted:
-                kept_gh[k] = updated
+                kept_gh[k] = updated if reclassify else rec
             else:
+                audit_drops.append((k, reason))
+        if not reclassify and len(audit_drops) > AUDIT_MAX_DROP_RATIO * len(gh_records):
+            # A mass rejection means the rules or the inputs broke, not that thousands of repos stopped
+            # being mathematics: keep the catalog and let the next full rebuild settle it.
+            print(
+                f"  [Warn] GitHub audit would drop {len(audit_drops)}/{len(gh_records)} records "
+                f"(> {AUDIT_MAX_DROP_RATIO:.0%}); skipping the audit this run"
+            )
+        else:
+            for k, reason in audit_drops:
+                rec = gh_records[k]
                 filtered_out += 1
                 reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
                 dropped_gh_samples.append((int(rec.get("stars") or 0), rec["full_name"], reason))
-        gh_records = kept_gh
+            gh_records = kept_gh
         dropped_gh_samples.sort(key=lambda x: (-x[0], x[1].lower()))
+        label = "Reclassify" if reclassify else "Audit"
         print(
-            f"[Reclassify] GitHub audit: kept={len(gh_records)}/{gh_before_reclass} "
+            f"[{label}] GitHub audit: kept={len(gh_records)}/{gh_before_reclass} "
             f"(purged {gh_before_reclass - len(gh_records)} false positives)"
         )
 
@@ -1014,6 +1102,11 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 f"[Weekly Carry-Over] Preserved {carried_over} previously verified non-GitHub records "
                 f"(purged={carried_purged})."
             )
+
+    # A project hosted on GitLab/Codeberg and mirrored on GitHub (or the other way round) is one card
+    verified_records, mirrors_folded = fold_forge_mirrors(verified_records)
+    if mirrors_folded:
+        print(f"[Dedup] Folded {mirrors_folded} GitHub/forge mirror pairs into one card each")
 
     # Update repo_history for every verified record
     for r in verified_records:

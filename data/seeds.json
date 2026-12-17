@@ -609,16 +609,6 @@
   "note": "A Python CAS library"
  },
  {
-  "repo": "reduce-algebra/reduce-algebra",
-  "domains": [
-   "computer-algebra"
-  ],
-  "subcategories": [
-   "cas-systems"
-  ],
-  "note": "reduce-algebra: a portable general-purpose computer algebra system, automatically mirrored from https://svn.code.sf.net/p/reduce-algebra/code/. Please visit the REDUCE Homepage, https://reduce-algebra.sourceforge.io/, to report any bugs or request assistance."
- },
- {
   "repo": "grzegorzmazur/yacas",
   "domains": [
    "computer-algebra"
@@ -2070,18 +2060,6 @@
    "pde-methods"
   ],
   "note": "Multiphysics Object Oriented Simulation Environment: A robust, modern, extendable, finite element/finite volume framework that excels at creating complex multiphysics simulations."
- },
- {
-  "repo": "petsc/petsc",
-  "domains": [
-   "numerical-analysis",
-   "differential-equations"
-  ],
-  "subcategories": [
-   "sparse-iterative",
-   "pde-methods"
-  ],
-  "note": "Mirror of https://gitlab.com/petsc/petsc"
  },
  {
   "repo": "spectralDNS/shenfun",
