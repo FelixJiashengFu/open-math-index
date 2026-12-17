@@ -213,7 +213,7 @@ Every Monday at `03:00 UTC`, [`.github/workflows/weekly-sync.yml`](../.github/wo
 3. Run [`crawl_github_math.py`](../scripts/crawl_github_math.py). This includes the external-links channel.
 4. Merge with `merge_all_platforms.py` (`--reclassify` in full mode). A circuit breaker aborts the sync if the catalog would drop below 85% of its previous size.
 5. Enforce `verify_catalog.py` and `verify_methodology.py`.
-6. Regenerate the deterministic SVGs and the README numbers, rebuild the Vite app and deploy to GitHub Pages.
+6. Regenerate the deterministic SVGs and the README numbers, render the social preview PNG from its SVG with [`render_social_preview.py`](../scripts/render_social_preview.py), rebuild the Vite app and deploy to GitHub Pages.
 
 | Concept / invariant | Expression / definition | Implementation | Automated check |
 |---|---|---|---|

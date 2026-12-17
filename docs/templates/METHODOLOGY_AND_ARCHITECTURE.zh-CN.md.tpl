@@ -213,7 +213,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 3. 运行 [`crawl_github_math.py`](../scripts/crawl_github_math.py)，其中包含外部链接通道。
 4. 用 `merge_all_platforms.py` 合并（完整模式加 `--reclassify`）。如果目录规模将跌破上一版的 85%，熔断器会中止同步。
 5. 强制通过 `verify_catalog.py` 与 `verify_methodology.py`。
-6. 重新生成确定性 SVG 与 README 数字，重建 Vite 应用并部署到 GitHub Pages。
+6. 重新生成确定性 SVG 与 README 数字，用 [`render_social_preview.py`](../scripts/render_social_preview.py) 把分享预览 SVG 渲染成 PNG，重建 Vite 应用并部署到 GitHub Pages。
 
 | 概念 / 不变量 | 表达式 / 定义 | 实现 | 自动核验 |
 |---|---|---|---|

@@ -87,13 +87,28 @@ jobs:
           # 6. Re-render README & methodology numbers from the fresh catalog
           python scripts/render_docs.py
 
+      - name: Render social preview PNG
+        # Rasterizes docs/assets/social-preview.svg (rewritten by gen_visuals.py) into the og:image.
+        # Build-only runs re-render the committed SVG without committing. A failed render keeps the
+        # previous PNG and never blocks the sync.
+        if: github.event_name != 'push'
+        run: |
+          sudo apt-get update -qq || true
+          # Fonts named in the SVG's font stacks, so the runner renders them instead of fallbacks.
+          for pkg in fonts-noto-cjk fonts-jetbrains-mono; do
+            sudo apt-get install -y -qq --no-install-recommends "$pkg" > /dev/null \
+              || echo "::warning::Could not install $pkg; the social preview falls back to other fonts"
+          done
+          python3 scripts/render_social_preview.py \
+            || echo "::warning::social-preview.png was not re-rendered; keeping the previous image"
+
       - name: Commit and push updated catalog data
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         run: |
           git config user.name "openmathindex-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [[ -n "$(git status --porcelain public/data data/state docs README.md README.zh-CN.md)" ]]; then
-            git add public/data data/state docs README.md README.zh-CN.md
+          if [[ -n "$(git status --porcelain public/data public/social-preview.png data/state docs README.md README.zh-CN.md)" ]]; then
+            git add public/data public/social-preview.png data/state docs README.md README.zh-CN.md
             git commit -m "chore(data): weekly multi-platform math catalog sync [skip ci]"
             git push origin HEAD:main
           else
