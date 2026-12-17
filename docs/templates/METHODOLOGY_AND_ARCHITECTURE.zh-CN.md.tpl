@@ -193,7 +193,9 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
   - 合并 `public/data/desc_zh.json`（`{{desc_zh_n}}` 条人工中文简介）
-- 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开 200 余组中英数学同义词（定理证明 ↔ theorem proving、凸优化 ↔ convex optimization、拓扑数据分析 ↔ topological data analysis……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生 `indexOf` 扫描，而不是对每条记录各调用一次 `includes`。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每条基准查询与学科过滤计时，任何单次查询达到 60 ms 即判构建失败。
+- 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开 200 余组中英数学同义词（定理证明 ↔ theorem proving、凸优化 ↔ convex optimization、拓扑数据分析 ↔ topological data analysis……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生 `indexOf` 扫描，而不是对每条记录各调用一次 `includes`。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。多词查询中，一旦同时命中前面所有词的记录少于全库的六分之一，后续检索词就只检查这些记录的文本，不再重扫全部分组。
+- 相关度排序（默认排序）给每条命中记录一个分数 $`s = Q + (Q/100)^2 \cdot N + 15 \cdot D`$。其中 $`Q`$ 是 0–100 的质量分；所有检索词都出现在记录自身文本中（而不只是命中标签）时 $`D = 1`$。$`N`$ 是名称证据：名称等于查询时记 60（名称包含整个查询时记 40），名称中每出现一个检索词再加 10，最多计 3 个。计算前先去掉 `pypi:`、`lean:` 这类登记源前缀；不超过 4 个字符的检索词必须位于名称中某个词的开头。仓库名可以随意取，平方项让名称命中只对成熟项目起明显作用：一个 2 星、名为 `computer-algebra-system` 的仓库不会再排在 SymPy 前面。
+- [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 检查多词检索中旗舰工具排在前列，并为每条基准查询与学科过滤计时，任何单次查询达到 60 ms 即判构建失败。
 
 ---
 

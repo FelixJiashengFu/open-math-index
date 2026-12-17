@@ -508,6 +508,30 @@ function compileTermGroup(
   return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit, anyLabel };
 }
 
+// Relevance weights, on the same 0-100 scale as quality (see the quality-sort branch of filterAndSortRepos)
+const EXACT_NAME_BONUS = 60;
+const PHRASE_IN_NAME_BONUS = 40;
+const TERM_IN_NAME_BONUS = 10;
+const OWN_TEXT_BONUS = 15;
+const NAME_SEPARATORS_RE = /[-_.]+/g;
+
+/** "lean:openai/foo" -> "openai/foo": the registry prefix says where a record lives, not what it is called. */
+function nameWithoutRegistry(fullNameLower: string): string {
+  const colon = fullNameLower.indexOf(':');
+  if (colon <= 0) return fullNameLower;
+  const slash = fullNameLower.indexOf('/');
+  return slash < 0 || colon < slash ? fullNameLower.slice(colon + 1) : fullNameLower;
+}
+
+/** Short terms must start a word of the name: "ode" names "ode-solvers", not "vscode". */
+function nameHasTerm(name: string, term: string): boolean {
+  if (!SHORT_TERM_RE.test(term)) return name.includes(term);
+  for (let at = name.indexOf(term); at >= 0; at = name.indexOf(term, at + 1)) {
+    if (at === 0 || !isWordCode(name.charCodeAt(at - 1))) return true;
+  }
+  return false;
+}
+
 // Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
 const NARROW_SCAN_RATIO = 6;
 
@@ -683,22 +707,20 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       // Already pre-sorted by quality desc
       return out;
     }
-    // Precompute relevance boost once per match (O(M)) for instant sorting on 20k+ catalogs
+    // One relevance score per match (O(M)), then a plain numeric sort.
+    // score = quality + name evidence x quality/100 + own-text bonus. A name that repeats the query
+    // is cheap to have: a 2-star "computer-algebra-system" must not outrank SymPy, so a name match
+    // counts in proportion to the record's quality instead of ranking ahead of it.
     const primaryTerms = pq.termGroups.map((g) => g[0]);
     const qJoined = primaryTerms.join(' ');
     const slashQ = `/${qJoined}`;
-    const boost = new Uint8Array(list.length);
+    const score = new Float64Array(list.length);
     for (let i = 0; i < out.length; i++) {
       const r = out[i];
-      let b = 0;
+      const name = nameWithoutRegistry(r.fullNameLower);
       // Names with spaces are paper or record titles (Zenodo, swMATH): a hit there is not a name hit
-      const titleLike = r.fullNameLower.includes(' ');
-      if (r.fullNameLower === qJoined || r.fullNameLower.endsWith(slashQ)) {
-        // A generic word ("cfd") names many abandoned repos: only established ones take the top slot
-        if (r.quality >= 50) b += 60;
-      } else if (!titleLike && r.fullNameLower.includes(qJoined)) {
-        b += 40;
-      }
+      const titleLike = name.includes(' ');
+      let nameEvidence = 0;
       let nameHits = 0;
       let directAll = true;
       // Synonyms count as direct hits: a Lean library described as "theorem proving" ranks for 定理证明
@@ -706,7 +728,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         const cg = compiled[t];
         let inName = false;
         for (let v = 0; v < cg.minimal.length && !titleLike; v++) {
-          if (r.fullNameLower.includes(cg.minimal[v])) {
+          if (nameHasTerm(name, cg.minimal[v])) {
             inName = true;
             break;
           }
@@ -717,17 +739,19 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
           directAll = false;
         }
       }
-      b += nameHits > 3 ? 30 : nameHits * 10;
-      if (directAll) b += 15;
-      if (r.id >= 0 && r.id < boost.length) {
-        boost[r.id] = b;
+      if (!titleLike) {
+        const spaced = name.replace(NAME_SEPARATORS_RE, ' ');
+        if (name === qJoined || name.endsWith(slashQ) || spaced === qJoined || spaced.endsWith(slashQ)) {
+          nameEvidence += EXACT_NAME_BONUS;
+        } else if (spaced.includes(qJoined)) {
+          nameEvidence += PHRASE_IN_NAME_BONUS;
+        }
+        nameEvidence += Math.min(3, nameHits) * TERM_IN_NAME_BONUS;
       }
+      const trust = r.quality / 100;
+      score[r.id] = r.quality + nameEvidence * trust * trust + (directAll ? OWN_TEXT_BONUS : 0);
     }
-    out.sort((a, b) => {
-      const diff = boost[b.id] - boost[a.id];
-      if (diff !== 0) return diff;
-      return b.quality - a.quality || b.stars - a.stars;
-    });
+    out.sort((a, b) => score[b.id] - score[a.id] || b.stars - a.stars);
   } else if (filters.sort === 'stars') {
     out.sort((a, b) => b.stars - a.stars || b.quality - a.quality);
   } else if (filters.sort === 'pushed') {

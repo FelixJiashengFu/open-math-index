@@ -129,8 +129,28 @@ for (const [q, slug] of [
 
 // 3. Multi-term query must return a flagship
 const { hits: cvxHits } = runQuery('q="convex optimization python"', { q: 'convex optimization python' });
-if (!cvxHits.some((r) => r.fullNameLower === 'cvxpy/cvxpy')) {
-  fail('Searching "convex optimization python" did not return cvxpy');
+if (!cvxHits.slice(0, 3).some((r) => r.fullNameLower === 'cvxpy/cvxpy')) {
+  fail('Searching "convex optimization python" did not rank cvxpy in the top 3');
+}
+
+// 3a. Relevance order: a flagship must outrank small repos that merely carry the query in their name,
+//     and a registry prefix ("lean:", "pypi:") must not count as a name match
+for (const [q, slugs, topN] of [
+  ['lean', ['leanprover/lean4'], 1],
+  ['computer algebra system', ['sympy/sympy', 'gap-system/gap'], 5],
+  ['theorem prover', ['leanprover/lean4', 'rocq-prover/rocq'], 5],
+  ['finite element', ['mfem/mfem', 'fenics/dolfinx'], 5],
+  ['mixed integer programming', ['ergo-code/highs'], 5],
+  ['graph theory python', ['networkx/networkx'], 10],
+  ['topological data analysis', ['gudhi/gudhi-devel', 'scikit-tda/ripser.py'], 10],
+]) {
+  const hits = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q });
+  const top = hits.slice(0, topN).map((r) => r.fullNameLower);
+  if (!slugs.some((slug) => top.includes(slug))) {
+    fail(`Searching "${q}" did not rank any of ${slugs.join(', ')} in the top ${topN} (got ${top.join(', ')})`);
+  } else {
+    console.log(`  [ranking] "${q}" -> ${slugs.find((slug) => top.includes(slug))} in top ${topN}`);
+  }
 }
 
 // 3b. Later terms are tested only on records matching the earlier ones: the result must equal the
