@@ -74,6 +74,13 @@ console.log(
   `Hydrated v${raw.v || 1} catalog: ${catalog.repos.length.toLocaleString()} entries (${populatedPlatforms.length}/${catalog.platforms.length} populated platforms, ${meta.domains.length} domains, ${catalog.subcategories.length} subcategories) in ${hydrateMs.toFixed(2)} ms`
 );
 
+// One untimed query per code path first (single term, multi-term narrowing, negation, operators, CJK).
+// V8 compiles each path on first use; in the browser that happens during the first keystrokes, so the
+// latency gate below measures steady-state search, not one-time JIT warm-up.
+for (const q of ['algebra', 'linear algebra python', 'graph -awesome', 'lang:python stars:>10', '矩阵']) {
+  filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q });
+}
+
 function runQuery(label, patch) {
   const filters = { ...DEFAULT_FILTERS, ...patch };
   const t0 = performance.now();
@@ -124,6 +131,25 @@ for (const [q, slug] of [
 const { hits: cvxHits } = runQuery('q="convex optimization python"', { q: 'convex optimization python' });
 if (!cvxHits.some((r) => r.fullNameLower === 'cvxpy/cvxpy')) {
   fail('Searching "convex optimization python" did not return cvxpy');
+}
+
+// 3b. Later terms are tested only on records matching the earlier ones: the result must equal the
+//     intersection of the single-term searches, which each scan the whole catalog
+if (!catalog.repos.every((r, i) => r.id === i)) {
+  fail('Record ids must equal their index in catalog.repos (the search engine relies on it)');
+}
+for (const q of ['convex optimization python', 'lean theorem proving', 'finite element python', 'ode solver julia']) {
+  const multi = new Set(filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q }).map((r) => r.id));
+  let expected = null;
+  for (const term of q.split(' ')) {
+    const ids = new Set(filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q: term }).map((r) => r.id));
+    expected = expected === null ? ids : new Set([...expected].filter((id) => ids.has(id)));
+  }
+  if (multi.size !== expected.size || [...multi].some((id) => !expected.has(id))) {
+    fail(`Multi-term search "${q}" (${multi.size}) differs from the intersection of its terms (${expected.size})`);
+  } else {
+    console.log(`  [AND-narrowing] "${q}" = intersection of single terms (${multi.size} hits)`);
+  }
 }
 
 // 4. Bilingual Chinese search "定理证明" must return formal-proof flagships

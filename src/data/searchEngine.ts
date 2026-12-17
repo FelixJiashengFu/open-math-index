@@ -1,5 +1,5 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
-import type { LoadedCatalog, SearchLabels, SearchTextChunk } from './loadCatalog';
+import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
@@ -382,6 +382,8 @@ interface CompiledTermGroup {
   platHit: Uint8Array;
   srcBits: number;
   langHit: Uint8Array;
+  /** False when no field, subfield, platform, registry or language label matched: only textHit counts */
+  anyLabel: boolean;
 }
 
 // Short ASCII terms (ode, sat, fft, lean, sage) only match whole words: as substrings they would hit
@@ -443,16 +445,41 @@ function anyVariantIn(label: string, variants: string[]): boolean {
   return false;
 }
 
+/** Record id's own text, as a slice of its chunk (no copy in V8). */
+function recordTextOf(catalog: LoadedCatalog, id: number): string {
+  const chunk = catalog.searchText[catalog.textChunk[id]];
+  const k = catalog.textSlot[id];
+  const end = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+  return chunk.text.slice(chunk.starts[k], end);
+}
+
+/**
+ * candidates: record ids that already match every earlier term group. When given, only their text is
+ * tested; records outside the set fail an earlier group anyway, so their textHit stays 0.
+ */
 function compileTermGroup(
   variants: string[],
-  labels: SearchLabels,
-  chunks: SearchTextChunk[],
-  size: number,
+  catalog: LoadedCatalog,
+  candidates: Int32Array | null,
 ): CompiledTermGroup {
+  const labels = catalog.searchLabels;
   // A variant that contains another variant only matches records the shorter one already matches
   const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && coveredBy(v, u)));
-  const textHit = new Uint8Array(size);
-  for (const v of minimal) markTextHits(chunks, v, textHit);
+  const textHit = new Uint8Array(catalog.repos.length);
+  if (candidates === null) {
+    for (const v of minimal) markTextHits(catalog.searchText, v, textHit);
+  } else {
+    for (let c = 0; c < candidates.length; c++) {
+      const id = candidates[c];
+      const text = recordTextOf(catalog, id);
+      for (let v = 0; v < minimal.length; v++) {
+        if (coveredBy(text, minimal[v])) {
+          textHit[id] = 1;
+          break;
+        }
+      }
+    }
+  }
   let domBits = 0;
   labels.domains.forEach((d, i) => {
     if (anyVariantIn(d, variants)) domBits |= 1 << i;
@@ -477,7 +504,30 @@ function compileTermGroup(
   labels.langs.forEach((l, i) => {
     if (anyVariantIn(l, variants)) langHit[i] = 1;
   });
-  return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
+  const anyLabel = domBits !== 0 || anySub || srcBits !== 0 || platHit.includes(1) || langHit.includes(1);
+  return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit, anyLabel };
+}
+
+// Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
+const NARROW_SCAN_RATIO = 6;
+
+/** A record matches a term group through a label (field, subfield, platform, registry, language) or its text. */
+function groupMatches(cg: CompiledTermGroup, r: RepoRecord): boolean {
+  const effDom = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
+  if (
+    (cg.domBits & effDom) !== 0 ||
+    cg.platHit[r.platformIdx] === 1 ||
+    (cg.srcBits & r.srcMask) !== 0 ||
+    cg.langHit[r.langIdx] === 1
+  ) {
+    return true;
+  }
+  if (cg.anySub) {
+    for (let k = 0; k < r.subIdxs.length; k++) {
+      if (cg.subHit[r.subIdxs[k]] === 1) return true;
+    }
+  }
+  return cg.textHit[r.id] === 1;
 }
 
 export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
@@ -516,9 +566,31 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const termGroupCount = pq.termGroups.length;
   const negCount = pq.negTerms.length;
   const hasStarOp = pq.starsMin >= 0 || pq.starsMax < Infinity;
-  const compiled = pq.termGroups.map((variants) =>
-    compileTermGroup(variants, catalog.searchLabels, catalog.searchText, list.length),
-  );
+  // Compile term groups in order. Once the records matching every earlier group are a small share of the
+  // catalog, the next group tests only their text instead of scanning every chunk again.
+  const compiled: CompiledTermGroup[] = [];
+  let candidates: Int32Array | null = null;
+  for (let g = 0; g < termGroupCount; g++) {
+    const narrow = candidates !== null && candidates.length * NARROW_SCAN_RATIO < list.length;
+    const cg = compileTermGroup(pq.termGroups[g], catalog, narrow ? candidates : null);
+    compiled.push(cg);
+    if (g + 1 < termGroupCount) {
+      const next: number[] = [];
+      if (candidates === null && !cg.anyLabel) {
+        // Text-only match: the candidates are exactly the text hits
+        const hit = cg.textHit;
+        for (let id = 0; id < hit.length; id++) if (hit[id] === 1) next.push(id);
+      } else if (candidates === null) {
+        for (let i = 0; i < list.length; i++) if (groupMatches(cg, list[i])) next.push(list[i].id);
+      } else {
+        for (let c = 0; c < candidates.length; c++) {
+          const r = list[candidates[c]]; // hydrateCatalog assigns id = index in repos
+          if (groupMatches(cg, r)) next.push(r.id);
+        }
+      }
+      candidates = Int32Array.from(next);
+    }
+  }
   let negHit: Uint8Array | null = null;
   if (negCount > 0) {
     negHit = new Uint8Array(list.length);
@@ -592,25 +664,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     // Multi-term keyword + bilingual synonym match: label hits (domain, subfield, platform, registry,
     // language) are bitmask tests compiled once per query; only the record's own text is scanned
     if (termGroupCount > 0) {
-      const effDom = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
       let matchedAll = true;
       for (let g = 0; g < termGroupCount; g++) {
-        const cg = compiled[g];
-        let matchedGroup =
-          (cg.domBits & effDom) !== 0 ||
-          cg.platHit[r.platformIdx] === 1 ||
-          (cg.srcBits & r.srcMask) !== 0 ||
-          cg.langHit[r.langIdx] === 1;
-        if (!matchedGroup && cg.anySub) {
-          for (let k = 0; k < r.subIdxs.length; k++) {
-            if (cg.subHit[r.subIdxs[k]] === 1) {
-              matchedGroup = true;
-              break;
-            }
-          }
-        }
-        if (!matchedGroup && cg.textHit[r.id] === 1) matchedGroup = true;
-        if (!matchedGroup) {
+        if (!groupMatches(compiled[g], r)) {
           matchedAll = false;
           break;
         }
@@ -645,7 +701,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       }
       let nameHits = 0;
       let directAll = true;
-      // Synonyms count as direct hits: a LIGO tool described as "gravitational wave" ranks for 引力波
+      // Synonyms count as direct hits: a Lean library described as "theorem proving" ranks for 定理证明
       for (let t = 0; t < termGroupCount; t++) {
         const cg = compiled[t];
         let inName = false;
