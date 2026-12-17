@@ -144,6 +144,21 @@ class RelevanceTests(unittest.TestCase):
         self.assertTrue(score_math_relevance(repo, {"topic", "arxiv"})[0])
         self.assertTrue(score_math_relevance({**repo, "stars": 2}, {"topic"})[0])
 
+    def test_swmath_does_not_vouch_for_popular_non_math_github_repos(self):
+        # swMATH lists any package a mathematics paper cites, so its link alone cannot carry a big general repo
+        compiler = {"full_name": "microsoft/TypeScript", "platform": "github", "stars": 100000,
+                    "description": "TypeScript is a superset of JavaScript that compiles to clean JavaScript output.",
+                    "topics": ["typescript", "javascript", "language"]}
+        self.assertFalse(accepted(compiler, ("swmath",)))
+        # A small research code it links still counts, and a big one with its own math evidence stays
+        small = {"full_name": "someone/univsos", "platform": "github", "stars": 3,
+                 "description": "Univariate polynomial certificates", "topics": []}
+        self.assertTrue(accepted(small, ("swmath",)))
+        solver = {"full_name": "acme/fast-ode", "platform": "github", "stars": 5000,
+                  "description": "Numerical solvers for ordinary differential equations",
+                  "topics": ["differential-equations", "numerical-methods"]}
+        self.assertTrue(accepted(solver, ("swmath",)))
+
     def test_exercise_collections_rejected_but_project_euler_kept(self):
         dump = {"full_name": "someone/Competitive-Programming", "platform": "github", "stars": 40,
                 "description": "My competitive programming solutions: number theory, combinatorics and graph theory",

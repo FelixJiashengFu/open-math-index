@@ -46,10 +46,10 @@ OpenMathIndex 是一个确定性的数学软件发现、去重与检索系统，
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-当前目录共有 **106,440** 个已核验工具：GitHub 上 **79,551** 个，GitHub 之外 **26,889** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
+当前目录共有 **105,770** 个已核验工具：GitHub 上 **78,892** 个，GitHub 之外 **26,878** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
 
-- **93,288 个工具（`87.6%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只在 AFP 中的证明开发、ACM TOMS 算法、GAP 与 Macaulay2 程序包，以及只被 swMATH 收录的研究代码。
-- **13,152 个工具（`12.4%`）** 被两个或更多通道确认：$`c_i=2`$ 的 10,337 个，$`c_i=3`$ 的 1,900 个，$`c_i \ge 4`$ 的 915 个。
+- **92,662 个工具（`87.6%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只在 AFP 中的证明开发、ACM TOMS 算法、GAP 与 Macaulay2 程序包，以及只被 swMATH 收录的研究代码。
+- **13,108 个工具（`12.4%`）** 被两个或更多通道确认：$`c_i=2`$ 的 10,296 个，$`c_i=3`$ 的 1,898 个，$`c_i \ge 4`$ 的 914 个。
 
 外部爬虫找到的 GitHub 链接还会回流给 GitHub 爬虫（`channel_external_links`）。因此被 swMATH、Lean Reservoir、PyPI 或 Zenodo 链接的 GitHub 仓库，会在其规范卡片上保留这些来源位。
 
@@ -94,10 +94,10 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-全部 **106,440** 条记录与 **69 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 145{,}523`$，即平均每个工具 **1.367** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
+全部 **105,770** 条记录与 **69 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 144{,}767`$，即平均每个工具 **1.369** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
 
 ```math
-H(D) = -\sum_{d} p_d \log_2 p_d = 3.568\text{ bits}
+H(D) = -\sum_{d} p_d \log_2 p_d = 3.567\text{ bits}
 \qquad
 \left(\frac{H(D)}{\log_2 14} = 93.7\%\text{ of maximum uniformity}\right).
 ```
@@ -144,19 +144,19 @@ R(365) = \frac{22}{e} \approx 8.093.
 - **来源分 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档扣分**：`is_archived` 为真时扣 `18.0` 分，第 4 项核验检查该值是否精确。
 
-全部 106,440 条记录的质量分范围为 $`[1.0, 99.8]`$，中位数 **37.5**，均值 **38.76**。
+全部 105,770 条记录的质量分范围为 $`[1.0, 99.8]`$，中位数 **37.4**，均值 **38.60**。
 
 ---
 
 ## 5. 星标长尾集中度（洛伦兹曲线、基尼系数）与小众宝藏
 
-把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 79{,}551`$），基尼系数为：
+把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 78{,}892`$），基尼系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9327.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9012.
 ```
 
-分布极度偏斜（$`G = 0.9327`$）：**前 1% 的仓库拥有 65.1% 的星标**，而 **87.9% 的 GitHub 数学仓库不足 60 星**。因此 OpenMathIndex 设有**小众宝藏**识别（`flags & 4`）：
+分布极度偏斜（$`G = 0.9012`$）：**前 1% 的仓库拥有 53.5% 的星标**，而 **88.3% 的 GitHub 数学仓库不足 60 星**。因此 OpenMathIndex 设有**小众宝藏**识别（`flags & 4`）：
 
 ```math
 \begin{aligned}
@@ -165,7 +165,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.93
 \end{aligned}
 ```
 
-人工信号指种子、JOSS 论文、数学组织成员身份或 arXiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；swMATH、形式化档案库、计算机代数包、Netlib 与 Zenodo 等人工登记库视为活跃；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **40,234 个工具（`37.8%`）** 属于活跃小众宝藏。
+人工信号指种子、JOSS 论文、数学组织成员身份或 arXiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；swMATH、形式化档案库、计算机代数包、Netlib 与 Zenodo 等人工登记库视为活跃；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **40,119 个工具（`37.9%`）** 属于活跃小众宝藏。
 
 ---
 
@@ -180,21 +180,21 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.93
    - 研究所或项目的专属主页
    - `(platform, id)` 二元组
 
-   [`normalizers.py`](../scripts/normalizers.py) 还会规范 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`106{,}440`$ 条记录中 **`full_name` 重复数为零**（第 15 项核验）。
+   [`normalizers.py`](../scripts/normalizers.py) 还会规范 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`105{,}770`$ 条记录中 **`full_name` 重复数为零**（第 15 项核验）。
 
 ---
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
 
-浏览器无需后端服务器即可即时筛选全部 106,440 条记录。`public/data/repos.json` 把每条记录压成 **21 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
+浏览器无需后端服务器即可即时筛选全部 105,770 条记录。`public/data/repos.json` 把每条记录压成 **21 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
 
-- 列式 `repos.json` 为 **`30.27 MB`**，键值对象 JSON 则为 **`52.8 MB`**，压缩比 **1.75×**（体积减少 **42.9%**，gzip 传输约 `9.6 MB`）。
+- 列式 `repos.json` 为 **`30.07 MB`**，键值对象 JSON 则为 **`52.5 MB`**，压缩比 **1.75×**（体积减少 **42.9%**，gzip 传输约 `9.6 MB`）。
 - 前端加载（[`hydrateCatalog`](../src/data/loadCatalog.ts)）依次完成：
   - 一次性转小写
   - 把每条记录自身的文本（名称、简介、话题、人工中文简介）按约 1,024 条一组打包。含中日韩或其他宽字符的记录单独成组，其余文本在 V8 中保持单字节存储
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
-  - 合并 `public/data/desc_zh.json`（`911` 条人工中文简介）
+  - 合并 `public/data/desc_zh.json`（`1,017` 条人工中文简介）
 - 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开 200 余组中英数学同义词（定理证明 ↔ theorem proving、凸优化 ↔ convex optimization、拓扑数据分析 ↔ topological data analysis……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生 `indexOf` 扫描，而不是对每条记录各调用一次 `includes`。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。多词查询中，一旦同时命中前面所有词的记录少于全库的六分之一，后续检索词就只检查这些记录的文本，不再重扫全部分组。
 - 相关度排序（默认排序）给每条命中记录一个分数 $`s = Q + (Q/100)^2 \cdot N + 15 \cdot D`$。其中 $`Q`$ 是 0–100 的质量分；所有检索词都出现在记录自身文本中（而不只是命中标签）时 $`D = 1`$。$`N`$ 是名称证据：名称等于查询时记 60（名称包含整个查询时记 40），名称中每出现一个检索词再加 10，最多计 3 个。计算前先去掉 `pypi:`、`lean:` 这类登记源前缀；不超过 4 个字符的检索词必须位于名称中某个词的开头。仓库名可以随意取，平方项让名称命中只对成熟项目起明显作用：一个 2 星、名为 `computer-algebra-system` 的仓库不会再排在 SymPy 前面。
 - [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 检查多词检索中旗舰工具排在前列，并为每条基准查询与学科过滤计时，任何单次查询达到 60 ms 即判构建失败。
@@ -224,7 +224,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.93
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9、#17 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$（$`s^\star = 2{,}153`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1、#3 |
 | 活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$（$`t_{1/2} = 253\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2、#4 |
-| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9327`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
-| 划分守恒 | 平台 = 语言 = 许可证 = $`106{,}440`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
+| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9012`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
+| 划分守恒 | 平台 = 语言 = 许可证 = $`105{,}770`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
 | 规范去重 | `extract_github_slug` + DOI + 规范 URL/主页 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、#13 |
 | 列式检索 | 21 列元组（`1.75×`），运算符 + 位掩码过滤（单次 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、#19 |

@@ -802,6 +802,10 @@ VOUCHING_SIGNALS = frozenset({
 })
 
 
+# From this many stars up, a GitHub repository linked only from swMATH needs mathematical evidence of its own
+SWMATH_GITHUB_TRUST_MAX_STARS = 1000
+
+
 def _registry_prefix(lower_name: str) -> str:
     return lower_name.split(":", 1)[0] if ":" in lower_name else ""
 
@@ -858,7 +862,17 @@ def score_math_relevance(
     unique_math_hits = {m.lower() for m in math_hits}
     strict_topic_hits = topics & STRICT_MATH_TOPICS
     specific_topic_hits = strict_topic_hits - GENERIC_MATH_TOPICS
-    curated_vertical = bool(norm_signals & {"afp", "lean", "rocq", "cas", "netlib", "swmath", "academic"})
+    # swMATH lists every package cited in the mathematical literature, compilers, web frameworks and
+    # reverse-engineering suites included (TypeScript, gRPC, Ghidra). For a popular GitHub repository a
+    # swMATH link says "some paper used this", not "this is mathematical software", so it does not stand
+    # in for mathematical evidence there. Small research repositories, which swMATH mostly links because a
+    # paper published them, keep it, and so do standalone swMATH records: they have nothing else to go on.
+    vertical_signals = (
+        norm_signals - {"swmath"}
+        if platform == "github" and stars >= SWMATH_GITHUB_TRUST_MAX_STARS
+        else norm_signals
+    )
+    curated_vertical = bool(vertical_signals & {"afp", "lean", "rocq", "cas", "netlib", "swmath", "academic"})
 
     # Homonym traps unless counterbalanced by strong mathematical evidence
     if trap_hits and len(unique_math_hits) < 2 and not strict_topic_hits and not curated_vertical:
@@ -955,7 +969,7 @@ def score_math_relevance(
     score += min(45, len(unique_math_hits) * 15)
 
     trusted_verticals = {"afp", "lean", "rocq", "cas", "netlib", "academic", "swmath"}
-    has_trusted_vertical = bool(norm_signals & trusted_verticals)
+    has_trusted_vertical = bool(vertical_signals & trusted_verticals)
     hint_topics = {t for t in topics if t in _ARXIV_TOPIC_TO_SUB or t in _MSC_TOPIC_TO_SUB}
     if hint_topics and owner not in MEGA_NON_MATH_ORGS and not (stars >= 3000 and not unique_math_hits and not strict_topic_hits):
         has_trusted_vertical = True

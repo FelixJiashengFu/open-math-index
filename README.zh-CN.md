@@ -7,10 +7,10 @@
 <h1>OpenMathIndex · 全球多平台开源数学软件图谱</h1>
 
 <p><b>每周自动更新的开源数学软件全景图谱：代数与数论、计算机代数、几何与拓扑、微分方程、数值分析、最优化、概率统计、组合与图论、形式化证明、密码数学与数学 AI</b><br>
-106,440 个已核验工具 · 13 大平台 · 28 条发现通道 · 14 大数学学科 · 69 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
+105,770 个已核验工具 · 13 大平台 · 28 条发现通道 · 14 大数学学科 · 69 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="在线图谱 106,440 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-106%2C440%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="在线图谱 105,770 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-105%2C770%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
   <a href="#生态全景13-大代码与数学平台"><img alt="平台与通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-13%20%C2%B7%2028%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
   <a href="#14-大数学学科"><img alt="学科与子方向" src="https://img.shields.io/badge/%E6%95%B0%E5%AD%A6%E5%AD%A6%E7%A7%91-14%20%C2%B7%2069%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="20 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-20%20%E9%A1%B9-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.zh.svg" width="920" alt="各学科的收录量和学科交集。条形图列出 14 个学科的数量与占比，热图显示每对学科共有的条目数。">
 
-<sub>图 A 的占比以全库 106,440 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
+<sub>图 A 的占比以全库 105,770 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
 
 </div>
 
@@ -56,49 +56,49 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>106,440</h3><sub>已核验数学工具<br>79,551 个 GitHub · 26,889 个 GitHub 之外</sub></td>
+    <td align="center" width="25%"><h3>105,770</h3><sub>已核验数学工具<br>78,892 个 GitHub · 26,878 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>13 × 28</h3><sub>有收录的平台<br>× 发现通道</sub></td>
-    <td align="center" width="25%"><h3>40,234</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.9327 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>30.27 MB 列式索引（1.75×）</sub></td>
+    <td align="center" width="25%"><h3>40,119</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.9012 的长尾</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>30.07 MB 列式索引（1.75×）</sub></td>
   </tr>
 </table>
 
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
-| **交互式浏览并筛选全部 106,440 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-math-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 定理证明 ↔ theorem proving）；14 大学科、13 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
-| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 28 位来源掩码、基尼系数 $`G=0.9327`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.75×`），外加 911 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **交互式浏览并筛选全部 105,770 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-math-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 定理证明 ↔ theorem proving）；14 大学科、13 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
+| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 28 位来源掩码、基尼系数 $`G=0.9012`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.75×`），外加 1,017 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的数学工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-math-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 13 个代码平台或注册表的推荐，并支持批量 GraphQL 刷新 |
 
 三项工程保证：
 
 1. **拒绝数学同名词误收**：数学词汇常与无关软件撞名，如 `matrix`（Matrix 聊天服务器）、`prime`（PrimeNG、PrimeFaces）、`sigma`（Sigma 检测规则、sigma.js）、`pi`（Pi-hole、树莓派）、`vector`（矢量图形与向量数据库）、`graph`（GraphQL）、`kernel`（操作系统内核）、`topology`（网络拓扑）以及 `stats`（主页统计卡片）。每个候选都要经过 [`score_math_relevance`](scripts/taxonomy.py) 的负边界守卫，刷题算法合集与通用大模型框架同样会被拒收；可信数学组织、形式化档案库与计算机代数生态优先。单元测试与目录门禁会检查这一点。
-2. **每个工具只出现一次**：当 PyPI、conda、CRAN、Spack、Zenodo、swMATH、AFP、Lean 或 Rocq 记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片，来源位、规范化许可证、安装命令与同行评审标记一并保留。全部 106,440 条记录中 **`full_name` 重复数为零**。
-3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`106{,}440`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
+2. **每个工具只出现一次**：当 PyPI、conda、CRAN、Spack、Zenodo、swMATH、AFP、Lean 或 Rocq 记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片，来源位、规范化许可证、安装命令与同行评审标记一并保留。全部 105,770 条记录中 **`full_name` 重复数为零**。
+3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`105{,}770`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
 
 ---
 
 ## 生态全景（13 大代码与数学平台）
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="各平台收录量（对数刻度），以及最常见的十种语言和许可证标注。25.3% 的条目来自 GitHub 之外。">
+<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="各平台收录量（对数刻度），以及最常见的十种语言和许可证标注。25.4% 的条目来自 GitHub 之外。">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | 平台 ID | 集成来源与覆盖范围 | 工具数 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 463 个严格话题、97 条 README 查询、207 个数学组织、14 个 awesome 清单、JOSS、arXiv 代码链接、crates.io、npm、802 个人工种子 | **79,551** | 74.7% |
+| 0 | `github` | 463 个严格话题、97 条 README 查询、207 个数学组织、14 个 awesome 清单、JOSS、arXiv 代码链接、crates.io、npm、800 个人工种子 | **78,892** | 74.6% |
 | 1 | `swmath` | zbMATH Open 中的 swMATH：数学文献引用的软件，按 MSC 2020 分类 | **16,128** | 15.2% |
 | 2 | `conda-pypi` | 经 ecosyste.ms 汇总的 PyPI、conda-forge、CRAN 任务视图、Spack 与 Debian Science 软件包 | **5,200** | 4.9% |
 | 3 | `sourceforge` | 经典开源数学工具（`Maxima`、`REDUCE`、`lp_solve`、`msieve`、`MatCont`、`JAGS`、`gnuplot`） | **1,140** | 1.1% |
 | 4 | `zenodo` | Zenodo 上带 DOI 的科研软件存档 | **1,090** | 1.0% |
 | 5 | `formal-libs` | Isabelle 形式证明档案库 (AFP)、Lean Reservoir 与 Rocq/Coq opam 仓库 | **750** | 0.7% |
 | 6 | `journals` | 经 OpenAlex 收录的软件论文（`ACM TOMS`、`Mathematical Programming Computation`、`Journal of Statistical Software`、`Journal of Software for Algebra and Geometry`）。可选：需要 `OPENALEX_API_KEY` | **706** | 0.7% |
-| 7 | `netlib` | Netlib 与 ACM TOMS 算法集 (CALGO)：经评审的数值算法与经典 Fortran 库 | **583** | 0.5% |
+| 7 | `netlib` | Netlib 与 ACM TOMS 算法集 (CALGO)：经评审的数值算法与经典 Fortran 库 | **583** | 0.6% |
 | 8 | `huggingface` | 数学推理与定理证明模型、数学数据集（`MATH`、`GSM8K`、`miniF2F`、`NuminaMath`）与 Spaces | **491** | 0.5% |
 | 9 | `cas-packages` | GAP 程序包发行版与 Macaulay2 程序包（含认证包标记） | **314** | 0.3% |
-| 10 | `gitlab` | GitLab.com、Framagit、Codeberg 与研究机构代码平台：`gitlab.inria.fr`、PLMlab (CNRS)、斯特拉斯堡、马普所马格德堡、KDE、ONELAB、DUNE（`Eigen`、`PETSc`、`CADO-NFS`、`Why3`、`Gmsh`） | **223** | 0.2% |
+| 10 | `gitlab` | GitLab.com、Framagit、Codeberg 与研究机构代码平台：`gitlab.inria.fr`、PLMlab (CNRS)、斯特拉斯堡、马普所马格德堡、KDE、ONELAB、DUNE（`Eigen`、`PETSc`、`CADO-NFS`、`Why3`、`Gmsh`） | **212** | 0.2% |
 | 11 | `julia-matlab` | Julia General 注册表、Octave 包与 MATLAB File Exchange | **208** | 0.2% |
 | 12 | `academic-web` | 研究所官网与数学数据库（`GMP`、`MPFR`、`PARI/GP`、`nauty`、`Mizar`、`TPTP`、`MIPLIB`、`OEIS`、`DLMF`） | **56** | 0.1% |
 
@@ -108,26 +108,26 @@
 
 ## 14 大数学学科
 
-每条记录带有 14 位学科掩码（`domMask`）和指向 69 个子方向的索引列表（`subIdxs`）。全部 106,440 条记录共有 **145,523** 次学科归属，平均 **每个工具 1.367 个学科**。香农熵 $`H = 3.568\text{ bits}`$，为 $`\log_2 14`$ 的 **93.7%**：
+每条记录带有 14 位学科掩码（`domMask`）和指向 69 个子方向的索引列表（`subIdxs`）。全部 105,770 条记录共有 **144,767** 次学科归属，平均 **每个工具 1.369 个学科**。香农熵 $`H = 3.567\text{ bits}`$，为 $`\log_2 14`$ 的 **93.7%**：
 
 <!-- oci:sort-rows col=5 -->
 
 | # | 学科 ID | 中英文范围 | 子方向 | 收录工具 | 代表性旗舰 |
 |---:|---|---|---:|---:|---|
-| 1 | `probability-statistics` | 概率论与数理统计 · Probability & Statistics | 6 | **22,934** | `Stan`、`PyMC`、`statsmodels`、`R`、`lme4`、`emcee`、`GPyTorch` |
-| 2 | `numerical-analysis` | 数值分析与科学计算 · Numerical Analysis & Scientific Computing | 5 | **17,132** | `NumPy`、`SciPy`、`LAPACK`、`OpenBLAS`、`Eigen`、`PETSc`、`SuiteSparse` |
-| 3 | `general-education` | 通用数学、教育与可视化 · General Math, Education & Visualization | 6 | **16,644** | `manim`、`GeoGebra`、`MathJax`、`KaTeX`、`Mathigon`、awesome 清单 |
-| 4 | `optimization-or` | 最优化与运筹学 · Optimization & Operations Research | 6 | **16,459** | `CVXPY`、`JuMP`、`OR-Tools`、`HiGHS`、`SCIP`、`Ipopt`、`Pyomo` |
-| 5 | `applied-modeling` | 应用数学与数学建模 · Applied Mathematics & Modeling | 6 | **13,853** | `QuantLib`、`python-control`、`Gambit`、`Covasim`、`COPASI`、`PyPortfolioOpt` |
-| 6 | `logic-formal` | 数理逻辑与形式化数学 · Logic & Formalized Mathematics | 4 | **10,996** | `Lean 4`、`Mathlib`、`Rocq`、`Isabelle/AFP`、`Agda`、`Z3`、`cvc5` |
-| 7 | `differential-equations` | 微分方程与动力系统 · Differential Equations & Dynamical Systems | 5 | **9,190** | `DifferentialEquations.jl`、`SUNDIALS`、`FEniCSx`、`deal.II`、`Dedalus`、`DynamicalSystems.jl` |
-| 8 | `algebra-number-theory` | 代数与数论 · Algebra & Number Theory | 5 | **7,783** | `GAP`、`FLINT`、`PARI/GP`、`Hecke.jl`、`LMFDB`、`fplll`、`galois` |
-| 9 | `discrete-combinatorics` | 离散数学、组合与图论 · Discrete Mathematics, Combinatorics & Graphs | 4 | **7,691** | `NetworkX`、`igraph`、`nauty`、`Graphs.jl`、`Kissat`、`OEIS` |
-| 10 | `analysis` | 分析学 · Analysis | 4 | **6,874** | `FFTW`、`mpmath`、`Boost.Math`、`PyWavelets`、`Chebfun`、`FINUFFT` |
-| 11 | `geometry-topology` | 几何与拓扑 · Geometry & Topology | 6 | **6,051** | `CGAL`、`GUDHI`、`SnapPy`、`Regina`、`polymake`、`libigl`、`geomstats` |
-| 12 | `computer-algebra` | 计算机代数与符号计算 · Computer Algebra & Symbolic Computation | 4 | **4,910** | `SymPy`、`SageMath`、`Singular`、`Macaulay2`、`OSCAR`、`Maxima`、`msolve` |
-| 13 | `coding-crypto` | 编码、信息论与密码数学 · Coding, Information & Cryptographic Mathematics | 3 | **3,003** | `AFF3CT`、`Microsoft SEAL`、`OpenFHE`、`arkworks`、`lattice-estimator`、`dit` |
-| 14 | `ai4math` | 数学 AI 与智能推理 · AI for Mathematics & Reasoning | 5 | **2,003** | `LeanDojo`、`DeepSeek-Prover`、`MATH`、`miniF2F`、`PySR`、`AlphaGeometry` |
+| 1 | `probability-statistics` | 概率论与数理统计 · Probability & Statistics | 6 | **22,874** | `Stan`、`PyMC`、`statsmodels`、`R`、`lme4`、`emcee`、`GPyTorch` |
+| 2 | `numerical-analysis` | 数值分析与科学计算 · Numerical Analysis & Scientific Computing | 5 | **17,081** | `NumPy`、`SciPy`、`LAPACK`、`OpenBLAS`、`Eigen`、`PETSc`、`SuiteSparse` |
+| 3 | `optimization-or` | 最优化与运筹学 · Optimization & Operations Research | 6 | **16,409** | `CVXPY`、`JuMP`、`OR-Tools`、`HiGHS`、`SCIP`、`Ipopt`、`Pyomo` |
+| 4 | `general-education` | 通用数学、教育与可视化 · General Math, Education & Visualization | 6 | **16,386** | `manim`、`GeoGebra`、`MathJax`、`KaTeX`、`Mathigon`、awesome 清单 |
+| 5 | `applied-modeling` | 应用数学与数学建模 · Applied Mathematics & Modeling | 6 | **13,778** | `QuantLib`、`python-control`、`Gambit`、`Covasim`、`COPASI`、`PyPortfolioOpt` |
+| 6 | `logic-formal` | 数理逻辑与形式化数学 · Logic & Formalized Mathematics | 4 | **10,958** | `Lean 4`、`Mathlib`、`Rocq`、`Isabelle/AFP`、`Agda`、`Z3`、`cvc5` |
+| 7 | `differential-equations` | 微分方程与动力系统 · Differential Equations & Dynamical Systems | 5 | **9,176** | `DifferentialEquations.jl`、`SUNDIALS`、`FEniCSx`、`deal.II`、`Dedalus`、`DynamicalSystems.jl` |
+| 8 | `algebra-number-theory` | 代数与数论 · Algebra & Number Theory | 5 | **7,760** | `GAP`、`FLINT`、`PARI/GP`、`Hecke.jl`、`LMFDB`、`fplll`、`galois` |
+| 9 | `discrete-combinatorics` | 离散数学、组合与图论 · Discrete Mathematics, Combinatorics & Graphs | 4 | **7,638** | `NetworkX`、`igraph`、`nauty`、`Graphs.jl`、`Kissat`、`OEIS` |
+| 10 | `analysis` | 分析学 · Analysis | 4 | **6,829** | `FFTW`、`mpmath`、`Boost.Math`、`PyWavelets`、`Chebfun`、`FINUFFT` |
+| 11 | `geometry-topology` | 几何与拓扑 · Geometry & Topology | 6 | **6,029** | `CGAL`、`GUDHI`、`SnapPy`、`Regina`、`polymake`、`libigl`、`geomstats` |
+| 12 | `computer-algebra` | 计算机代数与符号计算 · Computer Algebra & Symbolic Computation | 4 | **4,886** | `SymPy`、`SageMath`、`Singular`、`Macaulay2`、`OSCAR`、`Maxima`、`msolve` |
+| 13 | `coding-crypto` | 编码、信息论与密码数学 · Coding, Information & Cryptographic Mathematics | 3 | **2,976** | `AFF3CT`、`Microsoft SEAL`、`OpenFHE`、`arkworks`、`lattice-estimator`、`dit` |
+| 14 | `ai4math` | 数学 AI 与智能推理 · AI for Mathematics & Reasoning | 5 | **1,987** | `LeanDojo`、`DeepSeek-Prover`、`MATH`、`miniF2F`、`PySR`、`AlphaGeometry` |
 
 <!-- /oci:sort-rows -->
 
@@ -138,7 +138,7 @@
 > **完整方法论**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)（[English](docs/METHODOLOGY_AND_ARCHITECTURE.md)）推导了全部排序公式、同名陷阱守卫、去重规则与前端检索复杂度上界，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 的 **20 项自动核验**支撑。
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.9327）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 65.1%。">
+<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.9012）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 53.5%。">
 </div>
 
 ### 1. 归一化综合质量评分（`compute_quality_and_flags`）
@@ -159,13 +159,13 @@ GitHub 影响力在 $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ 星处�
 
 ### 2. 星标集中度（基尼系数 $`G`$）与小众宝藏识别
 
-把全部 $`N = 79{,}551`$ 个 GitHub 数学仓库按星标排序，基尼系数显示出极强的偏斜：
+把全部 $`N = 78{,}892`$ 个 GitHub 数学仓库按星标排序，基尼系数显示出极强的偏斜：
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9327 \qquad (\text{top }1\% = 65.1\%\text{ of stars},\;\; s < 60\text{ accounts for }87.9\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9012 \qquad (\text{top }1\% = 53.5\%\text{ of stars},\;\; s < 60\text{ accounts for }88.3\%).
 ```
 
-只按星标排序会埋没专业研究代码。OpenMathIndex 用下面的规则找出 **40,234 个活跃小众宝藏**（占全库 `37.8%`）：
+只按星标排序会埋没专业研究代码。OpenMathIndex 用下面的规则找出 **40,119 个活跃小众宝藏**（占全库 `37.9%`）：
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -175,8 +175,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9327
 
 每条记录带有 28 位来源掩码 $`\sigma_i`$：
 
-- **93,288 条（`87.6%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
-- **13,152 条（`12.4%`）** 被 2 至 10 个独立通道交叉确认：2 个通道 `10,337` 条、3 个通道 `1,900` 条、4 个及以上 `915` 条。
+- **92,662 条（`87.6%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
+- **13,108 条（`12.4%`）** 被 2 至 10 个独立通道交叉确认：2 个通道 `10,296` 条、3 个通道 `1,898` 条、4 个及以上 `914` 条。
 
 ---
 
@@ -194,7 +194,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9327
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_social_preview.py`](scripts/render_social_preview.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、分享预览 PNG、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 802 个 GitHub 种子、109 个非 GitHub 种子、463 个严格话题、`repos.json`（`30.27 MB`）、`meta.json`、`desc_zh.json`（`911` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 800 个 GitHub 种子、109 个非 GitHub 种子、463 个严格话题、`repos.json`（`30.07 MB`）、`meta.json`、`desc_zh.json`（`1,017` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（数学符号马赛克首屏、洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 

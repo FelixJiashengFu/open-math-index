@@ -2,6 +2,18 @@
 
 All notable releases and catalog milestones of **OpenMathIndex** are documented here.
 
+## [Unreleased]
+
+### Fixed
+- swMATH no longer vouches for popular GitHub repositories on its own. A swMATH link counts as curated evidence only for GitHub repositories under 1,000 stars; bigger ones need math evidence of their own. This removed 653 non-mathematical repositories (TypeScript, FFmpeg, freeCodeCamp, OpenSSL, Elasticsearch …) that had entered through swMATH or loose keywords.
+- Weekly syncs now re-audit the GitHub records they carry over, so a rule fix reaches the existing catalog without a full `--reclassify`. If an audit would drop more than 5% of GitHub records, the run keeps the catalog and prints a warning instead.
+- GitHub mirrors of GitLab, Codeberg and Framagit projects (and the reverse) are folded into one card. The forge card is kept when the GitHub description says it is a mirror; otherwise the GitHub card is kept. Stars, forks, provenance bits and the peer-reviewed flag are merged. 17 pairs were folded, including PETSc and REDUCE.
+- Removed the GitHub mirror seeds `petsc/petsc` and `reduce-algebra/reduce-algebra`; PETSc stays as its GitLab card (800 curated GitHub seeds now).
+- The crawler docstring listed physics GitLab hosts instead of the mathematics ones.
+
+### Added
+- Curated Chinese summaries for 106 more popular entries (`data/zh_shards/popular_math.json`), from UMAP, CUTLASS, PennyLane and GTSAM to the HoTT book, lme4, Stan and L-BFGS-B. Chinese search and cards now use them.
+
 ## [v1.0.0] — 2026-12-16
 
 First release of OpenMathIndex, the mathematics counterpart of [OpenChemIndex](https://github.com/FelixJiashengFu/open-chem-index) and [OpenPhysIndex](https://github.com/FelixJiashengFu/open-phys-index).
