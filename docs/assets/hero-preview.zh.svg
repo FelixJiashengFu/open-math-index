@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 696" role="img" lang="zh" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">数学软件的学科分布与交集</title>
-<desc id="desc">共收录 103,077 条记录，涵盖 14 个学科。其中 29,535 条（28.7%）涉及多个学科。</desc>
+<desc id="desc">共收录 106,440 条记录，涵盖 14 个学科。其中 31,140 条（29.3%）涉及多个学科。</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="696"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 1</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">数学软件的学科分布与交集</text>
 <text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-17</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 103,077 条记录，涵盖 14 个学科。其中 29,535 条（28.7%）涉及多个学科。</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 106,440 条记录，涵盖 14 个学科。其中 31,140 条（29.3%）涉及多个学科。</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">各学科收录量</text>
@@ -24,283 +24,283 @@
 <text class="muted" x="481" y="191" font-size="14" text-anchor="middle">30,000</text>
 <text class="muted" x="32" y="228" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">概率论与数理统计</text>
-<rect class="bar" x="299" y="217" width="133.27" height="12"><title>概率论与数理统计</title></rect>
-<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">21,967</text>
-<text class="muted" x="644" y="229" font-size="16" text-anchor="end">21.3%</text>
+<rect class="bar" x="299" y="217" width="139.13" height="12"><title>概率论与数理统计</title></rect>
+<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">22,934</text>
+<text class="muted" x="644" y="229" font-size="16" text-anchor="end">21.5%</text>
 <text class="muted" x="690" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <path class="axis" d="M682 215L698 231" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="705" y="210" width="26.00" height="26"><title>概率论与数理统计 × 数值分析与科学计算 · 2,442</title></rect>
-<rect class="heat5" x="733" y="210" width="26.00" height="26"><title>概率论与数理统计 × 最优化与运筹学 · 1,616</title></rect>
-<rect class="heat5" x="761" y="210" width="26.00" height="26"><title>概率论与数理统计 × 通用数学、教育与可视化 · 899</title></rect>
-<rect class="heat5" x="789" y="210" width="26.00" height="26"><title>概率论与数理统计 × 应用数学与数学建模 · 3,156</title></rect>
-<rect class="heat4" x="817" y="210" width="26.00" height="26"><title>概率论与数理统计 × 数理逻辑与形式化数学 · 311</title></rect>
-<rect class="heat5" x="845" y="210" width="26.00" height="26"><title>概率论与数理统计 × 微分方程与动力系统 · 774</title></rect>
-<rect class="heat5" x="873" y="210" width="26.00" height="26"><title>概率论与数理统计 × 离散数学、组合与图论 · 519</title></rect>
-<rect class="heat3" x="901" y="210" width="26.00" height="26"><title>概率论与数理统计 × 代数与数论 · 249</title></rect>
-<rect class="heat4" x="929" y="210" width="26.00" height="26"><title>概率论与数理统计 × 分析学 · 461</title></rect>
-<rect class="heat3" x="957" y="210" width="26.00" height="26"><title>概率论与数理统计 × 几何与拓扑 · 189</title></rect>
-<rect class="heat2" x="985" y="210" width="26.00" height="26"><title>概率论与数理统计 × 计算机代数与符号计算 · 87</title></rect>
-<rect class="heat4" x="1013" y="210" width="26.00" height="26"><title>概率论与数理统计 × 编码、信息论与密码数学 · 276</title></rect>
-<rect class="heat2" x="1041" y="210" width="26.00" height="26"><title>概率论与数理统计 × 数学 AI 与智能推理 · 84</title></rect>
+<rect class="heat5" x="705" y="210" width="26.00" height="26"><title>概率论与数理统计 × 数值分析与科学计算 · 2,565</title></rect>
+<rect class="heat5" x="733" y="210" width="26.00" height="26"><title>概率论与数理统计 × 通用数学、教育与可视化 · 1,210</title></rect>
+<rect class="heat5" x="761" y="210" width="26.00" height="26"><title>概率论与数理统计 × 最优化与运筹学 · 1,712</title></rect>
+<rect class="heat5" x="789" y="210" width="26.00" height="26"><title>概率论与数理统计 × 应用数学与数学建模 · 3,242</title></rect>
+<rect class="heat4" x="817" y="210" width="26.00" height="26"><title>概率论与数理统计 × 数理逻辑与形式化数学 · 315</title></rect>
+<rect class="heat5" x="845" y="210" width="26.00" height="26"><title>概率论与数理统计 × 微分方程与动力系统 · 807</title></rect>
+<rect class="heat4" x="873" y="210" width="26.00" height="26"><title>概率论与数理统计 × 代数与数论 · 266</title></rect>
+<rect class="heat5" x="901" y="210" width="26.00" height="26"><title>概率论与数理统计 × 离散数学、组合与图论 · 545</title></rect>
+<rect class="heat4" x="929" y="210" width="26.00" height="26"><title>概率论与数理统计 × 分析学 · 487</title></rect>
+<rect class="heat3" x="957" y="210" width="26.00" height="26"><title>概率论与数理统计 × 几何与拓扑 · 198</title></rect>
+<rect class="heat2" x="985" y="210" width="26.00" height="26"><title>概率论与数理统计 × 计算机代数与符号计算 · 97</title></rect>
+<rect class="heat4" x="1013" y="210" width="26.00" height="26"><title>概率论与数理统计 × 编码、信息论与密码数学 · 285</title></rect>
+<rect class="heat2" x="1041" y="210" width="26.00" height="26"><title>概率论与数理统计 × 数学 AI 与智能推理 · 87</title></rect>
 <text class="muted" x="32" y="256" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
 <text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">数值分析与科学计算</text>
-<rect class="bar" x="299" y="245" width="100.45" height="12"><title>数值分析与科学计算</title></rect>
-<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">16,558</text>
+<rect class="bar" x="299" y="245" width="103.93" height="12"><title>数值分析与科学计算</title></rect>
+<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">17,132</text>
 <text class="muted" x="644" y="257" font-size="16" text-anchor="end">16.1%</text>
 <text class="muted" x="718" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
-<rect class="heat5" x="677" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 概率论与数理统计 · 2,442</title></rect>
+<rect class="heat5" x="677" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 概率论与数理统计 · 2,565</title></rect>
 <path class="axis" d="M710 243L726 259" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="733" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 最优化与运筹学 · 1,757</title></rect>
-<rect class="heat5" x="761" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 通用数学、教育与可视化 · 1,453</title></rect>
-<rect class="heat5" x="789" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 应用数学与数学建模 · 1,837</title></rect>
-<rect class="heat4" x="817" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 数理逻辑与形式化数学 · 274</title></rect>
-<rect class="heat5" x="845" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 微分方程与动力系统 · 2,439</title></rect>
-<rect class="heat4" x="873" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 离散数学、组合与图论 · 377</title></rect>
-<rect class="heat5" x="901" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 代数与数论 · 584</title></rect>
-<rect class="heat5" x="929" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 分析学 · 961</title></rect>
-<rect class="heat4" x="957" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 几何与拓扑 · 461</title></rect>
-<rect class="heat4" x="985" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 计算机代数与符号计算 · 423</title></rect>
-<rect class="heat3" x="1013" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 编码、信息论与密码数学 · 179</title></rect>
-<rect class="heat3" x="1041" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 数学 AI 与智能推理 · 136</title></rect>
+<rect class="heat5" x="733" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 通用数学、教育与可视化 · 1,605</title></rect>
+<rect class="heat5" x="761" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 最优化与运筹学 · 1,796</title></rect>
+<rect class="heat5" x="789" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 应用数学与数学建模 · 1,880</title></rect>
+<rect class="heat4" x="817" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 数理逻辑与形式化数学 · 285</title></rect>
+<rect class="heat5" x="845" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 微分方程与动力系统 · 2,504</title></rect>
+<rect class="heat5" x="873" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 代数与数论 · 626</title></rect>
+<rect class="heat4" x="901" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 离散数学、组合与图论 · 391</title></rect>
+<rect class="heat5" x="929" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 分析学 · 998</title></rect>
+<rect class="heat4" x="957" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 几何与拓扑 · 489</title></rect>
+<rect class="heat4" x="985" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 计算机代数与符号计算 · 473</title></rect>
+<rect class="heat3" x="1013" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 编码、信息论与密码数学 · 186</title></rect>
+<rect class="heat3" x="1041" y="238" width="26.00" height="26"><title>数值分析与科学计算 × 数学 AI 与智能推理 · 145</title></rect>
 <text class="muted" x="32" y="284" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
-<text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">最优化与运筹学</text>
-<rect class="bar" x="299" y="273" width="97.06" height="12"><title>最优化与运筹学</title></rect>
-<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">15,999</text>
-<text class="muted" x="644" y="285" font-size="16" text-anchor="end">15.5%</text>
+<text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">通用数学、教育与可视化</text>
+<rect class="bar" x="299" y="273" width="100.97" height="12"><title>通用数学、教育与可视化</title></rect>
+<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">16,644</text>
+<text class="muted" x="644" y="285" font-size="16" text-anchor="end">15.6%</text>
 <text class="muted" x="746" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
-<rect class="heat5" x="677" y="266" width="26.00" height="26"><title>最优化与运筹学 × 概率论与数理统计 · 1,616</title></rect>
-<rect class="heat5" x="705" y="266" width="26.00" height="26"><title>最优化与运筹学 × 数值分析与科学计算 · 1,757</title></rect>
+<rect class="heat5" x="677" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 概率论与数理统计 · 1,210</title></rect>
+<rect class="heat5" x="705" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 数值分析与科学计算 · 1,605</title></rect>
 <path class="axis" d="M738 271L754 287" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="761" y="266" width="26.00" height="26"><title>最优化与运筹学 × 通用数学、教育与可视化 · 462</title></rect>
-<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>最优化与运筹学 × 应用数学与数学建模 · 2,080</title></rect>
-<rect class="heat4" x="817" y="266" width="26.00" height="26"><title>最优化与运筹学 × 数理逻辑与形式化数学 · 361</title></rect>
-<rect class="heat4" x="845" y="266" width="26.00" height="26"><title>最优化与运筹学 × 微分方程与动力系统 · 374</title></rect>
-<rect class="heat5" x="873" y="266" width="26.00" height="26"><title>最优化与运筹学 × 离散数学、组合与图论 · 864</title></rect>
-<rect class="heat3" x="901" y="266" width="26.00" height="26"><title>最优化与运筹学 × 代数与数论 · 161</title></rect>
-<rect class="heat3" x="929" y="266" width="26.00" height="26"><title>最优化与运筹学 × 分析学 · 134</title></rect>
-<rect class="heat3" x="957" y="266" width="26.00" height="26"><title>最优化与运筹学 × 几何与拓扑 · 233</title></rect>
-<rect class="heat3" x="985" y="266" width="26.00" height="26"><title>最优化与运筹学 × 计算机代数与符号计算 · 136</title></rect>
-<rect class="heat3" x="1013" y="266" width="26.00" height="26"><title>最优化与运筹学 × 编码、信息论与密码数学 · 166</title></rect>
-<rect class="heat3" x="1041" y="266" width="26.00" height="26"><title>最优化与运筹学 × 数学 AI 与智能推理 · 127</title></rect>
+<rect class="heat5" x="761" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 最优化与运筹学 · 554</title></rect>
+<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 应用数学与数学建模 · 1,022</title></rect>
+<rect class="heat5" x="817" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 数理逻辑与形式化数学 · 605</title></rect>
+<rect class="heat4" x="845" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 微分方程与动力系统 · 436</title></rect>
+<rect class="heat5" x="873" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 代数与数论 · 852</title></rect>
+<rect class="heat5" x="901" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 离散数学、组合与图论 · 552</title></rect>
+<rect class="heat5" x="929" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 分析学 · 713</title></rect>
+<rect class="heat5" x="957" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 几何与拓扑 · 598</title></rect>
+<rect class="heat5" x="985" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 计算机代数与符号计算 · 801</title></rect>
+<rect class="heat3" x="1013" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 编码、信息论与密码数学 · 171</title></rect>
+<rect class="heat4" x="1041" y="266" width="26.00" height="26"><title>通用数学、教育与可视化 × 数学 AI 与智能推理 · 252</title></rect>
 <text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
-<text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">通用数学、教育与可视化</text>
-<rect class="bar" x="299" y="301" width="96.12" height="12"><title>通用数学、教育与可视化</title></rect>
-<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">15,844</text>
-<text class="muted" x="644" y="313" font-size="16" text-anchor="end">15.4%</text>
+<text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">最优化与运筹学</text>
+<rect class="bar" x="299" y="301" width="99.85" height="12"><title>最优化与运筹学</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">16,459</text>
+<text class="muted" x="644" y="313" font-size="16" text-anchor="end">15.5%</text>
 <text class="muted" x="774" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
-<rect class="heat5" x="677" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 概率论与数理统计 · 899</title></rect>
-<rect class="heat5" x="705" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 数值分析与科学计算 · 1,453</title></rect>
-<rect class="heat4" x="733" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 最优化与运筹学 · 462</title></rect>
+<rect class="heat5" x="677" y="294" width="26.00" height="26"><title>最优化与运筹学 × 概率论与数理统计 · 1,712</title></rect>
+<rect class="heat5" x="705" y="294" width="26.00" height="26"><title>最优化与运筹学 × 数值分析与科学计算 · 1,796</title></rect>
+<rect class="heat5" x="733" y="294" width="26.00" height="26"><title>最优化与运筹学 × 通用数学、教育与可视化 · 554</title></rect>
 <path class="axis" d="M766 299L782 315" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="789" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 应用数学与数学建模 · 985</title></rect>
-<rect class="heat5" x="817" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 数理逻辑与形式化数学 · 585</title></rect>
-<rect class="heat4" x="845" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 微分方程与动力系统 · 399</title></rect>
-<rect class="heat5" x="873" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 离散数学、组合与图论 · 521</title></rect>
-<rect class="heat5" x="901" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 代数与数论 · 777</title></rect>
-<rect class="heat5" x="929" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 分析学 · 677</title></rect>
-<rect class="heat5" x="957" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 几何与拓扑 · 534</title></rect>
-<rect class="heat5" x="985" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 计算机代数与符号计算 · 645</title></rect>
-<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 编码、信息论与密码数学 · 170</title></rect>
-<rect class="heat4" x="1041" y="294" width="26.00" height="26"><title>通用数学、教育与可视化 × 数学 AI 与智能推理 · 262</title></rect>
+<rect class="heat5" x="789" y="294" width="26.00" height="26"><title>最优化与运筹学 × 应用数学与数学建模 · 2,105</title></rect>
+<rect class="heat4" x="817" y="294" width="26.00" height="26"><title>最优化与运筹学 × 数理逻辑与形式化数学 · 362</title></rect>
+<rect class="heat4" x="845" y="294" width="26.00" height="26"><title>最优化与运筹学 × 微分方程与动力系统 · 386</title></rect>
+<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>最优化与运筹学 × 代数与数论 · 166</title></rect>
+<rect class="heat5" x="901" y="294" width="26.00" height="26"><title>最优化与运筹学 × 离散数学、组合与图论 · 880</title></rect>
+<rect class="heat3" x="929" y="294" width="26.00" height="26"><title>最优化与运筹学 × 分析学 · 141</title></rect>
+<rect class="heat3" x="957" y="294" width="26.00" height="26"><title>最优化与运筹学 × 几何与拓扑 · 244</title></rect>
+<rect class="heat3" x="985" y="294" width="26.00" height="26"><title>最优化与运筹学 × 计算机代数与符号计算 · 149</title></rect>
+<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>最优化与运筹学 × 编码、信息论与密码数学 · 165</title></rect>
+<rect class="heat3" x="1041" y="294" width="26.00" height="26"><title>最优化与运筹学 × 数学 AI 与智能推理 · 126</title></rect>
 <text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">应用数学与数学建模</text>
-<rect class="bar" x="299" y="329" width="82.79" height="12"><title>应用数学与数学建模</title></rect>
-<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">13,646</text>
-<text class="muted" x="644" y="341" font-size="16" text-anchor="end">13.2%</text>
+<rect class="bar" x="299" y="329" width="84.04" height="12"><title>应用数学与数学建模</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">13,853</text>
+<text class="muted" x="644" y="341" font-size="16" text-anchor="end">13.0%</text>
 <text class="muted" x="802" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
-<rect class="heat5" x="677" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 概率论与数理统计 · 3,156</title></rect>
-<rect class="heat5" x="705" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 数值分析与科学计算 · 1,837</title></rect>
-<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 最优化与运筹学 · 2,080</title></rect>
-<rect class="heat5" x="761" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 通用数学、教育与可视化 · 985</title></rect>
+<rect class="heat5" x="677" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 概率论与数理统计 · 3,242</title></rect>
+<rect class="heat5" x="705" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 数值分析与科学计算 · 1,880</title></rect>
+<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 通用数学、教育与可视化 · 1,022</title></rect>
+<rect class="heat5" x="761" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 最优化与运筹学 · 2,105</title></rect>
 <path class="axis" d="M794 327L810 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="817" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 数理逻辑与形式化数学 · 413</title></rect>
-<rect class="heat5" x="845" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 微分方程与动力系统 · 967</title></rect>
-<rect class="heat5" x="873" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 离散数学、组合与图论 · 545</title></rect>
-<rect class="heat3" x="901" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 代数与数论 · 167</title></rect>
-<rect class="heat5" x="929" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 分析学 · 752</title></rect>
-<rect class="heat3" x="957" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 几何与拓扑 · 221</title></rect>
-<rect class="heat3" x="985" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 计算机代数与符号计算 · 194</title></rect>
-<rect class="heat4" x="1013" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 编码、信息论与密码数学 · 258</title></rect>
-<rect class="heat3" x="1041" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 数学 AI 与智能推理 · 100</title></rect>
+<rect class="heat4" x="817" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 数理逻辑与形式化数学 · 416</title></rect>
+<rect class="heat5" x="845" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 微分方程与动力系统 · 998</title></rect>
+<rect class="heat3" x="873" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 代数与数论 · 177</title></rect>
+<rect class="heat5" x="901" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 离散数学、组合与图论 · 550</title></rect>
+<rect class="heat5" x="929" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 分析学 · 778</title></rect>
+<rect class="heat3" x="957" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 几何与拓扑 · 229</title></rect>
+<rect class="heat3" x="985" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 计算机代数与符号计算 · 195</title></rect>
+<rect class="heat4" x="1013" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 编码、信息论与密码数学 · 266</title></rect>
+<rect class="heat3" x="1041" y="322" width="26.00" height="26"><title>应用数学与数学建模 × 数学 AI 与智能推理 · 109</title></rect>
 <text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">数理逻辑与形式化数学</text>
-<rect class="bar" x="299" y="357" width="63.71" height="12"><title>数理逻辑与形式化数学</title></rect>
-<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">10,502</text>
-<text class="muted" x="644" y="369" font-size="16" text-anchor="end">10.2%</text>
+<rect class="bar" x="299" y="357" width="66.71" height="12"><title>数理逻辑与形式化数学</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">10,996</text>
+<text class="muted" x="644" y="369" font-size="16" text-anchor="end">10.3%</text>
 <text class="muted" x="830" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
-<rect class="heat4" x="677" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 概率论与数理统计 · 311</title></rect>
-<rect class="heat4" x="705" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 数值分析与科学计算 · 274</title></rect>
-<rect class="heat4" x="733" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 最优化与运筹学 · 361</title></rect>
-<rect class="heat5" x="761" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 通用数学、教育与可视化 · 585</title></rect>
-<rect class="heat4" x="789" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 应用数学与数学建模 · 413</title></rect>
+<rect class="heat4" x="677" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 概率论与数理统计 · 315</title></rect>
+<rect class="heat4" x="705" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 数值分析与科学计算 · 285</title></rect>
+<rect class="heat5" x="733" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 通用数学、教育与可视化 · 605</title></rect>
+<rect class="heat4" x="761" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 最优化与运筹学 · 362</title></rect>
+<rect class="heat4" x="789" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 应用数学与数学建模 · 416</title></rect>
 <path class="axis" d="M822 355L838 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="845" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 微分方程与动力系统 · 145</title></rect>
-<rect class="heat5" x="873" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 离散数学、组合与图论 · 615</title></rect>
-<rect class="heat5" x="901" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 代数与数论 · 908</title></rect>
-<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 分析学 · 160</title></rect>
-<rect class="heat3" x="957" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 几何与拓扑 · 225</title></rect>
-<rect class="heat3" x="985" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 计算机代数与符号计算 · 131</title></rect>
-<rect class="heat3" x="1013" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 编码、信息论与密码数学 · 150</title></rect>
-<rect class="heat3" x="1041" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 数学 AI 与智能推理 · 179</title></rect>
+<rect class="heat3" x="845" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 微分方程与动力系统 · 163</title></rect>
+<rect class="heat5" x="873" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 代数与数论 · 959</title></rect>
+<rect class="heat5" x="901" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 离散数学、组合与图论 · 646</title></rect>
+<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 分析学 · 166</title></rect>
+<rect class="heat3" x="957" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 几何与拓扑 · 244</title></rect>
+<rect class="heat3" x="985" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 计算机代数与符号计算 · 145</title></rect>
+<rect class="heat3" x="1013" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 编码、信息论与密码数学 · 152</title></rect>
+<rect class="heat3" x="1041" y="350" width="26.00" height="26"><title>数理逻辑与形式化数学 × 数学 AI 与智能推理 · 187</title></rect>
 <text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">微分方程与动力系统</text>
-<rect class="bar" x="299" y="385" width="53.16" height="12"><title>微分方程与动力系统</title></rect>
-<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">8,762</text>
-<text class="muted" x="644" y="397" font-size="16" text-anchor="end">8.5%</text>
+<rect class="bar" x="299" y="385" width="55.75" height="12"><title>微分方程与动力系统</title></rect>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">9,190</text>
+<text class="muted" x="644" y="397" font-size="16" text-anchor="end">8.6%</text>
 <text class="muted" x="858" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
-<rect class="heat5" x="677" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 概率论与数理统计 · 774</title></rect>
-<rect class="heat5" x="705" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 数值分析与科学计算 · 2,439</title></rect>
-<rect class="heat4" x="733" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 最优化与运筹学 · 374</title></rect>
-<rect class="heat4" x="761" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 通用数学、教育与可视化 · 399</title></rect>
-<rect class="heat5" x="789" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 应用数学与数学建模 · 967</title></rect>
-<rect class="heat3" x="817" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 数理逻辑与形式化数学 · 145</title></rect>
+<rect class="heat5" x="677" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 概率论与数理统计 · 807</title></rect>
+<rect class="heat5" x="705" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 数值分析与科学计算 · 2,504</title></rect>
+<rect class="heat4" x="733" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 通用数学、教育与可视化 · 436</title></rect>
+<rect class="heat4" x="761" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 最优化与运筹学 · 386</title></rect>
+<rect class="heat5" x="789" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 应用数学与数学建模 · 998</title></rect>
+<rect class="heat3" x="817" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 数理逻辑与形式化数学 · 163</title></rect>
 <path class="axis" d="M850 383L866 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="873" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 离散数学、组合与图论 · 65</title></rect>
-<rect class="heat3" x="901" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 代数与数论 · 232</title></rect>
-<rect class="heat5" x="929" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 分析学 · 577</title></rect>
-<rect class="heat4" x="957" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 几何与拓扑 · 253</title></rect>
-<rect class="heat3" x="985" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 计算机代数与符号计算 · 164</title></rect>
-<rect class="heat2" x="1013" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 编码、信息论与密码数学 · 26</title></rect>
-<rect class="heat4" x="1041" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 数学 AI 与智能推理 · 393</title></rect>
+<rect class="heat3" x="873" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 代数与数论 · 238</title></rect>
+<rect class="heat2" x="901" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 离散数学、组合与图论 · 74</title></rect>
+<rect class="heat5" x="929" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 分析学 · 590</title></rect>
+<rect class="heat4" x="957" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 几何与拓扑 · 261</title></rect>
+<rect class="heat3" x="985" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 计算机代数与符号计算 · 177</title></rect>
+<rect class="heat2" x="1013" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 编码、信息论与密码数学 · 27</title></rect>
+<rect class="heat4" x="1041" y="378" width="26.00" height="26"><title>微分方程与动力系统 × 数学 AI 与智能推理 · 409</title></rect>
 <text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
-<text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">离散数学、组合与图论</text>
-<rect class="bar" x="299" y="413" width="45.71" height="12"><title>离散数学、组合与图论</title></rect>
-<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">7,534</text>
+<text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">代数与数论</text>
+<rect class="bar" x="299" y="413" width="47.22" height="12"><title>代数与数论</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">7,783</text>
 <text class="muted" x="644" y="425" font-size="16" text-anchor="end">7.3%</text>
 <text class="muted" x="886" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
-<rect class="heat5" x="677" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 概率论与数理统计 · 519</title></rect>
-<rect class="heat4" x="705" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 数值分析与科学计算 · 377</title></rect>
-<rect class="heat5" x="733" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 最优化与运筹学 · 864</title></rect>
-<rect class="heat5" x="761" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 通用数学、教育与可视化 · 521</title></rect>
-<rect class="heat5" x="789" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 应用数学与数学建模 · 545</title></rect>
-<rect class="heat5" x="817" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 数理逻辑与形式化数学 · 615</title></rect>
-<rect class="heat2" x="845" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 微分方程与动力系统 · 65</title></rect>
+<rect class="heat4" x="677" y="406" width="26.00" height="26"><title>代数与数论 × 概率论与数理统计 · 266</title></rect>
+<rect class="heat5" x="705" y="406" width="26.00" height="26"><title>代数与数论 × 数值分析与科学计算 · 626</title></rect>
+<rect class="heat5" x="733" y="406" width="26.00" height="26"><title>代数与数论 × 通用数学、教育与可视化 · 852</title></rect>
+<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>代数与数论 × 最优化与运筹学 · 166</title></rect>
+<rect class="heat3" x="789" y="406" width="26.00" height="26"><title>代数与数论 × 应用数学与数学建模 · 177</title></rect>
+<rect class="heat5" x="817" y="406" width="26.00" height="26"><title>代数与数论 × 数理逻辑与形式化数学 · 959</title></rect>
+<rect class="heat3" x="845" y="406" width="26.00" height="26"><title>代数与数论 × 微分方程与动力系统 · 238</title></rect>
 <path class="axis" d="M878 411L894 427" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="901" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 代数与数论 · 464</title></rect>
-<rect class="heat3" x="929" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 分析学 · 133</title></rect>
-<rect class="heat4" x="957" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 几何与拓扑 · 281</title></rect>
-<rect class="heat3" x="985" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 计算机代数与符号计算 · 142</title></rect>
-<rect class="heat3" x="1013" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 编码、信息论与密码数学 · 112</title></rect>
-<rect class="heat2" x="1041" y="406" width="26.00" height="26"><title>离散数学、组合与图论 × 数学 AI 与智能推理 · 27</title></rect>
+<rect class="heat5" x="901" y="406" width="26.00" height="26"><title>代数与数论 × 离散数学、组合与图论 · 500</title></rect>
+<rect class="heat4" x="929" y="406" width="26.00" height="26"><title>代数与数论 × 分析学 · 315</title></rect>
+<rect class="heat5" x="957" y="406" width="26.00" height="26"><title>代数与数论 × 几何与拓扑 · 686</title></rect>
+<rect class="heat5" x="985" y="406" width="26.00" height="26"><title>代数与数论 × 计算机代数与符号计算 · 724</title></rect>
+<rect class="heat4" x="1013" y="406" width="26.00" height="26"><title>代数与数论 × 编码、信息论与密码数学 · 408</title></rect>
+<rect class="heat1" x="1041" y="406" width="26.00" height="26"><title>代数与数论 × 数学 AI 与智能推理 · 20</title></rect>
 <text class="muted" x="32" y="452" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
-<text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">代数与数论</text>
-<rect class="bar" x="299" y="441" width="44.75" height="12"><title>代数与数论</title></rect>
-<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">7,377</text>
+<text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">离散数学、组合与图论</text>
+<rect class="bar" x="299" y="441" width="46.66" height="12"><title>离散数学、组合与图论</title></rect>
+<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">7,691</text>
 <text class="muted" x="644" y="453" font-size="16" text-anchor="end">7.2%</text>
 <text class="muted" x="914" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
-<rect class="heat3" x="677" y="434" width="26.00" height="26"><title>代数与数论 × 概率论与数理统计 · 249</title></rect>
-<rect class="heat5" x="705" y="434" width="26.00" height="26"><title>代数与数论 × 数值分析与科学计算 · 584</title></rect>
-<rect class="heat3" x="733" y="434" width="26.00" height="26"><title>代数与数论 × 最优化与运筹学 · 161</title></rect>
-<rect class="heat5" x="761" y="434" width="26.00" height="26"><title>代数与数论 × 通用数学、教育与可视化 · 777</title></rect>
-<rect class="heat3" x="789" y="434" width="26.00" height="26"><title>代数与数论 × 应用数学与数学建模 · 167</title></rect>
-<rect class="heat5" x="817" y="434" width="26.00" height="26"><title>代数与数论 × 数理逻辑与形式化数学 · 908</title></rect>
-<rect class="heat3" x="845" y="434" width="26.00" height="26"><title>代数与数论 × 微分方程与动力系统 · 232</title></rect>
-<rect class="heat4" x="873" y="434" width="26.00" height="26"><title>代数与数论 × 离散数学、组合与图论 · 464</title></rect>
+<rect class="heat5" x="677" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 概率论与数理统计 · 545</title></rect>
+<rect class="heat4" x="705" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 数值分析与科学计算 · 391</title></rect>
+<rect class="heat5" x="733" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 通用数学、教育与可视化 · 552</title></rect>
+<rect class="heat5" x="761" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 最优化与运筹学 · 880</title></rect>
+<rect class="heat5" x="789" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 应用数学与数学建模 · 550</title></rect>
+<rect class="heat5" x="817" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 数理逻辑与形式化数学 · 646</title></rect>
+<rect class="heat2" x="845" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 微分方程与动力系统 · 74</title></rect>
+<rect class="heat5" x="873" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 代数与数论 · 500</title></rect>
 <path class="axis" d="M906 439L922 455" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="929" y="434" width="26.00" height="26"><title>代数与数论 × 分析学 · 303</title></rect>
-<rect class="heat5" x="957" y="434" width="26.00" height="26"><title>代数与数论 × 几何与拓扑 · 660</title></rect>
-<rect class="heat5" x="985" y="434" width="26.00" height="26"><title>代数与数论 × 计算机代数与符号计算 · 675</title></rect>
-<rect class="heat4" x="1013" y="434" width="26.00" height="26"><title>代数与数论 × 编码、信息论与密码数学 · 386</title></rect>
-<rect class="heat1" x="1041" y="434" width="26.00" height="26"><title>代数与数论 × 数学 AI 与智能推理 · 17</title></rect>
+<rect class="heat3" x="929" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 分析学 · 138</title></rect>
+<rect class="heat4" x="957" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 几何与拓扑 · 296</title></rect>
+<rect class="heat3" x="985" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 计算机代数与符号计算 · 151</title></rect>
+<rect class="heat3" x="1013" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 编码、信息论与密码数学 · 116</title></rect>
+<rect class="heat2" x="1041" y="434" width="26.00" height="26"><title>离散数学、组合与图论 × 数学 AI 与智能推理 · 28</title></rect>
 <text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">分析学</text>
-<rect class="bar" x="299" y="469" width="41.00" height="12"><title>分析学</title></rect>
-<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">6,758</text>
-<text class="muted" x="644" y="481" font-size="16" text-anchor="end">6.6%</text>
+<rect class="bar" x="299" y="469" width="41.70" height="12"><title>分析学</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">6,874</text>
+<text class="muted" x="644" y="481" font-size="16" text-anchor="end">6.5%</text>
 <text class="muted" x="942" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
-<rect class="heat4" x="677" y="462" width="26.00" height="26"><title>分析学 × 概率论与数理统计 · 461</title></rect>
-<rect class="heat5" x="705" y="462" width="26.00" height="26"><title>分析学 × 数值分析与科学计算 · 961</title></rect>
-<rect class="heat3" x="733" y="462" width="26.00" height="26"><title>分析学 × 最优化与运筹学 · 134</title></rect>
-<rect class="heat5" x="761" y="462" width="26.00" height="26"><title>分析学 × 通用数学、教育与可视化 · 677</title></rect>
-<rect class="heat5" x="789" y="462" width="26.00" height="26"><title>分析学 × 应用数学与数学建模 · 752</title></rect>
-<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>分析学 × 数理逻辑与形式化数学 · 160</title></rect>
-<rect class="heat5" x="845" y="462" width="26.00" height="26"><title>分析学 × 微分方程与动力系统 · 577</title></rect>
-<rect class="heat3" x="873" y="462" width="26.00" height="26"><title>分析学 × 离散数学、组合与图论 · 133</title></rect>
-<rect class="heat4" x="901" y="462" width="26.00" height="26"><title>分析学 × 代数与数论 · 303</title></rect>
+<rect class="heat4" x="677" y="462" width="26.00" height="26"><title>分析学 × 概率论与数理统计 · 487</title></rect>
+<rect class="heat5" x="705" y="462" width="26.00" height="26"><title>分析学 × 数值分析与科学计算 · 998</title></rect>
+<rect class="heat5" x="733" y="462" width="26.00" height="26"><title>分析学 × 通用数学、教育与可视化 · 713</title></rect>
+<rect class="heat3" x="761" y="462" width="26.00" height="26"><title>分析学 × 最优化与运筹学 · 141</title></rect>
+<rect class="heat5" x="789" y="462" width="26.00" height="26"><title>分析学 × 应用数学与数学建模 · 778</title></rect>
+<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>分析学 × 数理逻辑与形式化数学 · 166</title></rect>
+<rect class="heat5" x="845" y="462" width="26.00" height="26"><title>分析学 × 微分方程与动力系统 · 590</title></rect>
+<rect class="heat4" x="873" y="462" width="26.00" height="26"><title>分析学 × 代数与数论 · 315</title></rect>
+<rect class="heat3" x="901" y="462" width="26.00" height="26"><title>分析学 × 离散数学、组合与图论 · 138</title></rect>
 <path class="axis" d="M934 467L950 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="957" y="462" width="26.00" height="26"><title>分析学 × 几何与拓扑 · 191</title></rect>
-<rect class="heat3" x="985" y="462" width="26.00" height="26"><title>分析学 × 计算机代数与符号计算 · 186</title></rect>
-<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>分析学 × 编码、信息论与密码数学 · 54</title></rect>
-<rect class="heat1" x="1041" y="462" width="26.00" height="26"><title>分析学 × 数学 AI 与智能推理 · 18</title></rect>
+<rect class="heat3" x="957" y="462" width="26.00" height="26"><title>分析学 × 几何与拓扑 · 199</title></rect>
+<rect class="heat3" x="985" y="462" width="26.00" height="26"><title>分析学 × 计算机代数与符号计算 · 193</title></rect>
+<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>分析学 × 编码、信息论与密码数学 · 56</title></rect>
+<rect class="heat1" x="1041" y="462" width="26.00" height="26"><title>分析学 × 数学 AI 与智能推理 · 19</title></rect>
 <text class="muted" x="32" y="508" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
 <text class="ink" x="66" y="509" font-size="16.5" text-anchor="start">几何与拓扑</text>
-<rect class="bar" x="299" y="497" width="34.85" height="12"><title>几何与拓扑</title></rect>
-<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">5,744</text>
-<text class="muted" x="644" y="509" font-size="16" text-anchor="end">5.6%</text>
+<rect class="bar" x="299" y="497" width="36.71" height="12"><title>几何与拓扑</title></rect>
+<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">6,051</text>
+<text class="muted" x="644" y="509" font-size="16" text-anchor="end">5.7%</text>
 <text class="muted" x="970" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
-<rect class="heat3" x="677" y="490" width="26.00" height="26"><title>几何与拓扑 × 概率论与数理统计 · 189</title></rect>
-<rect class="heat4" x="705" y="490" width="26.00" height="26"><title>几何与拓扑 × 数值分析与科学计算 · 461</title></rect>
-<rect class="heat3" x="733" y="490" width="26.00" height="26"><title>几何与拓扑 × 最优化与运筹学 · 233</title></rect>
-<rect class="heat5" x="761" y="490" width="26.00" height="26"><title>几何与拓扑 × 通用数学、教育与可视化 · 534</title></rect>
-<rect class="heat3" x="789" y="490" width="26.00" height="26"><title>几何与拓扑 × 应用数学与数学建模 · 221</title></rect>
-<rect class="heat3" x="817" y="490" width="26.00" height="26"><title>几何与拓扑 × 数理逻辑与形式化数学 · 225</title></rect>
-<rect class="heat4" x="845" y="490" width="26.00" height="26"><title>几何与拓扑 × 微分方程与动力系统 · 253</title></rect>
-<rect class="heat4" x="873" y="490" width="26.00" height="26"><title>几何与拓扑 × 离散数学、组合与图论 · 281</title></rect>
-<rect class="heat5" x="901" y="490" width="26.00" height="26"><title>几何与拓扑 × 代数与数论 · 660</title></rect>
-<rect class="heat3" x="929" y="490" width="26.00" height="26"><title>几何与拓扑 × 分析学 · 191</title></rect>
+<rect class="heat3" x="677" y="490" width="26.00" height="26"><title>几何与拓扑 × 概率论与数理统计 · 198</title></rect>
+<rect class="heat4" x="705" y="490" width="26.00" height="26"><title>几何与拓扑 × 数值分析与科学计算 · 489</title></rect>
+<rect class="heat5" x="733" y="490" width="26.00" height="26"><title>几何与拓扑 × 通用数学、教育与可视化 · 598</title></rect>
+<rect class="heat3" x="761" y="490" width="26.00" height="26"><title>几何与拓扑 × 最优化与运筹学 · 244</title></rect>
+<rect class="heat3" x="789" y="490" width="26.00" height="26"><title>几何与拓扑 × 应用数学与数学建模 · 229</title></rect>
+<rect class="heat3" x="817" y="490" width="26.00" height="26"><title>几何与拓扑 × 数理逻辑与形式化数学 · 244</title></rect>
+<rect class="heat4" x="845" y="490" width="26.00" height="26"><title>几何与拓扑 × 微分方程与动力系统 · 261</title></rect>
+<rect class="heat5" x="873" y="490" width="26.00" height="26"><title>几何与拓扑 × 代数与数论 · 686</title></rect>
+<rect class="heat4" x="901" y="490" width="26.00" height="26"><title>几何与拓扑 × 离散数学、组合与图论 · 296</title></rect>
+<rect class="heat3" x="929" y="490" width="26.00" height="26"><title>几何与拓扑 × 分析学 · 199</title></rect>
 <path class="axis" d="M962 495L978 511" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="985" y="490" width="26.00" height="26"><title>几何与拓扑 × 计算机代数与符号计算 · 301</title></rect>
-<rect class="heat2" x="1013" y="490" width="26.00" height="26"><title>几何与拓扑 × 编码、信息论与密码数学 · 59</title></rect>
+<rect class="heat4" x="985" y="490" width="26.00" height="26"><title>几何与拓扑 × 计算机代数与符号计算 · 351</title></rect>
+<rect class="heat2" x="1013" y="490" width="26.00" height="26"><title>几何与拓扑 × 编码、信息论与密码数学 · 61</title></rect>
 <rect class="heat1" x="1041" y="490" width="26.00" height="26"><title>几何与拓扑 × 数学 AI 与智能推理 · 14</title></rect>
 <text class="muted" x="32" y="536" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
 <text class="ink" x="66" y="537" font-size="16.5" text-anchor="start">计算机代数与符号计算</text>
-<rect class="bar" x="299" y="525" width="27.45" height="12"><title>计算机代数与符号计算</title></rect>
-<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">4,524</text>
-<text class="muted" x="644" y="537" font-size="16" text-anchor="end">4.4%</text>
+<rect class="bar" x="299" y="525" width="29.79" height="12"><title>计算机代数与符号计算</title></rect>
+<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">4,910</text>
+<text class="muted" x="644" y="537" font-size="16" text-anchor="end">4.6%</text>
 <text class="muted" x="998" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
-<rect class="heat2" x="677" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 概率论与数理统计 · 87</title></rect>
-<rect class="heat4" x="705" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 数值分析与科学计算 · 423</title></rect>
-<rect class="heat3" x="733" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 最优化与运筹学 · 136</title></rect>
-<rect class="heat5" x="761" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 通用数学、教育与可视化 · 645</title></rect>
-<rect class="heat3" x="789" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 应用数学与数学建模 · 194</title></rect>
-<rect class="heat3" x="817" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 数理逻辑与形式化数学 · 131</title></rect>
-<rect class="heat3" x="845" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 微分方程与动力系统 · 164</title></rect>
-<rect class="heat3" x="873" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 离散数学、组合与图论 · 142</title></rect>
-<rect class="heat5" x="901" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 代数与数论 · 675</title></rect>
-<rect class="heat3" x="929" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 分析学 · 186</title></rect>
-<rect class="heat4" x="957" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 几何与拓扑 · 301</title></rect>
+<rect class="heat2" x="677" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 概率论与数理统计 · 97</title></rect>
+<rect class="heat4" x="705" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 数值分析与科学计算 · 473</title></rect>
+<rect class="heat5" x="733" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 通用数学、教育与可视化 · 801</title></rect>
+<rect class="heat3" x="761" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 最优化与运筹学 · 149</title></rect>
+<rect class="heat3" x="789" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 应用数学与数学建模 · 195</title></rect>
+<rect class="heat3" x="817" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 数理逻辑与形式化数学 · 145</title></rect>
+<rect class="heat3" x="845" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 微分方程与动力系统 · 177</title></rect>
+<rect class="heat5" x="873" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 代数与数论 · 724</title></rect>
+<rect class="heat3" x="901" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 离散数学、组合与图论 · 151</title></rect>
+<rect class="heat3" x="929" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 分析学 · 193</title></rect>
+<rect class="heat4" x="957" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 几何与拓扑 · 351</title></rect>
 <path class="axis" d="M990 523L1006 539" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="1013" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 编码、信息论与密码数学 · 73</title></rect>
+<rect class="heat2" x="1013" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 编码、信息论与密码数学 · 78</title></rect>
 <rect class="heat2" x="1041" y="518" width="26.00" height="26"><title>计算机代数与符号计算 × 数学 AI 与智能推理 · 41</title></rect>
 <text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">编码、信息论与密码数学</text>
-<rect class="bar" x="299" y="553" width="17.81" height="12"><title>编码、信息论与密码数学</title></rect>
-<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">2,936</text>
+<rect class="bar" x="299" y="553" width="18.22" height="12"><title>编码、信息论与密码数学</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">3,003</text>
 <text class="muted" x="644" y="565" font-size="16" text-anchor="end">2.8%</text>
 <text class="muted" x="1026" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
-<rect class="heat4" x="677" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 概率论与数理统计 · 276</title></rect>
-<rect class="heat3" x="705" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 数值分析与科学计算 · 179</title></rect>
-<rect class="heat3" x="733" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 最优化与运筹学 · 166</title></rect>
-<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 通用数学、教育与可视化 · 170</title></rect>
-<rect class="heat4" x="789" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 应用数学与数学建模 · 258</title></rect>
-<rect class="heat3" x="817" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 数理逻辑与形式化数学 · 150</title></rect>
-<rect class="heat2" x="845" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 微分方程与动力系统 · 26</title></rect>
-<rect class="heat3" x="873" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 离散数学、组合与图论 · 112</title></rect>
-<rect class="heat4" x="901" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 代数与数论 · 386</title></rect>
-<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 分析学 · 54</title></rect>
-<rect class="heat2" x="957" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 几何与拓扑 · 59</title></rect>
-<rect class="heat2" x="985" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 计算机代数与符号计算 · 73</title></rect>
+<rect class="heat4" x="677" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 概率论与数理统计 · 285</title></rect>
+<rect class="heat3" x="705" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 数值分析与科学计算 · 186</title></rect>
+<rect class="heat3" x="733" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 通用数学、教育与可视化 · 171</title></rect>
+<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 最优化与运筹学 · 165</title></rect>
+<rect class="heat4" x="789" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 应用数学与数学建模 · 266</title></rect>
+<rect class="heat3" x="817" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 数理逻辑与形式化数学 · 152</title></rect>
+<rect class="heat2" x="845" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 微分方程与动力系统 · 27</title></rect>
+<rect class="heat4" x="873" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 代数与数论 · 408</title></rect>
+<rect class="heat3" x="901" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 离散数学、组合与图论 · 116</title></rect>
+<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 分析学 · 56</title></rect>
+<rect class="heat2" x="957" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 几何与拓扑 · 61</title></rect>
+<rect class="heat2" x="985" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 计算机代数与符号计算 · 78</title></rect>
 <path class="axis" d="M1018 551L1034 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="1041" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 数学 AI 与智能推理 · 3</title></rect>
+<rect class="heat1" x="1041" y="546" width="26.00" height="26"><title>编码、信息论与密码数学 × 数学 AI 与智能推理 · 2</title></rect>
 <text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">数学 AI 与智能推理</text>
-<rect class="bar" x="299" y="581" width="12.02" height="12"><title>数学 AI 与智能推理</title></rect>
-<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">1,982</text>
+<rect class="bar" x="299" y="581" width="12.15" height="12"><title>数学 AI 与智能推理</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">2,003</text>
 <text class="muted" x="644" y="593" font-size="16" text-anchor="end">1.9%</text>
 <text class="muted" x="1054" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
-<rect class="heat2" x="677" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 概率论与数理统计 · 84</title></rect>
-<rect class="heat3" x="705" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 数值分析与科学计算 · 136</title></rect>
-<rect class="heat3" x="733" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 最优化与运筹学 · 127</title></rect>
-<rect class="heat4" x="761" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 通用数学、教育与可视化 · 262</title></rect>
-<rect class="heat3" x="789" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 应用数学与数学建模 · 100</title></rect>
-<rect class="heat3" x="817" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 数理逻辑与形式化数学 · 179</title></rect>
-<rect class="heat4" x="845" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 微分方程与动力系统 · 393</title></rect>
-<rect class="heat2" x="873" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 离散数学、组合与图论 · 27</title></rect>
-<rect class="heat1" x="901" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 代数与数论 · 17</title></rect>
-<rect class="heat1" x="929" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 分析学 · 18</title></rect>
+<rect class="heat2" x="677" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 概率论与数理统计 · 87</title></rect>
+<rect class="heat3" x="705" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 数值分析与科学计算 · 145</title></rect>
+<rect class="heat4" x="733" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 通用数学、教育与可视化 · 252</title></rect>
+<rect class="heat3" x="761" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 最优化与运筹学 · 126</title></rect>
+<rect class="heat3" x="789" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 应用数学与数学建模 · 109</title></rect>
+<rect class="heat3" x="817" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 数理逻辑与形式化数学 · 187</title></rect>
+<rect class="heat4" x="845" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 微分方程与动力系统 · 409</title></rect>
+<rect class="heat1" x="873" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 代数与数论 · 20</title></rect>
+<rect class="heat2" x="901" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 离散数学、组合与图论 · 28</title></rect>
+<rect class="heat1" x="929" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 分析学 · 19</title></rect>
 <rect class="heat1" x="957" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 几何与拓扑 · 14</title></rect>
 <rect class="heat2" x="985" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 计算机代数与符号计算 · 41</title></rect>
-<rect class="heat1" x="1013" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 编码、信息论与密码数学 · 3</title></rect>
+<rect class="heat1" x="1013" y="574" width="26.00" height="26"><title>数学 AI 与智能推理 × 编码、信息论与密码数学 · 2</title></rect>
 <path class="axis" d="M1046 579L1062 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <path class="rule" d="M32 620L1068 620" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="32" y="651" font-size="16" text-anchor="start" font-weight="600">共同收录条数</text>
@@ -314,5 +314,5 @@
 <text class="muted" x="474" y="651" font-size="15" text-anchor="start">250–499</text>
 <rect class="heat5" x="560" y="637" width="16.00" height="16"></rect>
 <text class="muted" x="583" y="651" font-size="15" text-anchor="start">≥500</text>
-<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 05 · 3,156 条</text>
+<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 05 · 3,242 条</text>
 </svg>
