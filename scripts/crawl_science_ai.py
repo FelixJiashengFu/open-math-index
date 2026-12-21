@@ -40,6 +40,7 @@ from ext_common import (  # noqa: E402
     make_record,
     run_connectors,
 )
+from http_utils import validate_url  # noqa: E402
 from taxonomy import MSC_NAMES, MSC_SUBCATEGORY, msc_topic  # noqa: E402
 
 DEFAULT_OUT = CACHE_DIR / "ext_science_ai.json"
@@ -99,7 +100,17 @@ def gh_subtree(repo: str, ref: str, path: str) -> list[dict[str, Any]]:
         node = next((e for e in entries if e.get("path") == part and e.get("type") == "tree"), None)
         if not node:
             return []
-        entries = list(http_get_json(node["url"], headers=_gh_headers(), min_interval=0.2).get("tree") or [])
+        tree_url = str(node.get("url") or "")
+        validate_url(tree_url, allow_http=False, allowed_hosts={"api.github.com"})
+        entries = list(
+            http_get_json(
+                tree_url,
+                headers=_gh_headers(),
+                min_interval=0.2,
+                allowed_hosts={"api.github.com"},
+            ).get("tree")
+            or []
+        )
     return entries
 
 
