@@ -74,6 +74,7 @@ jobs:
           npm ci
           npm run build
           npm run test:ui
+          node scripts/build_offline.mjs
 
       - name: Verify frontend catalog hydration, search accuracy & <60ms latency
         run: node scripts/verify_frontend.mjs
