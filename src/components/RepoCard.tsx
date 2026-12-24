@@ -1,3 +1,4 @@
+import { ToolActions } from './ToolActions';
 import { ArrowUpRight, GitFork, Sparkles, Star } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -150,7 +151,7 @@ export function RepoCard({
             >
               {secondaryDesc.tag}
             </span>
-            <span>{highlightText(secondaryDesc.text, query)}</span>
+            <span lang={secondaryDesc.tag === 'EN' ? 'en' : 'zh-CN'}>{highlightText(secondaryDesc.text, query)}</span>
           </p>
         )}
       </div>
@@ -197,6 +198,7 @@ export function RepoCard({
             {[repo.language, dateText].filter(Boolean).join(' · ')}
           </span>
         </div>
+        <ToolActions repo={repo} />
       </div>
     </article>
   );

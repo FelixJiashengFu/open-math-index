@@ -1,3 +1,5 @@
+import { ToolActions } from './ToolActions';
+import { highlightTerms } from '../data/searchQuery';
 import { ArrowUpRight, GitFork, Sparkles, Star, Tag } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -18,11 +20,7 @@ interface RepoRowProps {
 }
 
 export function highlightText(text: string, query: string): React.ReactNode {
-  const terms = query
-    .trim()
-    .split(/\s+/)
-    .filter((w) => w.length >= 2)
-    .slice(0, 8);
+  const terms = highlightTerms(query);
   if (terms.length === 0 || !text) return text;
   const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const re = new RegExp(`(${escaped.join('|')})`, 'gi');
@@ -198,7 +196,7 @@ export function RepoRow({
               >
                 {secondaryDesc.tag}
               </span>
-              <span>{highlightText(secondaryDesc.text, query)}</span>
+              <span lang={secondaryDesc.tag === 'EN' ? 'en' : 'zh-CN'}>{highlightText(secondaryDesc.text, query)}</span>
             </p>
           )}
 
@@ -291,6 +289,7 @@ export function RepoRow({
             {repo.license && <span>· {repo.license}</span>}
             {dateText && <span>· {dateText}</span>}
           </div>
+          <ToolActions repo={repo} />
         </div>
       </div>
     </article>

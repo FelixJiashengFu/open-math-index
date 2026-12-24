@@ -67,7 +67,7 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 |---|---|---|
 | **Explore and filter all 105,770 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-math-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 定理证明 ↔ theorem proving; 14 fields; 13 platforms; Lorenz and reliability analytics; CSV/JSON export |
 | **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 28-bit provenance mask and Gini $`G=0.9012`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
-| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.75×` smaller than keyed JSON) plus 1,017 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.75×` smaller than keyed JSON) plus 1,098 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing math tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-math-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 13 forges or registries, plus a batched GraphQL refresh |
 
 Three engineering guarantees:
@@ -77,6 +77,15 @@ Three engineering guarantees:
 3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`105{,}770`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
 
 ---
+
+## Find and compare software
+
+Open **Collections** and try **Matrix computation**. Each of the 16 bilingual collections explains when to use four tools. **Compare set** puts them side by side. You can also pick up to four tools from different results or from a detail panel. Missing values reflect this snapshot. Check upstream for the current version and license.
+
+- Search for `topic:linear-algebra has:license` to require a tag and a recorded license. Use `"linear algebra"` for a literal phrase in a single field. `name:` matches part of a name, `source:swmath` selects a discovery channel, and `-lang:java` excludes a language. Spaces combine conditions.
+- Use `has:zh` for curated Chinese descriptions. Other presence checks include `has:release`, `has:homepage`, `has:topics` and `has:install`. Press **Ctrl/⌘ + K** to focus search or choose **Search syntax** to try a query.
+- **Save search** keeps filters and sorting. **Save** bookmarks a tool by name across weekly refreshes. Your browser stores these lists and notes locally. Changing devices or clearing storage can remove access. The CSV and JSON exports exclude private notes.
+- **Copy link** shares the current search, detail, collection or comparison on the hosted site. For example, `?tab=collections&set=matrix-computing&ui=en` opens the collection above. The shared view uses the recipient’s current snapshot.
 
 ## Ecosystem Panorama (13 Platforms)
 
@@ -194,7 +203,7 @@ Every record packs a 28-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, SPDX/language/URL normalization and the 21-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_social_preview.py`](scripts/render_social_preview.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), the social preview PNG, README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 800 GitHub seeds, 109 non-GitHub seeds, 463 strict topics, `repos.json` (`30.07 MB`), `meta.json`, `desc_zh.json` (`1,017` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 800 GitHub seeds, 109 non-GitHub seeds, 463 strict topics, `repos.json` (`30.07 MB`), `meta.json`, `desc_zh.json` (`1,098` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (math-symbol mosaic hero, insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 
@@ -211,6 +220,12 @@ npm ci
 npm run dev      # local Vite dev server
 npm run build    # production bundle -> dist/
 ```
+
+### Single-file offline edition
+
+After installing dependencies, run `npm run offline` and open `.cache/open-math-index-offline.html`. The snapshot embeds the entire catalog and interface. External project pages need a connection. Link sharing is hidden offline and local-file storage depends on the browser.
+
+The web build generates a 120-record preview from the current snapshot. Only a small sample is shown while the full catalog loads. Filtered links skip the preview. Run `npm test` to check the production build, loading, search and saved selections. Run `python scripts/check_collections.py --strict` to verify every featured tool.
 
 ### Full multi-platform crawl (needs `gh auth login` or `GITHUB_TOKEN`)
 

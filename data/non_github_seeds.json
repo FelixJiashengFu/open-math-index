@@ -163,11 +163,11 @@
   ]
  },
  {
-  "id": "gitlab:conradsnicta/armadillo-code",
-  "full_name": "gitlab:conradsnicta/armadillo-code",
+  "id": "gitlab:armadillo-lib/armadillo-code",
+  "full_name": "gitlab:armadillo-lib/armadillo-code",
   "platform": "gitlab",
   "source": "gitlab",
-  "url": "https://gitlab.com/conradsnicta/armadillo-code",
+  "url": "https://gitlab.com/armadillo-lib/armadillo-code",
   "github_url": "",
   "description": "C++ linear algebra library with MATLAB-like syntax, balancing speed and ease of use; backends include LAPACK and OpenBLAS.",
   "stars": 0,

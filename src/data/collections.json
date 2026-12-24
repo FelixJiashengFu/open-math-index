@@ -1,0 +1,466 @@
+[
+  {
+    "id": "visual-math",
+    "zh": "数学图形与动画",
+    "en": "Math in motion",
+    "descriptionZh": "讲解函数和几何关系时，可以让学生拖动图形，也可以逐步播放推导。",
+    "descriptionEn": "Choose between a diagram students can drag and a sequence you can play back in class.",
+    "items": [
+      {
+        "name": "jsxgraph/jsxgraph",
+        "zh": "把可拖动的几何图形和函数曲线嵌进教学网页。",
+        "en": "Embed draggable constructions and function plots in a lesson page."
+      },
+      {
+        "name": "KDE/kig",
+        "zh": "在桌面上作几何图，移动控制点观察哪些关系保持不变。",
+        "en": "Move points in a desktop construction to see which relationships hold."
+      },
+      {
+        "name": "ManimCommunity/manim",
+        "zh": "用 Python 编排公式和图形的出场顺序，制作讲解动画。",
+        "en": "Sequence equations and figures in Python for a narrated animation."
+      },
+      {
+        "name": "sf:gnuplot",
+        "zh": "用命令文件重复绘制不同参数下的二维曲线和三维曲面。",
+        "en": "Redraw curves and surfaces with different parameters from a command file."
+      }
+    ]
+  },
+  {
+    "id": "math-typesetting",
+    "zh": "公式输入与排版",
+    "en": "Writing equations",
+    "descriptionZh": "从网页公式输入框到整篇讲义，按读者和写作者的需要挑选工具。",
+    "descriptionEn": "Match the tool to the task, from entering a single expression to typesetting lecture notes.",
+    "items": [
+      {
+        "name": "arnog/mathlive",
+        "zh": "为在线习题添加可直接编辑的数学输入框。",
+        "en": "Give students an editable math field for online exercises."
+      },
+      {
+        "name": "KaTeX/KaTeX",
+        "zh": "在网页上快速排版已有的 TeX 数学表达式。",
+        "en": "Render existing TeX expressions quickly on a web page."
+      },
+      {
+        "name": "mathjax/MathJax",
+        "zh": "网页公式需要支持辅助阅读时，优先考察它的无障碍功能。",
+        "en": "Explore accessibility features for readers navigating equations online."
+      },
+      {
+        "name": "academic:GNU TeXmacs",
+        "zh": "在所见即所得的编辑器中把正文、公式和代数运算放进同一篇讲义。",
+        "en": "Combine prose, formulas and computer algebra in a visual document editor."
+      }
+    ]
+  },
+  {
+    "id": "symbolic-math",
+    "zh": "符号计算",
+    "en": "Symbolic expressions",
+    "descriptionZh": "比较交互式计算器和可嵌入程序的符号库，保留推导中的变量与精确表达式。",
+    "descriptionEn": "Keep variables and exact expressions intact in a calculator, a notebook or a compiled program.",
+    "items": [
+      {
+        "name": "sympy/sympy",
+        "zh": "在 Python 笔记本中化简表达式，检查导数和积分。",
+        "en": "Simplify expressions and check derivatives or integrals in a Python notebook."
+      },
+      {
+        "name": "academic:Giac/Xcas",
+        "zh": "用图形界面演示代数运算，适合课堂上临时修改例题。",
+        "en": "Change examples during a class demonstration in the Xcas interface."
+      },
+      {
+        "name": "JuliaSymbolics/Symbolics.jl",
+        "zh": "在 Julia 数值程序中先用符号表达式描述方程。",
+        "en": "Describe equations symbolically inside a Julia numerical project."
+      },
+      {
+        "name": "symengine/symengine",
+        "zh": "需要在 C++ 应用里直接操作符号表达式时可选用这个库。",
+        "en": "Manipulate symbolic expressions directly in a C++ application."
+      }
+    ]
+  },
+  {
+    "id": "matrix-computing",
+    "zh": "矩阵与线性方程组",
+    "en": "Matrix computation",
+    "descriptionZh": "区分数组接口、矩阵分解例程和底层运算库，找到最适合接入代码的层次。",
+    "descriptionEn": "Identify where your program needs an array interface, a factorization routine or a numerical kernel.",
+    "items": [
+      {
+        "name": "numpy/numpy",
+        "zh": "把表格数据表示成多维数组，在 Python 里试算矩阵乘积。",
+        "en": "Represent tables as arrays and experiment with matrix products in Python."
+      },
+      {
+        "name": "gitlab:libeigen/eigen",
+        "zh": "在同一个 C++ 模板库中使用稠密矩阵、稀疏矩阵和求解器。",
+        "en": "Work with dense matrices, sparse matrices and solvers in one C++ template library."
+      },
+      {
+        "name": "Reference-LAPACK/lapack",
+        "zh": "查阅矩阵分解、最小二乘与特征值问题的参考实现。",
+        "en": "Consult reference routines for factorizations, least squares and eigenvalues."
+      },
+      {
+        "name": "OpenMathLib/OpenBLAS",
+        "zh": "程序已经调用 BLAS 时，可用它来执行优化过的基础矩阵运算。",
+        "en": "Use optimized matrix kernels in programs that already call BLAS."
+      }
+    ]
+  },
+  {
+    "id": "interpolation",
+    "zh": "插值与曲线拟合",
+    "en": "Interpolation and fitting",
+    "descriptionZh": "样本点之间的曲线该怎么画？比较逐点插值、平滑拟合和控制点建模。",
+    "descriptionEn": "Decide whether to pass through samples, smooth noisy data or shape a curve with control points.",
+    "items": [
+      {
+        "name": "JuliaMath/Interpolations.jl",
+        "zh": "把离散样本变成可在中间位置求值的 Julia 函数。",
+        "en": "Turn sampled values into a Julia function you can evaluate between points."
+      },
+      {
+        "name": "netlib:FITPACK (Dierckx)",
+        "zh": "用平滑样条拟合带噪声的曲线和曲面数据。",
+        "en": "Fit smoothing splines to noisy curve or surface measurements."
+      },
+      {
+        "name": "orbingol/NURBS-Python",
+        "zh": "在 Python 中用控制点构造 B 样条和有理样条曲线。",
+        "en": "Design B-splines and rational splines with control points in Python."
+      },
+      {
+        "name": "npm:@thi.ng/geom-splines",
+        "zh": "在网页图形程序里拆分二次、三次曲线或转换它们的表示。",
+        "en": "Split quadratic and cubic curves or convert their representations in a web app."
+      }
+    ]
+  },
+  {
+    "id": "numerical-integration",
+    "zh": "数值积分",
+    "en": "Numerical integration",
+    "descriptionZh": "根据积分维数和需要控制的细节，选择求积公式、自适应例程或统一接口。",
+    "descriptionEn": "Compare quadrature rules, adaptive routines and solver interfaces for different dimensions.",
+    "items": [
+      {
+        "name": "netlib:QUADPACK",
+        "zh": "查阅一维定积分的自适应 Gauss–Kronrod 求积例程。",
+        "en": "Inspect adaptive Gauss–Kronrod routines for one-dimensional definite integrals."
+      },
+      {
+        "name": "JuliaApproximation/FastGaussQuadrature.jl",
+        "zh": "需要自行组合积分公式时，在 Julia 中计算高斯求积节点和权重。",
+        "en": "Generate Gaussian nodes and weights for a custom quadrature rule in Julia."
+      },
+      {
+        "name": "stevengj/cubature",
+        "zh": "在 C 程序中对多元函数做自适应数值积分。",
+        "en": "Integrate functions of several variables adaptively from C."
+      },
+      {
+        "name": "SciML/Integrals.jl",
+        "zh": "用一套 Julia 接口比较不同积分方法，减少改写问题定义的工作。",
+        "en": "Try several integration methods with the same Julia problem definition."
+      }
+    ]
+  },
+  {
+    "id": "ode-solvers",
+    "zh": "常微分方程",
+    "en": "ODE solvers",
+    "descriptionZh": "为随时间演化的系统选择初值求解器，兼顾方程类型和现有编程环境。",
+    "descriptionEn": "Find an initial-value solver that fits both the dynamics and the language of an existing model.",
+    "items": [
+      {
+        "name": "bjodah/pyodesys",
+        "zh": "在 Python 中组织耦合方程组并计算数值解。",
+        "en": "Define coupled equations in Python and integrate them together."
+      },
+      {
+        "name": "SciML/OrdinaryDiffEq.jl",
+        "zh": "在 Julia 中比较常微分方程与微分代数方程的求解方法。",
+        "en": "Compare Julia solvers for ordinary and differential-algebraic equations."
+      },
+      {
+        "name": "netlib:ODEPACK",
+        "zh": "维护旧版 Fortran 模型时，可查阅刚性与非刚性问题的经典求解器。",
+        "en": "Consult classic stiff and nonstiff solvers when maintaining Fortran models."
+      },
+      {
+        "name": "bluescarni/heyoka",
+        "zh": "想在 C++ 中试用泰勒展开法积分时，可研究它的 LLVM 实现。",
+        "en": "Explore LLVM-based Taylor integration for a C++ model."
+      }
+    ]
+  },
+  {
+    "id": "finite-elements",
+    "zh": "有限元建模",
+    "en": "Finite elements",
+    "descriptionZh": "从自行组装矩阵到自动求解偏微分方程，比较不同层次的有限元工具。",
+    "descriptionEn": "Choose how much of a finite element problem to assemble yourself and how much to automate.",
+    "items": [
+      {
+        "name": "kinnala/scikit-fem",
+        "zh": "想看清离散方程如何组成矩阵时，从小型有限元组装器入手。",
+        "en": "Start with a small assembler to study how discrete equations become matrices."
+      },
+      {
+        "name": "firedrakeproject/firedrake",
+        "zh": "用自动化有限元求解流程，把精力放在偏微分方程的形式上。",
+        "en": "Focus on the formulation of a PDE and automate the finite element solve."
+      },
+      {
+        "name": "mfem/mfem",
+        "zh": "为需要扩展到更大网格的 C++ 模拟提供有限元组件。",
+        "en": "Build a C++ simulation with finite element components designed to scale."
+      },
+      {
+        "name": "academic:GetFEM",
+        "zh": "同一套 C++ 有限元库可从 Python、Scilab 或 MATLAB 调用。",
+        "en": "Access a common C++ finite element library from Python, Scilab or MATLAB."
+      }
+    ]
+  },
+  {
+    "id": "automatic-differentiation",
+    "zh": "自动微分",
+    "en": "Automatic differentiation",
+    "descriptionZh": "从对偶数的直观例子到编译器中的求导，比较程序在哪个环节计算梯度。",
+    "descriptionEn": "Trace where derivatives are computed, from dual numbers in a small example to compiler-level transforms.",
+    "items": [
+      {
+        "name": "npm:@thi.ng/dual-algebra",
+        "zh": "用多元对偶数演示一次运算怎样同时传递函数值和导数。",
+        "en": "Show how multivariate dual numbers carry values and derivatives together."
+      },
+      {
+        "name": "JuliaDiff/ForwardDiff.jl",
+        "zh": "在 Julia 函数上使用前向模式，适合尝试少量输入变量的求导。",
+        "en": "Try forward-mode derivatives of a Julia function with a few inputs."
+      },
+      {
+        "name": "jax-ml/jax",
+        "zh": "在数组程序中组合求导、向量化和即时编译。",
+        "en": "Compose differentiation, vectorization and JIT compilation for array programs."
+      },
+      {
+        "name": "EnzymeAD/Enzyme",
+        "zh": "需要在 LLVM 或 MLIR 层面自动生成导数时可考察这套工具。",
+        "en": "Generate derivatives at the LLVM or MLIR level in a compiler toolchain."
+      }
+    ]
+  },
+  {
+    "id": "optimization",
+    "zh": "优化建模与求解",
+    "en": "Optimization models",
+    "descriptionZh": "先看目标与约束的形式，再决定需要建模语言、求解器还是两者兼有。",
+    "descriptionEn": "Use the objective and constraints to choose a modeling language, a solver or both.",
+    "items": [
+      {
+        "name": "cvxpy/cvxpy",
+        "zh": "在 Python 中用变量、目标和约束写出凸优化问题。",
+        "en": "Express convex problems in Python with variables, objectives and constraints."
+      },
+      {
+        "name": "jump-dev/JuMP.jl",
+        "zh": "在 Julia 中为混合整数、锥规划或非线性问题建立模型。",
+        "en": "Model mixed-integer, conic or nonlinear problems in Julia."
+      },
+      {
+        "name": "ERGO-Code/HiGHS",
+        "zh": "已有线性规划模型时，可把求解交给这个独立求解器。",
+        "en": "Send an existing linear program to a standalone solver."
+      },
+      {
+        "name": "academic:GLPK",
+        "zh": "用 GNU MathProg 编写模型，并尝试线性或混合整数求解器。",
+        "en": "Write models in GNU MathProg and try linear or mixed-integer solvers."
+      }
+    ]
+  },
+  {
+    "id": "regression",
+    "zh": "回归与不确定性",
+    "en": "Regression models",
+    "descriptionZh": "同一张观测表可以引出多个问题，从总体趋势到不同组之间的差异。",
+    "descriptionEn": "Ask different questions of the same table, from an overall trend to differences between groups.",
+    "items": [
+      {
+        "name": "statsmodels/statsmodels",
+        "zh": "在 Python 里拟合回归模型并查看参数估计和统计摘要。",
+        "en": "Fit regressions in Python and inspect coefficient estimates and model summaries."
+      },
+      {
+        "name": "lme4/lme4",
+        "zh": "重复观测按地点或个体分组时，在 R 中拟合混合效应模型。",
+        "en": "Fit mixed-effects models in R for repeated observations grouped by site or individual."
+      },
+      {
+        "name": "paul-buerkner/brms",
+        "zh": "偏好 R 公式语法时，用它描述由 Stan 拟合的贝叶斯多层模型。",
+        "en": "Specify Bayesian multilevel models with R formulas and fit them through Stan."
+      },
+      {
+        "name": "pymc-devs/pymc",
+        "zh": "在 Python 中显式写出先验分布和观测模型，研究参数的不确定性。",
+        "en": "Specify priors and an observation model in Python to study parameter uncertainty."
+      }
+    ]
+  },
+  {
+    "id": "forecasting",
+    "zh": "时间序列预测",
+    "en": "Time series forecasting",
+    "descriptionZh": "按季节模式、模型类型和编程环境，为同一段历史序列挑选预测方法。",
+    "descriptionEn": "Compare forecasting approaches by seasonal pattern, model family and programming environment.",
+    "items": [
+      {
+        "name": "alkaline-ml/pmdarima",
+        "zh": "希望在 Python 里自动选择 ARIMA 阶数时，从这里开始。",
+        "en": "Start here for automatic ARIMA order selection in Python."
+      },
+      {
+        "name": "meta/prophet",
+        "zh": "研究趋势和多重季节周期共同影响的时间序列。",
+        "en": "Explore series that combine a trend with several seasonal cycles."
+      },
+      {
+        "name": "tidyverts/fable",
+        "zh": "在 R 的整洁数据框架下组织和比较预测模型。",
+        "en": "Organize and compare forecasts in a tidy R workflow."
+      },
+      {
+        "name": "Nixtla/mlforecast",
+        "zh": "需要对多条序列应用机器学习预测方法时，可考察这套工具。",
+        "en": "Apply machine learning forecasts across multiple time series."
+      }
+    ]
+  },
+  {
+    "id": "frequency-analysis",
+    "zh": "频谱与小波",
+    "en": "Spectra and wavelets",
+    "descriptionZh": "根据采样是否均匀、数据规模和对局部细节的关注选择信号变换。",
+    "descriptionEn": "Match the transform to sample spacing, data volume and the need to preserve local detail.",
+    "items": [
+      {
+        "name": "netlib:FFTPACK",
+        "zh": "查阅周期序列和对称序列的经典 Fortran 快速傅里叶变换例程。",
+        "en": "Study classic Fortran FFT routines for periodic and symmetric sequences."
+      },
+      {
+        "name": "flatironinstitute/finufft",
+        "zh": "采样位置不均匀时，可用非均匀快速傅里叶变换。",
+        "en": "Compute Fourier transforms for samples at irregular positions."
+      },
+      {
+        "name": "DTolm/VkFFT",
+        "zh": "需要在不同 GPU 后端运行快速傅里叶变换时可比较其支持范围。",
+        "en": "Run FFTs on GPU backends including Vulkan, CUDA and Metal."
+      },
+      {
+        "name": "PyWavelets/pywt",
+        "zh": "在 Python 里用小波比较信号在不同位置和尺度上的变化。",
+        "en": "Use wavelets in Python to compare signal features across locations and scales."
+      }
+    ]
+  },
+  {
+    "id": "network-analysis",
+    "zh": "网络与图分析",
+    "en": "Network analysis",
+    "descriptionZh": "从读懂节点和边开始，逐步比较教学材料、通用图库和大规模网络工具。",
+    "descriptionEn": "Move from a first lesson on nodes and edges to libraries for larger networks.",
+    "items": [
+      {
+        "name": "ericmjl/Network-Analysis-Made-Simple",
+        "zh": "跟随 Python 教程，把图论概念对应到实际网络分析例子。",
+        "en": "Connect graph theory to practical examples in a Python tutorial."
+      },
+      {
+        "name": "networkx/networkx",
+        "zh": "用 Python 构建小型网络，试算路径和中心性指标。",
+        "en": "Build a graph in Python and experiment with paths and centrality."
+      },
+      {
+        "name": "igraph/igraph",
+        "zh": "需要在自己的分析软件中复用网络算法时，可考察这个图库。",
+        "en": "Use a graph library to incorporate network analysis into an application."
+      },
+      {
+        "name": "networkit/networkit",
+        "zh": "当节点和边的数量增长时，评估面向大规模网络的分析工具。",
+        "en": "Evaluate a toolkit designed for networks with many nodes and edges."
+      }
+    ]
+  },
+  {
+    "id": "geometry",
+    "zh": "平面、曲面与网格",
+    "en": "Geometric computing",
+    "descriptionZh": "先确定对象是平面区域、三维网格还是球面上的点，再选择几何表示。",
+    "descriptionEn": "Choose a representation for planar regions, three-dimensional meshes or points on a sphere.",
+    "items": [
+      {
+        "name": "shapely/shapely",
+        "zh": "在 Python 中表示平面几何对象，检查相交、包含等空间关系。",
+        "en": "Model planar shapes in Python and test intersections or containment."
+      },
+      {
+        "name": "npm:clipper2-ts",
+        "zh": "在 TypeScript 项目中对多边形做裁剪、布尔运算和偏移。",
+        "en": "Clip, combine and offset polygons in TypeScript."
+      },
+      {
+        "name": "libigl/libigl",
+        "zh": "为 C++ 网格处理项目寻找可组合的几何运算。",
+        "en": "Add reusable geometry processing routines to a C++ mesh project."
+      },
+      {
+        "name": "google/s2geometry",
+        "zh": "将地球表面的位置表示在球面上，并建立空间索引。",
+        "en": "Index locations on a sphere for geographic applications."
+      }
+    ]
+  },
+  {
+    "id": "formal-proofs",
+    "zh": "交互式证明",
+    "en": "Interactive proofs",
+    "descriptionZh": "试写可由计算机检查的证明，再阅读完整案例，观察如何组织定义和引理。",
+    "descriptionEn": "Write a machine-checked proof, then study how a longer example organizes definitions and lemmas.",
+    "items": [
+      {
+        "name": "leanprover/lean4",
+        "zh": "在 Lean 中逐步写出命题和证明，查看每一步剩下的目标。",
+        "en": "Write a proposition in Lean and inspect the goals left after each proof step."
+      },
+      {
+        "name": "leanprover-community/mathlib4",
+        "zh": "在已有的 Lean 数学库里寻找可以直接引用的定义和定理。",
+        "en": "Find existing definitions and theorems to reuse in a Lean development."
+      },
+      {
+        "name": "academic:Isabelle",
+        "zh": "用 Isabelle/HOL 的 Isar 语言组织结构化证明。",
+        "en": "Write structured proofs in Isabelle/HOL using Isar."
+      },
+      {
+        "name": "afp:Euler's Polyhedron Formula",
+        "zh": "阅读欧拉多面体公式的 Isabelle 形式化案例，连接几何直觉和严格证明。",
+        "en": "Read a formal Isabelle treatment of Euler’s formula for convex polyhedra."
+      }
+    ]
+  }
+]
