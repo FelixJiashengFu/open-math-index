@@ -810,6 +810,51 @@ def _registry_prefix(lower_name: str) -> str:
     return lower_name.split(":", 1)[0] if ":" in lower_name else ""
 
 
+# PyPI, npm and crates.io let an author attach any keyword, so one keyword can be all the mathematics a package
+# has: a weather client tagged "katex", string templates tagged "interpolation", a prompt tool tagged "pde".
+# The rule acts only on keywords that have such an everyday sense, only when the name, description and other
+# keywords hold no mathematical vocabulary, and only when they name the product the package really is.
+EVERYDAY_MATH_KEYWORDS = frozenset({
+    "katex", "mathjax", "mathml", "fft", "interpolation", "pde", "ode", "quadrature",
+    "math", "maths", "mathematics", "algebra", "probability",
+})
+_PRODUCT_WORDS_RE = re.compile(
+    r"\b(?:markdown|docx|html5?|xhtml|dom|xml|svg|css|wysiwyg|rich-?text|editors?|blogs?|blogging|cms|comments|cdn|"
+    r"chat\w*|e?mails?|smtp|mailer|templat(?:es?|ing)|gettext|i18n|l10n|internationali[sz]ation|locali[sz]ation|"
+    r"translations?|knockout|shell|macros?|tween\w*|easing|animations?|shaders?|glsl\w*|gradients?|colou?rs?|palettes?|"
+    r"audio\w*|sound\w*|music|lyrics|podcasts?|speech|whistle|alarms?|homekit|homebridge|weather|osgi|eclipse|prompts?|"
+    r"encoders?|slides?|presentations?|pdf|epub|themes?|vscode|vs ?code|obsidian|claude|chatgpt|ai agents?)\b"
+)
+_MATH_VOCAB_RE = re.compile(
+    r"\b(?:math(?!ml|jax)\w*|numer\w*|numbers?|digits?|arithmetics?|algebra\w*|geometr\w*|topolog\w*|calcul\w*|"
+    r"matri(?:x|ces)|vectors?|tensors?|polynom\w*|equations?|formulas?|theor\w*|proofs?|statistic\w*|distributions?|"
+    r"probabilit\w*|stochastic|random\w*|bayes\w*|regression|estimat\w*|optimi[sz]\w*|solvers?|graphs?|algorithms?|"
+    r"fourier|fftw?|wavelets?|dsp|signals?|spectrogra\w*|mfcc|cepstr\w*|differential|integrals?|integrators?|quadrature|"
+    r"resampl\w*|imputation|approximat\w*|splines?|b[e\u00e9]zier|curves?|manifolds?|mesh(?:es)?|polygons?|triangul\w*|"
+    r"lattices?|primes?|factori\w*|combinator\w*|permutations?|monte|markov|dynamical|chaos|fractals?|simulat\w*|"
+    r"scientific|decimals?|big-?ints?|precision|quaternions?|physics|quantum|sparse-?grids?|ndarrays?|scijs|numpy|scipy)\b"
+    r"|\u516c\u5f0f|\u6570\u5b66"  # formula, mathematics
+)
+
+
+def keyword_only_product(repo: dict[str, Any], signals: set[str]) -> str | None:
+    """The lone keyword that let a non-mathematical registry package in, else None."""
+    full_name = str(repo.get("full_name") or "").strip().lower()
+    if _registry_prefix(full_name) not in REGISTRY_USAGE_FLOORS:
+        return None
+    if {ns for s in signals if (ns := normalize_source(s))} - {"pypi", "npm", "crates"}:
+        return None  # a curated or scholarly channel lists it too
+    name = full_name.split(":", 1)[1]
+    desc = str(repo.get("description") or "").lower()
+    topics = {str(t).lower() for t in repo.get("topics") or []}
+    evidence = {m.lower() for m in STRONG_MATH_TERMS_RE.findall(_norm_text(repo))} | (topics & STRICT_MATH_TOPICS)
+    if len(evidence) != 1 or not evidence <= EVERYDAY_MATH_KEYWORDS or STRONG_MATH_TERMS_RE.search(f"{name} {desc}"):
+        return None
+    keyword = next(iter(evidence))
+    rest = re.sub(r"[_/@.]", " ", f"{name} {desc} {' '.join(sorted(topics - {keyword}))}")
+    return keyword if _PRODUCT_WORDS_RE.search(rest) and not _MATH_VOCAB_RE.search(rest) else None
+
+
 def score_math_relevance(
     repo: dict[str, Any],
     signals: set[str],
@@ -855,6 +900,8 @@ def score_math_relevance(
         floor = REGISTRY_USAGE_FLOORS[registry]
         if stars < REGISTRY_STAR_FLOOR and (floor is None or downloads < floor):
             return False, -20, "registry_low_usage"
+    if platform != "github" and (keyword := keyword_only_product(repo, norm_signals)):
+        return False, -20, f"keyword_only:{keyword}"
 
     trap_hits = TRAP_RE.findall(text)
     head_trap_hits = TRAP_RE.findall(head_text)
