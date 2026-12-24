@@ -70,7 +70,7 @@
  "gitlab.inria.fr:zimmerma/ecm": "GMP-ECM：椭圆曲线法整数分解（含 P-1 与 P+1 方法）",
  "gitlab.onelab.info:getdp/getdp": "GetDP：离散问题通用求解环境（有限元）",
  "gitlab.onelab.info:gmsh/gmsh": "Gmsh：内置 CAD 引擎的三维有限元网格生成器",
- "gitlab:conradsnicta/armadillo-code": "Armadillo：MATLAB 风格语法的 C++ 线性代数库",
+ "gitlab:armadillo-lib/armadillo-code": "Armadillo：MATLAB 风格语法的 C++ 线性代数库",
  "gitlab:korovin/iprover": "iProver：基于实例化的一阶逻辑自动定理证明器",
  "gitlab:libeigen/eigen": "Eigen：C++ 线性代数模板库（稠密与稀疏矩阵、分解与几何）",
  "gitlab:petsc/petsc": "PETSc：可移植可扩展科学计算工具包（并行线性与非线性求解器）",

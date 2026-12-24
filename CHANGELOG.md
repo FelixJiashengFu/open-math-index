@@ -4,6 +4,13 @@ All notable releases and catalog milestones of **OpenMathIndex** are documented 
 
 ## [Unreleased]
 
+### Discovery and comparison
+- Reconciled Armadillo, REDUCE and PETSc descriptions with the current catalog after repository moves and mirror consolidation.
+- Added 16 bilingual collections featuring 64 tools, plus 80 curated Chinese summaries.
+- Added literal phrases, field and presence filters, negative conditions, interactive search examples and faster selective queries.
+- Added local bookmarks, notes, saved searches, four-way comparisons and shareable links.
+- Added a small first-load preview, a standalone offline build and keyboard-accessible drawers.
+
 ### Fixed
 - swMATH no longer vouches for popular GitHub repositories on its own. A swMATH link counts as curated evidence only for GitHub repositories under 1,000 stars; bigger ones need math evidence of their own. This removed 653 non-mathematical repositories (TypeScript, FFmpeg, freeCodeCamp, OpenSSL, Elasticsearch …) that had entered through swMATH or loose keywords.
 - Weekly syncs now re-audit the GitHub records they carry over, so a rule fix reaches the existing catalog without a full `--reclassify`. If an audit would drop more than 5% of GitHub records, the run keeps the catalog and prints a warning instead.
