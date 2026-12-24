@@ -1,5 +1,6 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
+import { safeHttpUrl } from './safeUrl';
 import { parseSearchQuery } from './searchQuery';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
@@ -283,6 +284,9 @@ interface CompiledTermGroup {
   anyPlat: boolean;
   srcBits: number;
   langHit: Uint8Array;
+  anyLang: boolean;
+  /** False when no field, subfield, platform, registry or language label matched: only textHit counts */
+  anyLabel: boolean;
 }
 
 // Short ASCII terms (ode, sat, fft, lean, sage) only match whole words: as substrings they would hit
@@ -361,7 +365,7 @@ const MAX_CACHED_TERMS = 16;
 function compileTermGroup(
   variants: string[],
   catalog: LoadedCatalog,
-  candidates: RepoRecord[] | null,
+  candidates: Int32Array | null,
 ): CompiledTermGroup {
   const key = variants[0]; // a normalized term determines its synonym group
   const cache = termCache.get(catalog);
@@ -412,8 +416,11 @@ function compileTermGroup(
     const textChunk = catalog.textChunk;
     const textSlot = catalog.textSlot;
     for (let c = 0; c < candidates.length; c++) {
-      const id = candidates[c].id;
-      const text = recordTextOf(catalog, id);
+      const id = candidates[c];
+      const chunk = chunks[textChunk[id]];
+      const k = textSlot[id];
+      const end = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+      const text = chunk.text.slice(chunk.starts[k], end);
       for (let v = 0; v < minimal.length; v++) {
         if (isWide[v] && !chunk.wide) continue;
         const needle = minimal[v];
@@ -464,10 +471,15 @@ function compileTermGroup(
     if (anyVariantIn(entry.token, variants)) srcBits |= entry.bit;
   }
   const langHit = new Uint8Array(labels.langs.length);
-  labels.langs.forEach((l, i) => {
-    if (anyVariantIn(l, variants)) langHit[i] = 1;
-  });
-  const group = { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
+  let anyLang = false;
+  for (let i = 0; i < labels.langs.length; i++) {
+    if (anyVariantIn(labels.langs[i], variants)) {
+      langHit[i] = 1;
+      anyLang = true;
+    }
+  }
+  const anyLabel = domBits !== 0 || anySub || srcBits !== 0 || anyPlat || anyLang;
+  const group = { minimal, textHit, domBits, subHit, anySub, platHit, anyPlat, srcBits, langHit, anyLang, anyLabel };
   if (!candidates && key.length <= 128) {
     const entries = cache ?? new Map<string, CompiledTermGroup>();
     if (entries.size >= MAX_CACHED_TERMS) {
@@ -513,98 +525,6 @@ function getCandidateBuffer(len: number): Int32Array {
   return candidateScratch;
 }
 
-function collectMetadataCandidates(
-  list: RepoRecord[],
-  buf: Int32Array,
-  excludeArchived: boolean,
-  hasOtherMetaFilter: boolean,
-  domBit: number,
-  opDomainBit: number,
-  subIdx: number | undefined,
-  platIdx: number | undefined,
-  opPlatIdx: number | undefined,
-  srcBit: number,
-  langFilterIdx: number,
-  langFilterStr: string,
-  opLang: string,
-  licFilter: string,
-  opLicense: string,
-  hasStarOp: boolean,
-  starsMin: number,
-  starsMax: number,
-  preset: FilterState['preset'],
-  starsBucket: FilterState['stars'],
-  maxPushed: number,
-): number {
-  let n = 0;
-  if (!hasOtherMetaFilter) {
-    for (let i = 0; i < list.length; i++) {
-      if (!list[i].isArchived) buf[n++] = i;
-    }
-    return n;
-  }
-  for (let i = 0; i < list.length; i++) {
-    const r = list[i];
-    if (excludeArchived && r.isArchived) continue;
-    if (domBit && (r.domMask & domBit) === 0) continue;
-    if (opDomainBit && (r.domMask & opDomainBit) === 0) continue;
-    if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
-    if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
-    if (opPlatIdx !== undefined && r.platformIdx !== opPlatIdx) continue;
-    if (srcBit && (r.srcMask & srcBit) === 0) continue;
-    if (langFilterIdx >= 0 && r.langIdx !== langFilterIdx) continue;
-    if (langFilterStr && r.langLower !== langFilterStr) continue;
-    if (opLang && (opLang.length < 3 ? r.langLower !== opLang : !r.langLower.includes(opLang))) continue;
-    if (licFilter && r.licenseLower !== licFilter) continue;
-    if (opLicense && r.licenseLower !== opLicense && !r.licenseLower.includes(opLicense)) continue;
-    if (hasStarOp && (r.stars < starsMin || r.stars > starsMax)) continue;
-    if (preset !== 'all') {
-      switch (preset) {
-        case 'beyond-github':
-          if (!r.isNonGithub) continue;
-          break;
-        case 'niche':
-          if (!r.isNicheGem) continue;
-          break;
-        case 'new':
-          if (!r.isNew) continue;
-          break;
-        case 'active90':
-          if (r.pushedDays > 90 || r.isArchived) continue;
-          break;
-        case 'joss':
-          if (!r.isJoss) continue;
-          break;
-        case 'systems':
-          if (!SYSTEMS_LANGS.has(r.langLower)) continue;
-          break;
-        case 'awesome':
-          if (!r.isAwesome) continue;
-          break;
-      }
-    }
-    if (starsBucket !== 'all') {
-      switch (starsBucket) {
-        case '500+':
-          if (r.stars < 500) continue;
-          break;
-        case '100-499':
-          if (r.stars < 100 || r.stars > 499) continue;
-          break;
-        case '20-99':
-          if (r.stars < 20 || r.stars > 99) continue;
-          break;
-        case '1-19':
-          if (r.stars < 1 || r.stars > 19) continue;
-          break;
-      }
-    }
-    if (r.pushedDays > maxPushed) continue;
-    buf[n++] = r.id;
-  }
-  return n;
-}
-
 /** A record matches a term group through a label (field, subfield, platform, registry, language) or its text. */
 function groupMatches(cg: CompiledTermGroup, r: RepoRecord): boolean {
   if (cg.textHit[r.id] === 1) return true;
@@ -642,11 +562,14 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const langFilter = filters.lang.toLowerCase();
   const licFilter = filters.license.toLowerCase();
 
-  // Stage 1: apply structured fields and sidebar filters before touching text.
-  // Reuse this private result array for successive intersections, preserving
-  // catalog order for quality sorting. Never compact catalog.repos itself.
-  const out: RepoRecord[] = [];
+  // Apply all structured constraints first. Keep only ids in this synchronous,
+  // reusable scratch buffer; result arrays and cached bitmaps never alias it.
   const list = catalog.repos;
+  const ids = getCandidateBuffer(list.length);
+  let count = 0;
+  const langs = catalog.searchLabels.langs;
+  const langPos = langFilter && langFilter !== 'other' ? langs.indexOf(langFilter) : -1;
+  const langIdx = langPos >= 0 && langs.lastIndexOf(langFilter) === langPos ? langPos : -1;
   nextRecord: for (let i = 0; i < list.length; i++) {
     const r = list[i];
     if (filters.hideArchived && r.isArchived) continue;
@@ -654,7 +577,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
     if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
     if (srcBit && (r.srcMask & srcBit) === 0) continue;
-    if (langFilter && r.langLower !== langFilter) continue;
+    if (langIdx >= 0 ? r.langIdx !== langIdx : langFilter && r.langLower !== langFilter) continue;
     if (licFilter && r.licenseLower !== licFilter) continue;
 
     // Quick preset
@@ -682,19 +605,20 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         break;
     }
 
-    // Star buckets
+    // Star buckets exclude citation counts.
+    const sv = r.metric === 'citations' ? -1 : r.stars;
     switch (filters.stars) {
       case '500+':
-        if (r.stars < 500) continue;
+        if (sv < 500) continue;
         break;
       case '100-499':
-        if (r.stars < 100 || r.stars > 499) continue;
+        if (sv < 100 || sv > 499) continue;
         break;
       case '20-99':
-        if (r.stars < 20 || r.stars > 99) continue;
+        if (sv < 20 || sv > 99) continue;
         break;
       case '1-19':
-        if (r.stars < 1 || r.stars > 19) continue;
+        if (sv < 1 || sv > 19) continue;
         break;
     }
 
@@ -706,48 +630,56 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     for (const test of pq.metadata) {
       if (!test(r)) continue nextRecord;
     }
-    out.push(r);
+    ids[count++] = r.id;
   }
+  if (!count) return [];
 
-  // Stage 2: test only the survivors once metadata or earlier terms have
-  // sufficiently narrowed the search. Broad queries still use native chunk scans.
+  // Tighten candidates after every term; broad groups use joined chunk scans.
+  // Selective groups only examine survivors and must not enter the full-hit cache.
   const compiled: CompiledTermGroup[] = [];
   const termGroupCount = pq.termGroups.length;
   for (const variants of pq.termGroups) {
-    if (!out.length) return [];
-    const narrow = out.length * NARROW_SCAN_RATIO < list.length;
-    const group = compileTermGroup(variants, catalog, narrow ? out : null);
+    const narrow = count * NARROW_SCAN_RATIO < list.length;
+    const group = compileTermGroup(variants, catalog, narrow ? ids.subarray(0, count) : null);
     compiled.push(group);
     let kept = 0;
-    for (const r of out) {
-      if (groupMatches(group, r)) out[kept++] = r;
+    for (let i = 0; i < count; i++) {
+      const id = ids[i];
+      if (group.anyLabel ? groupMatches(group, list[id]) : group.textHit[id] === 1) ids[kept++] = id;
     }
-    out.length = kept;
+    if (!kept) return [];
+    count = kept;
   }
 
   for (const { value, negated } of pq.phrases) {
     let kept = 0;
-    for (const r of out) {
-      if (containsPhrase(r, value, catalog) !== negated) out[kept++] = r;
+    for (let i = 0; i < count; i++) {
+      const id = ids[i];
+      if (containsPhrase(list[id], value, catalog) !== negated) ids[kept++] = id;
     }
-    out.length = kept;
+    if (!kept) return [];
+    count = kept;
   }
 
-  if (pq.negTerms.length && out.length) {
+  if (pq.negTerms.length) {
     let kept = 0;
-    if (out.length * NARROW_SCAN_RATIO < list.length) {
-      for (const r of out) {
-        if (!anyVariantIn(recordTextOf(catalog, r.id), pq.negTerms)) out[kept++] = r;
+    if (count * NARROW_SCAN_RATIO < list.length) {
+      for (let i = 0; i < count; i++) {
+        const id = ids[i];
+        if (!anyVariantIn(recordTextOf(catalog, id), pq.negTerms)) ids[kept++] = id;
       }
     } else {
       const negHit = new Uint8Array(list.length);
       for (const term of pq.negTerms) markTextHits(catalog.searchText, term, negHit);
-      for (const r of out) {
-        if (!negHit[r.id]) out[kept++] = r;
+      for (let i = 0; i < count; i++) {
+        const id = ids[i];
+        if (!negHit[id]) ids[kept++] = id;
       }
     }
-    out.length = kept;
+    count = kept;
   }
+  const out: RepoRecord[] = new Array(count);
+  for (let i = 0; i < count; i++) out[i] = list[ids[i]];
 
   // Sort
   if (filters.sort === 'quality') {
@@ -801,14 +733,18 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     }
     out.sort((a, b) => score[b.id] - score[a.id] || b.stars - a.stars);
   } else if (filters.sort === 'stars') {
-    out.sort((a, b) => b.stars - a.stars || b.quality - a.quality);
+    // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
+    const starOf = (r: RepoRecord) => (r.metric === 'citations' ? -1 : r.stars);
+    out.sort((a, b) => starOf(b) - starOf(a) || b.quality - a.quality);
+  } else if (filters.sort === 'citations') {
+    const citeOf = (r: RepoRecord) => (r.metric === 'citations' ? r.stars : -1);
+    out.sort((a, b) => citeOf(b) - citeOf(a) || b.quality - a.quality);
   } else if (filters.sort === 'pushed') {
     out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'rising') {
     out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'created') {
-    // Dates are ISO YYYY-MM-DD, with the empty string for an unknown date.
-    out.sort((a, b) => a.createdDate === b.createdDate ? b.stars - a.stars : a.createdDate < b.createdDate ? 1 : -1);
+    out.sort((a, b) => b.createdDateNum - a.createdDateNum || b.stars - a.stars);
   } else if (filters.sort === 'name') {
     // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
     out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
@@ -885,6 +821,8 @@ export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, lim
  * CSV for spreadsheets. Descriptions and names are crawled third-party text, so a cell that starts
  * with = + - @ (or a tab/CR) is prefixed with ' to stop Excel/Sheets from running it as a formula.
  * A UTF-8 BOM makes Excel read Chinese and other non-ASCII text correctly.
+ * Keep the original column order and put each counter in its own unit. A blank
+ * cell means that metric does not apply, whereas a recorded zero stays zero.
  */
 export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): string {
   const esc = (raw: string) => {
@@ -892,7 +830,7 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
     return `"${v.replace(/"/g, '""')}"`;
   };
   const lines = [
-    'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description',
+    'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description,metric,citations,likes',
   ];
   for (const r of repos) {
     const dom = catalog.domainIdByIdx[r.primaryDomIdx] || '';
@@ -901,7 +839,7 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
         esc(r.fullName),
         esc(r.platformId),
         esc(safeHttpUrl(r.url)),
-        r.stars,
+        r.metric === 'stars' ? r.stars : '',
         r.forks,
         esc(r.language),
         esc(r.license),
@@ -910,6 +848,9 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
         esc(r.installCmd),
         r.pushedDays,
         esc(r.desc),
+        r.metric,
+        r.metric === 'citations' ? r.stars : '',
+        r.metric === 'likes' ? r.stars : '',
       ].join(',')
     );
   }

@@ -80,7 +80,7 @@ function fieldTest(op: string, value: string, catalog: LoadedCatalog): Predicate
       const cmp = parts[1] ?? '>=';
       const min = cmp === '>' ? threshold + 1 : cmp === '>=' ? threshold : 0;
       const max = cmp === '<' ? threshold - 1 : cmp === '<=' ? threshold : Infinity;
-      return r => r.stars >= min && r.stars <= max;
+      return r => r.metric !== 'citations' && r.stars >= min && r.stars <= max;
     }
     case 'is':
       if (value === 'unarchived') return r => !r.isArchived;

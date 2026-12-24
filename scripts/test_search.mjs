@@ -16,7 +16,7 @@ const bundle = await build({
   format: 'esm',
   write: false,
 });
-const { hydrateCatalog, DEFAULT_FILTERS, filterAndSortRepos, findSimilarRepos, highlightTerms } =
+const { hydrateCatalog, DEFAULT_FILTERS, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const read = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'));
 const search = (catalog, q, patch = {}) => filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q, ...patch });
@@ -78,10 +78,32 @@ assert.deepEqual(findSimilarRepos(mini, mini.repos[0], 1).map(r => r.id), [5]);
 assert.deepEqual(ids(findSimilarRepos(mini, mini.repos[0])), [1, 2, 5]);
 assert.deepEqual(findSimilarRepos(mini, mini.repos[0], 0), []);
 
+// The compact catalog reuses one numeric slot. A spreadsheet must not add
+// citation counts and Hugging Face likes to the number of repository stars.
+const metrics = ['stars', 'citations', 'likes'];
+const csvRecords = metrics.map((metric, stars) => ({ ...mini.repos[0], metric, stars }));
+const [header, ...csvRows] = exportReposAsCsv(mini, csvRecords).split('\r\n');
+const columns = header.split(',');
+assert.equal(columns.indexOf('stars'), 3);
+for (const [index, row] of csvRows.entries()) {
+  const cells = row.split(','); // these fixture values have no embedded commas
+  assert.equal(cells.length, columns.length);
+  assert.equal(cells[columns.indexOf('metric')], metrics[index]);
+  for (const metric of metrics) {
+    assert.equal(cells[columns.indexOf(metric)], metric === metrics[index] ? String(index) : '');
+  }
+}
+
 const raw = read('repos');
 const catalog = hydrateCatalog(read('meta'), raw, read('desc_zh'));
 const rows = catalog.repos;
 const active = rows.filter(r => !r.isArchived);
+for (const [platformId, metric] of [['journals', 'citations'], ['huggingface', 'likes'], ['github', 'stars']]) {
+  const subset = active.filter(r => r.platformId === platformId);
+  assert.ok(subset.length && subset.every(r => r.metric === metric), platformId);
+}
+assert.equal(search(catalog, '', { sort: 'citations' })[0].metric, 'citations');
+assert.ok(search(catalog, 'stars:>0').every(r => r.metric !== 'citations'));
 function compare(q, expected, patch) {
   const hits = search(catalog, q, patch);
   assert.ok(expected.length > 0, 'Missing expected examples: ' + q);
@@ -97,7 +119,7 @@ compare('"linear algebra"', active.filter(r =>
   [r.fullNameLower, r.descLower, ...r.topics, catalog.descZhMap[r.fullNameLower] || '']
     .some(value => value.toLowerCase().includes('linear algebra'))));
 compare('stars:>10 stars:<200 license:mit', active.filter(r =>
-  r.stars > 10 && r.stars < 200 && r.licenseLower.includes('mit')));
+  r.metric !== 'citations' && r.stars > 10 && r.stars < 200 && r.licenseLower.includes('mit')));
 
 // The broad path scans joined chunks. The selective path inspects only candidate
 // slices. Both must have the same text semantics, including exclusions and 矩阵.

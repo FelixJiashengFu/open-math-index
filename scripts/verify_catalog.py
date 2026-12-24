@@ -200,6 +200,13 @@ def main() -> int:
     top_data = json.loads(top_raw_bytes.decode("utf-8"))
     top_rows = top_data.get("rows") or []
     top_fields = top_data.get("fields") or []
+    desc_path = PUBLIC_DATA / "desc_zh.json"
+    translations = json.loads(desc_path.read_text(encoding="utf-8")) if desc_path.exists() else {}
+    names = [str(row[0]).lower() for row in top_rows]
+    expected_zh = {key: translations[key] for key in names if key in translations}
+    if top_data.get("generated_at") != meta.get("generated_at") or top_data.get("descZhMap") != expected_zh:
+        print("FAIL: repos_top.json contains outdated metadata or translations")
+        return 1
     if top_data.get("v") != 2 or top_fields != fields:
         print(f"FAIL: repos_top.json schema mismatch (v={top_data.get('v')}, fields={len(top_fields)})")
         return 1
@@ -321,12 +328,9 @@ def main() -> int:
         print(f"FAIL: Case-duplicate or non-canonical language names: {lang_names[:20]}")
         return 1
 
-    desc_zh_path = PUBLIC_DATA / "desc_zh.json"
-    if desc_zh_path.exists():
-        desc_zh = json.loads(desc_zh_path.read_text(encoding="utf-8"))
-        if len(desc_zh) < 300:
-            print(f"FAIL: Expected curated desc_zh >= 300, got {len(desc_zh)}")
-            return 1
+    if desc_path.exists() and len(translations) < 300:
+        print(f"FAIL: Expected curated desc_zh >= 300, got {len(translations)}")
+        return 1
 
     print("PASS: OpenMathIndex multi-platform catalog verified successfully!")
     return 0

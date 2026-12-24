@@ -1,3 +1,4 @@
+import { metricLabel } from './MetricValue';
 import { Columns2, X } from 'lucide-react';
 import { MAX_COMPARE, resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -44,7 +45,7 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
       : r.pushedDays >= 9000 ? '' : r.pushedDays === 0 ? (zh ? '同步当天' : 'On sync date')
         : r.pushedDays + (zh ? ' 天前' : r.pushedDays === 1 ? ' day ago' : ' days ago')],
     [zh ? '关注指标' : 'Engagement', r => r.isNonGithub && !r.stars ? ''
-      : (r.platformId === 'huggingface' ? (zh ? '点赞' : 'Likes') : 'Stars') + ' · ' + r.stars.toLocaleString()],
+      : metricLabel(r.metric, lang) + ' · ' + r.stars.toLocaleString()],
     [zh ? '所属领域' : 'Fields', r => catalog.meta.domains.filter((_, i) => ((r.domMask || 1 << r.primaryDomIdx) & (1 << i)) !== 0)
       .map(d => zh ? d.name_zh : d.name_en).join(' · ')],
     [zh ? '收录来源' : 'Sources', r => catalog.meta.sources.filter((_, i) => (r.srcMask & (1 << i)) !== 0)

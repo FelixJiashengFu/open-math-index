@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-20 Automated Mathematical, Statistical, Conservation & Coverage Checks for OpenMathIndex.
+21 Automated Mathematical, Statistical, Conservation & Coverage Checks for OpenMathIndex.
 
 Verifies exact algebraic properties of the scoring & taxonomy engine (scripts/taxonomy.py),
 conservation laws across public/data/{meta,repos,desc_zh}.json, empirical concentration metrics

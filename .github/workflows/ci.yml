@@ -27,7 +27,7 @@ jobs:
         if: hashFiles('public/data/repos.json') != ''
         run: python scripts/check_collections.py
 
-      - name: Run 20-check methodology, conservation & empirical suite
+      - name: Run 21-check methodology, conservation & empirical suite
         run: python scripts/verify_methodology.py
 
       - name: Verify README & methodology numbers match the live catalog
@@ -73,6 +73,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          npm run test:ui
 
       - name: Verify frontend catalog hydration, search accuracy & <60ms latency
         run: node scripts/verify_frontend.mjs

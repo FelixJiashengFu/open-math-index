@@ -6,7 +6,7 @@
 
 OpenMathIndex is a deterministic system for discovering, deduplicating and searching mathematical software. It spans **13 hosting platforms**, **28 discovery channels**, **14 mathematical fields** and **69 subfields**. Rankings do not rely on raw GitHub star counts or on single-tag queries. Every record in [`public/data/repos.json`](../public/data/repos.json) has passed the statistical, bitmask and deduplication invariants implemented in [`scripts/`](../scripts/) and [`src/`](../src/).
 
-Every formula, threshold and measurement below is checked by the **20 automated checks** in [`scripts/verify_methodology.py`](../scripts/verify_methodology.py). [`scripts/check_math.mjs`](../scripts/check_math.mjs) parses every math expression with MathJax.
+Every formula, threshold and measurement below is checked by the **21 automated checks** in [`scripts/verify_methodology.py`](../scripts/verify_methodology.py). [`scripts/check_math.mjs`](../scripts/check_math.mjs) parses every math expression with MathJax.
 
 ---
 

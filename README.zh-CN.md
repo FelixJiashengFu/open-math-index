@@ -13,7 +13,7 @@
   <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="在线图谱 105,770 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-105%2C770%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
   <a href="#生态全景13-大代码与数学平台"><img alt="平台与通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-13%20%C2%B7%2028%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
   <a href="#14-大数学学科"><img alt="学科与子方向" src="https://img.shields.io/badge/%E6%95%B0%E5%AD%A6%E5%AD%A6%E7%A7%91-14%20%C2%B7%2069%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
-  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="20 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-20%20%E9%A1%B9-15803d?style=flat-square"></a>
+  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="21 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-21%20%E9%A1%B9-15803d?style=flat-square"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI 自动化验证" src="https://img.shields.io/badge/CI-Python%20%2B%20MathJax%20%2B%20Vite-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT 开源协议" src="https://img.shields.io/badge/%E5%8D%8F%E8%AE%AE-MIT-4f46e5?style=flat-square"></a>
 </p>
@@ -66,7 +66,7 @@
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
 | **交互式浏览并筛选全部 105,770 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-math-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 定理证明 ↔ theorem proving）；14 大学科、13 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
-| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 28 位来源掩码、基尼系数 $`G=0.9012`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
+| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 28 位来源掩码、基尼系数 $`G=0.9012`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 21 项核验 |
 | **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.75×`），外加 1,098 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的数学工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-math-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 13 个代码平台或注册表的推荐，并支持批量 GraphQL 刷新 |
 
@@ -80,12 +80,16 @@
 
 ## 找工具与做对比
 
+**[下载单文件离线版](https://github.com/FelixJiashengFu/open-math-index/releases/latest/download/OpenMathIndex-offline.html)** · [版本说明](CHANGELOG.md)
+
 从「精选专题」打开「矩阵计算」，点「对比本组」即可查看四个工具的适用场景、平台、许可证、版本和收录来源。全站有 16 个双语专题。也可以从不同搜索结果或详情中自选最多四项进行对比。缺失的字段代表本期没有对应信息，使用前请核对上游项目的当前版本与许可。
 
 - 试试 `topic:linear-algebra has:license`，筛出带指定标签并且有许可信息的记录。用 `"linear algebra"` 在单个字段内匹配连续短语。`name:` 匹配名称片段，`source:swmath` 限定收录来源，`-lang:java` 排除指定语言。多个条件用空格隔开。
 - `has:zh` 查找已收录人工中文简介的工具。还可使用 `has:release`、`has:homepage`、`has:topics` 和 `has:install`。按 **Ctrl/⌘ + K** 聚焦搜索框，点「搜索语法」可以直接试用示例。
 - 「保存搜索」保留筛选和排序，「收藏」按名称跨周跟踪工具。收藏、搜索和笔记保存在当前浏览器，清除存储或更换设备后可能无法访问。导出 CSV 或 JSON 时不会包含私人笔记。
 - 网页版的「复制链接」可以分享查询、详情、专题或对比。比如 `?tab=collections&set=matrix-computing&ui=zh` 可打开上述专题。收件人看到的记录取决于打开链接时的目录快照。
+
+导出文件将星标、论文引用和点赞分列，`metric` 标出适用的指标。其余指标在 CSV 中留空，在 JSON 中设为 `null`。
 
 ## 生态全景（13 大代码与数学平台）
 
@@ -144,7 +148,7 @@
 
 ## 数理模型与核心算法
 
-> **完整方法论**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)（[English](docs/METHODOLOGY_AND_ARCHITECTURE.md)）推导了全部排序公式、同名陷阱守卫、去重规则与前端检索复杂度上界，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 的 **20 项自动核验**支撑。
+> **完整方法论**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)（[English](docs/METHODOLOGY_AND_ARCHITECTURE.md)）推导了全部排序公式、同名陷阱守卫、去重规则与前端检索复杂度上界，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 的 **21 项自动核验**支撑。
 
 <div align="center">
 <img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.9012）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 53.5%。">
@@ -201,7 +205,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9012
 | [`scripts/crawl_github_math.py`](scripts/crawl_github_math.py) | GitHub 爬虫：按创建日期分片的话题检索、README 查询、组织、awesome 清单、JOSS、arXiv 代码链接、crates/npm，以及外部爬虫发现的链接 |
 | [`scripts/crawl_science_ai.py`](scripts/crawl_science_ai.py) · [`crawl_forges_pkgs.py`](scripts/crawl_forges_pkgs.py) · [`crawl_ecosystems_ext.py`](scripts/crawl_ecosystems_ext.py) | swMATH、Isabelle AFP、Lean Reservoir、Rocq opam、GAP、Macaulay2、ACM TOMS、Zenodo、Hugging Face、OpenAlex；GitLab、Codeberg 与研究机构代码平台、SourceForge；PyPI、conda、CRAN 任务视图、Octave、Spack、Debian Science、Julia 与 MATLAB |
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
-| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
+| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 21 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_social_preview.py`](scripts/render_social_preview.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、分享预览 PNG、从模板渲染 README、MathJax 与链接检查 |
 | [`data/`](data/) · [`public/data/`](public/data/) | 800 个 GitHub 种子、109 个非 GitHub 种子、463 个严格话题、`repos.json`（`30.07 MB`）、`meta.json`、`desc_zh.json`（`1,098` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（数学符号马赛克首屏、洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
@@ -225,7 +229,7 @@ npm run build    # 生产构建 -> dist/
 
 安装依赖后运行 `npm run offline`，双击 `.cache/open-math-index-offline.html` 即可断网检索。这份快照内嵌完整目录和界面。访问外部项目需要网络，离线版隐藏了分享链接按钮。浏览器可能限制本地文件保存收藏。
 
-网页构建会从本周目录生成前 120 条预览。首页加载完整目录时只展示少量预览，带查询条件的链接跳过预览。运行 `npm test` 验证构建、加载、搜索与本地收藏，运行 `python scripts/check_collections.py --strict` 核对专题中的所有项目。
+每周同步会从目录中选取前 200 条未归档记录供网页预览。首页加载完整目录时只展示少量预览，带查询条件的链接跳过预览。运行 `npm test` 验证构建、加载、搜索与本地收藏，运行 `python scripts/check_collections.py --strict` 核对专题中的所有项目。
 
 ### 完整多平台爬取（需 `gh auth login` 或 `GITHUB_TOKEN`）
 
@@ -269,7 +273,7 @@ python3 -m unittest discover -s scripts/tests -v
 # 2. 目录完整性与跨平台基准门禁
 python3 scripts/verify_catalog.py
 
-# 3. 20 项数学、守恒、基尼系数与种子召回核验
+# 3. 21 项数学、守恒、基尼系数与种子召回核验
 python3 scripts/verify_methodology.py
 
 # 3b. 本 README 中的所有数字都由 docs/templates/*.tpl + public/data 渲染

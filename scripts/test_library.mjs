@@ -12,7 +12,7 @@ const { STORAGE_KEY, MAX_COMPARE, toggleEntry, uniqueNames, resolveNames, parseL
 assert.equal(STORAGE_KEY, 'open-math-index.library.v1');
 
 const query = { ...DEFAULT_FILTERS, q: '“time series” -name:"basic demo" lang:c++', stars: '500+',
-  freshness: '180d', hideArchived: false, sort: 'rising', source: 'github', lang: 'C++', license: 'MIT',
+  freshness: '180d', hideArchived: false, sort: 'citations', source: 'github', lang: 'C++', license: 'MIT',
   viewMode: 'grid', pageSize: 60, page: 22, platform: 'github', domain: 'test', sub: 'one', preset: 'active90' };
 const encoded = searchParams(query).toString();
 assert.deepEqual(readRoute(new URLSearchParams(encoded)).filters, query);
