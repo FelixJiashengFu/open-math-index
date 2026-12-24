@@ -146,6 +146,29 @@ class CrawlScienceTests(unittest.TestCase):
         self.assertFalse(csa.is_mathy_beyond_prover("A web framework written in Lean 4"))
         self.assertTrue(csa.is_mathy_beyond_prover("Formalized topology in Lean 4"))
 
+    def test_gh_subtree_validates_tree_url_scheme_and_host(self):
+        for bad_url in (
+            "http://api.github.com/repos/a/b/git/trees/123",
+            "https://evil.example.org/repos/a/b/git/trees/123",
+            "file:///etc/passwd",
+        ):
+            with mock.patch.object(
+                csa, "gh_tree", return_value=[{"path": "sub", "type": "tree", "url": bad_url}]
+            ), mock.patch.object(csa, "http_get_json") as m_get:
+                with self.assertRaises(ValueError, msg=f"Should reject {bad_url!r}"):
+                    csa.gh_subtree("a/b", "main", "sub")
+                m_get.assert_not_called()
+
+        good_url = "https://api.github.com/repos/a/b/git/trees/123"
+        with mock.patch.object(
+            csa, "gh_tree", return_value=[{"path": "sub", "type": "tree", "url": good_url}]
+        ), mock.patch.object(
+            csa, "http_get_json", return_value={"tree": [{"path": "leaf.txt", "type": "blob"}]}
+        ) as m_get, mock.patch("socket.getaddrinfo", return_value=[(2, 1, 6, "", ("140.82.121.6", 443))]):
+            entries = csa.gh_subtree("a/b", "main", "sub")
+        self.assertEqual(entries, [{"path": "leaf.txt", "type": "blob"}])
+        m_get.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()
