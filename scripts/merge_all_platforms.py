@@ -63,6 +63,7 @@ from taxonomy import (  # noqa: E402
     SUBCATEGORY_LIST,
     classify_repo,
     compute_quality_and_flags,
+    keyword_only_product,
     days_since,
     normalize_platform,
     normalize_source,
@@ -1234,6 +1235,18 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 gh_slug = extract_github_slug(prev_url)
                 if gh_slug and gh_slug in gh_records:
                     continue
+
+            # A weekly run does not re-audit carried-over records, so this narrow rule runs on them here
+            keyword = None if seed_entry else keyword_only_product(
+                {"full_name": prev_rec["full_name"], "description": prev_rec.get("desc"), "topics": prev_rec.get("topics")},
+                _signals_from_mask(int(prev_rec.get("src_mask") or 0)),
+            )
+            if keyword:
+                carried_purged += 1
+                filtered_out += 1
+                reason_key = f"keyword_only:{keyword}"
+                reject_reasons[reason_key] = reject_reasons.get(reason_key, 0) + 1
+                continue
 
             record_out = prev_rec
             if reclassify:

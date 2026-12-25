@@ -24,8 +24,10 @@ import os
 import re
 import subprocess
 import sys
+import time
 import tomllib
 import urllib.parse
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -134,20 +136,34 @@ def gh_pushed_at(repo: str) -> str:
 # Mathematics MSC classes (68 computer science and 70-86 physics are other indexes' territory)
 MSC_MATH = {c: n for c, n in MSC_NAMES.items() if c != "68"}
 SWMATH_MIN_ARTICLES = 3
+# A healthy weekly pass takes about half an hour. On 2026-12-21 zbMATH answered so slowly that it took 2 h 22 min
+# and the whole job ran into GitHub's 6-hour limit, so a weekly pass stops here and the merge carries the rest over.
+SWMATH_WEEKLY_BUDGET_S = 40 * 60
 
 
 def crawl_swmath(mode: str) -> list[dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     # zbMATH refuses result windows beyond 10,000 hits, i.e. 100 pages of 100
-    max_pages = 6 if mode == "weekly" else 100
-    for cls in sorted(MSC_MATH):
+    weekly = mode == "weekly"
+    max_pages = 6 if weekly else 100
+    deadline = time.monotonic() + SWMATH_WEEKLY_BUDGET_S if weekly else float("inf")
+    classes_todo = sorted(MSC_MATH)
+    if weekly:  # start at a different class each week, so a pass that is cut short does not always miss the same ones
+        start = (date.today().toordinal() // 7 * 11) % len(classes_todo)
+        classes_todo = classes_todo[start:] + classes_todo[:start]
+    for i, cls in enumerate(classes_todo):
+        if time.monotonic() >= deadline:
+            print(f"  [swmath] time budget spent, {len(classes_todo) - i} MSC classes left for the carry-over", flush=True)
+            break
         for page in range(max_pages):
+            if time.monotonic() >= deadline:
+                break
             url = (
                 "https://api.zbmath.org/v1/software/_search?search_string="
                 + urllib.parse.quote(f"cc:{cls}") + f"&results_per_page=100&page={page}"
             )
             try:
-                d = http_get_json(url, min_interval=0.4)
+                d = http_get_json(url, min_interval=0.4, **({"timeout": 25, "retries": 1} if weekly else {}))
             except Exception:
                 break
             res = d.get("result") or []

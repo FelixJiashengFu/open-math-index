@@ -2,6 +2,12 @@
 
 All notable releases and catalog milestones of **OpenMathIndex** are documented here.
 
+## [Unreleased]
+
+### Fixed
+- The weekly swMATH pass stops after 40 minutes and the merge carries the remaining records over. On 2026-12-21 zbMATH answered so slowly that this one connector took 2 h 22 min, the job ran into GitHub's 6-hour limit and that week's data was never published.
+- Registry packages whose only mathematics is one everyday keyword (`katex`, `interpolation`, `fft`, `mathml`, `pde` …) and whose name, description and other keywords describe another product leave the catalog at the next sync: 68 packages today, such as Markdown editors, string templates, tween helpers and a weather client. Packages with any mathematical vocabulary, curated seeds and packages listed by a scholarly channel stay.
+
 ## [v2.0.0] — 2026-12-23
 
 ### Export migration
