@@ -1,3 +1,4 @@
+import { indexTrigrams, WORDS_PER_CHUNK } from './trigrams';
 import { metricForPlatform } from './metric';
 import { fastHttpUrl, safeInstallCmd } from './safeUrl';
 import type {
@@ -36,9 +37,10 @@ export interface SearchTextChunk {
   starts: Int32Array;
   text: string;
   wide: boolean;
+  trigrams?: Uint32Array;
 }
 
-const SEARCH_CHUNK_SIZE = 1024;
+const SEARCH_CHUNK_SIZE = 32;
 const WIDE_CHAR_RE = /[^\u0000-\u00ff]/;
 const TYPOGRAPHIC_RE = /[\u2010-\u2015\u2018\u2019\u201c\u201d\u2026\u2122]/g;
 const TYPOGRAPHIC_ASCII: Record<string, string> = {
@@ -70,6 +72,8 @@ function buildSearchChunks(recordText: string[]): {
     (WIDE_CHAR_RE.test(recordText[i]) ? wide : narrow).push(i);
   }
   const chunks: SearchTextChunk[] = [];
+  const chunkCount = Math.ceil(narrow.length / SEARCH_CHUNK_SIZE) + Math.ceil(wide.length / SEARCH_CHUNK_SIZE);
+  const storage = new Uint32Array(chunkCount * WORDS_PER_CHUNK);
   for (const [group, isWide] of [
     [narrow, false],
     [wide, true],
@@ -86,7 +90,11 @@ function buildSearchChunks(recordText: string[]): {
         textSlot[ids[k]] = k;
         offset += parts[k].length + 1;
       }
-      chunks.push({ ids, starts, text: parts.join('\u0000'), wide: isWide });
+      const text = parts.join('\u0000');
+      const start = chunks.length * WORDS_PER_CHUNK;
+      const trigrams = storage.subarray(start, start + WORDS_PER_CHUNK);
+      indexTrigrams(text, trigrams);
+      chunks.push({ ids, starts, text, wide: isWide, trigrams });
     }
   }
   return { chunks, textChunk, textSlot };

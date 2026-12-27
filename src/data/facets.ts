@@ -45,6 +45,11 @@ export function facetMatcher(catalog: LoadedCatalog, f: FilterState) {
     return !f.domain || !!((r.domMask || (1 << r.primaryDomIdx)) & domBit);
   }
 
+  if (!f.domain && !f.sub && !f.platform && !f.source && !language && !license &&
+      !preset && f.stars === 'all' && f.freshness === 'all') {
+    return { inField, misses: f.hideArchived ? (r: RepoRecord) => r.isArchived ? Facet.archived : 0 : () => 0 };
+  }
+
   function misses(r: RepoRecord) {
     let mask = 0;
     if (f.hideArchived && r.isArchived) mask |= Facet.archived;

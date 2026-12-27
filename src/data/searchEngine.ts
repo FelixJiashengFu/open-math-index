@@ -1,3 +1,4 @@
+import { mightContain, queryTrigrams } from './trigrams';
 import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
@@ -316,9 +317,12 @@ function coveredBy(longer: string, shorter: string): boolean {
 function markTextHits(chunks: SearchTextChunk[], needle: string, out: Uint8Array): void {
   const wideNeedle = /[^\u0000-\u00ff]/.test(needle);
   const wholeWord = SHORT_TERM_RE.test(needle);
+  const grams = queryTrigrams(needle);
   for (let c = 0; c < chunks.length; c++) {
-    const { text, starts, ids, wide } = chunks[c];
+    const { wide, trigrams } = chunks[c];
     if (wideNeedle && !wide) continue;
+    if (trigrams && !mightContain(trigrams, grams)) continue;
+    const { text, starts, ids } = chunks[c];
     const last = starts.length - 1;
     let pos = text.indexOf(needle);
     while (pos !== -1) {
@@ -651,6 +655,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
     const primaryTerms = pq.termGroups.map((g) => g[0]);
     const qJoined = primaryTerms.join(' ');
     const slashQ = `/${qJoined}`;
+    // Replacing separators can only affect a match that contains a space
+    // or one of the separators. Most single-word queries need no allocation.
+    const normalizeName = /[ ._-]/.test(qJoined);
     if (scoreScratch.length < list.length) scoreScratch = new Float64Array(list.length);
     const score = scoreScratch; // Every survivor's slot is overwritten before sorting.
     for (let i = 0; i < out.length; i++) {
@@ -678,7 +685,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
         }
       }
       if (!titleLike) {
-        const spaced = name.replace(NAME_SEPARATORS_RE, ' ');
+        const spaced = normalizeName ? name.replace(NAME_SEPARATORS_RE, ' ') : name;
         if (name === qJoined || name.endsWith(slashQ) || spaced === qJoined || spaced.endsWith(slashQ)) {
           nameEvidence += EXACT_NAME_BONUS;
         } else if (spaced.includes(qJoined)) {
