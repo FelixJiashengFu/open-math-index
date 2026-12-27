@@ -7,7 +7,7 @@
 <h1>OpenMathIndex · 全球多平台开源数学软件图谱</h1>
 
 <p><b>每周自动更新的开源数学软件全景图谱：代数与数论、计算机代数、几何与拓扑、微分方程、数值分析、最优化、概率统计、组合与图论、形式化证明、密码数学与数学 AI</b><br>
-105,770 个已核验工具 · 13 大平台 · 28 条发现通道 · 14 大数学学科 · 69 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
+105,770 条索引记录 · 13 大平台 · 28 条发现通道 · 14 大数学学科 · 69 个子方向 · 中英双语检索 · 24 个精选专题</p>
 
 <p>
   <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="在线图谱 105,770 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-105%2C770%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
@@ -56,10 +56,10 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>105,770</h3><sub>已核验数学工具<br>78,892 个 GitHub · 26,878 个 GitHub 之外</sub></td>
+    <td align="center" width="25%"><h3>105,770</h3><sub>数学软件及相关记录<br>78,892 个 GitHub · 26,878 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>13 × 28</h3><sub>有收录的平台<br>× 发现通道</sub></td>
     <td align="center" width="25%"><h3>40,119</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.9012 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>30.07 MB 列式索引（1.75×）</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 预热后检索延迟门槛<br>30.07 MB 列式索引（1.75×）</sub></td>
   </tr>
 </table>
 
@@ -80,16 +80,30 @@
 
 ## 找工具与做对比
 
-**[下载单文件离线版](https://github.com/FelixJiashengFu/open-math-index/releases/latest/download/OpenMathIndex-offline.html)** · [版本说明](CHANGELOG.md)
+**[下载当前离线版 ZIP](https://felixjiashengfu.github.io/open-math-index/OpenMathIndex-offline.zip)** · [版本说明](CHANGELOG.md)
 
-从「精选专题」打开「矩阵计算」，点「对比本组」即可查看四个工具的适用场景、平台、许可证、版本和收录来源。全站有 16 个双语专题。也可以从不同搜索结果或详情中自选最多四项进行对比。缺失的字段代表本期没有对应信息，使用前请核对上游项目的当前版本与许可。
+### 从一个问题开始
 
-- 试试 `topic:linear-algebra has:license`，筛出带指定标签并且有许可信息的记录。用 `"linear algebra"` 在单个字段内匹配连续短语。`name:` 匹配名称片段，`source:swmath` 限定收录来源，`-lang:java` 排除指定语言。多个条件用空格隔开。
-- `has:zh` 查找已收录人工中文简介的工具。还可使用 `has:release`、`has:homepage`、`has:topics` 和 `has:install`。按 **Ctrl/⌘ + K** 聚焦搜索框，点「搜索语法」可以直接试用示例。
-- 「保存搜索」保留筛选和排序，「收藏」按名称跨周跟踪工具。收藏、搜索和笔记保存在当前浏览器，清除存储或更换设备后可能无法访问。导出 CSV 或 JSON 时不会包含私人笔记。
-- 网页版的「复制链接」可以分享查询、详情、专题或对比。比如 `?tab=collections&set=matrix-computing&ui=zh` 可打开上述专题。收件人看到的记录取决于打开链接时的目录快照。
+| 想解决的问题 | 可以这样试 |
+|---|---|
+| 微分方程有哪些数值计算工具？ | 点「交叉探索」，或直接打开[微分方程与数值分析的交集](https://felixjiashengfu.github.io/open-math-index/?q=domain%3Adifferential-equations+domain%3Anumerical-analysis&ui=zh)。选择任意两个领域，预览代表工具后进入列表。 |
+| 怎样传播测量误差，或找出最重要的模型参数？ | 打开[测量不确定度与灵敏度](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=uncertainty&ui=zh)，点「对比本组」，再用「仅看差异」隐藏相同字段。 |
+| 哪些 Python 线性代数库列出了许可信息？ | 试试 [`topic:linear-algebra lang:Python has:license`](https://felixjiashengfu.github.io/open-math-index/?q=topic%3Alinear-algebra+lang%3APython+has%3Alicense&ui=zh)。点击单个条件即可移除它。 |
+| 换电脑后怎样保留笔记？ | 在「收藏」中点「备份收藏（含笔记）」。在另一台设备导入这个私人 JSON 文件，先预览新增数量，再确认合并。笔记冲突时保留本机内容。 |
 
-导出文件将星标、论文引用和点赞分列，`metric` 标出适用的指标。其余指标在 CSV 中留空，在 JSON 中设为 `null`。
+<div align="center">
+<img src="docs/assets/field-map.zh.png" width="940" alt="交叉领域地图展示微分方程与数值分析的共同工具数、交集占并集的比例和示例。">
+</div>
+
+截图采用 2026-12-17 的目录快照。地图统计分页前的全部匹配项。手机上可先选领域 A，再展开按交集大小排序的列表选择领域 B。查看交集时会保留当前关键词和其他筛选条件。
+
+**检索与筛选。** 按 **Ctrl/⌘ + K**，输入 `lang:` 或 `domain:`，用方向键和回车选择建议。`"linear algebra"` 要求完整短语出现在同一字段中。`name:numpy` 限定名称，`source:swmath` 限定收录来源，`-lang:java` 排除一种语言。还可以用 `has:zh`、`has:release`、`has:license`、`has:homepage`、`has:topics` 和 `has:install` 检查信息是否齐全。
+
+侧栏数字表示保留其他条件、切换这一项后能得到多少结果。可搜索全部 448 种语言标注和 91 种许可标注。遇到空结果时，如果放宽一个筛选就能找到匹配项，页面会给出可恢复的数量。
+
+**对比与分享。** 24 个双语专题收录 96 个工具，可按任务或项目名搜索，例如[反问题与图像重建](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=inverse-imaging&ui=zh)和[从数据发现方程](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=equation-discovery&ui=zh)。可以跨专题和检索结果选择最多四项对比。网页上的「复制链接」支持查询、工具详情、专题和对比。接收者看到的内容取决于打开链接时的目录快照。使用前请核对上游项目的现行版本和许可。
+
+**指标与隐私。** `stars:>=500`、`likes:>=20` 和 `citations:>10` 分别限定星标、点赞和论文引用次数。导出文件的 `metric` 标明适用的指标，其余指标在 CSV 中留空、在 JSON 中设为 `null`。普通工具导出和分享链接不含笔记。单独生成的收藏备份含明文笔记、搜索条件和收藏列表，请妥善保管。
 
 ## 生态全景（13 大代码与数学平台）
 
@@ -227,7 +241,7 @@ npm run build    # 生产构建 -> dist/
 
 ### 单文件离线版
 
-安装依赖后运行 `npm run offline`，双击 `.cache/open-math-index-offline.html` 即可断网检索。这份快照内嵌完整目录和界面。访问外部项目需要网络，离线版隐藏了分享链接按钮。浏览器可能限制本地文件保存收藏。
+每次 Pages 部署都会同时生成同一快照的离线 ZIP，解压后打开 `OpenMathIndex-offline.html`。本地安装依赖后运行 `npm run offline`，双击 `.cache/open-math-index-offline.html` 即可断网检索。这份快照内嵌完整目录和界面。访问外部项目需要网络，离线版隐藏了分享链接按钮。浏览器可能限制本地文件保存收藏。使用 Node.js 和 Python 3 运行 `npm run build:pages` 可在 `dist/` 中复现站点和离线 ZIP。
 
 每周同步会从目录中选取前 200 条未归档记录供网页预览。首页加载完整目录时只展示少量预览，带查询条件的链接跳过预览。运行 `npm test` 验证构建、加载、搜索与本地收藏，运行 `python scripts/check_collections.py --strict` 核对专题中的所有项目。
 

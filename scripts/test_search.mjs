@@ -8,7 +8,10 @@ const bundle = await build({
     contents: [
       "export * from './src/data/loadCatalog.ts'",
       "export * from './src/data/searchEngine.ts'",
+      "export * from './src/data/facets.ts'",
       "export * from './src/data/searchQuery.ts'",
+      "export * from './src/data/fieldOverlap.ts'",
+      "export * from './src/data/searchSuggestions.ts'",
     ].join('\n'),
     resolveDir: process.cwd(),
   },
@@ -16,7 +19,7 @@ const bundle = await build({
   format: 'esm',
   write: false,
 });
-const { hydrateCatalog, DEFAULT_FILTERS, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
+const { fieldOverlap, pairExamples, withFields, searchSuggestions, queryParts, hydrateCatalog, DEFAULT_FILTERS, createFacetCounts, Facet, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const read = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'));
 const search = (catalog, q, patch = {}) => filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q, ...patch });
@@ -103,7 +106,7 @@ for (const [platformId, metric] of [['journals', 'citations'], ['huggingface', '
   assert.ok(subset.length && subset.every(r => r.metric === metric), platformId);
 }
 assert.equal(search(catalog, '', { sort: 'citations' })[0].metric, 'citations');
-assert.ok(search(catalog, 'stars:>0').every(r => r.metric !== 'citations'));
+assert.ok(search(catalog, 'stars:>0').every(r => r.metric === 'stars'));
 function compare(q, expected, patch) {
   const hits = search(catalog, q, patch);
   assert.ok(expected.length > 0, 'Missing expected examples: ' + q);
@@ -119,7 +122,7 @@ compare('"linear algebra"', active.filter(r =>
   [r.fullNameLower, r.descLower, ...r.topics, catalog.descZhMap[r.fullNameLower] || '']
     .some(value => value.toLowerCase().includes('linear algebra'))));
 compare('stars:>10 stars:<200 license:mit', active.filter(r =>
-  r.metric !== 'citations' && r.stars > 10 && r.stars < 200 && r.licenseLower.includes('mit')));
+  r.metric === 'stars' && r.stars > 10 && r.stars < 200 && r.licenseLower.includes('mit')));
 
 // The broad path scans joined chunks. The selective path inspects only candidate
 // slices. Both must have the same text semantics, including exclusions and 矩阵.
@@ -131,6 +134,101 @@ for (const q of ['matrix', '矩阵', 'matrix -awesome']) {
   assert.deepEqual(ids(scoped), ids(expected), q);
   compare(q + ' topic:linear-algebra', expected);
 }
+// Compare every contextual count to an independent histogram of a real search
+// with only that control cleared. Also check that near misses never enter results.
+const countTimings = [];
+function verifyFacets(patch) {
+  const f = { ...DEFAULT_FILTERS, ...patch };
+  const counts = createFacetCounts(catalog);
+  const start = performance.now();
+  const hits = filterAndSortRepos(catalog, f, counts);
+  countTimings.push(performance.now() - start);
+  const query = extra => filterAndSortRepos(catalog, { ...f, ...extra });
+  assert.deepEqual(hits.map(r => r.id), query({}).map(r => r.id));
+  const allFor = (key, reset = { [key]: DEFAULT_FILTERS[key] }) => {
+    const expected = query(reset);
+    assert.equal(hits.length + counts.extra[Facet[key]], expected.length, key + ' total');
+    return expected;
+  };
+  for (const [key, values, idx] of [
+    ['lang', counts.languages, 'langIdx'], ['platform', counts.platforms, 'platformIdx'],
+    ['license', counts.licenses, 'licIdx'],
+  ]) {
+    const bins = new Uint32Array(values.length);
+    for (const r of allFor(key)) bins[r[idx]]++;
+    assert.deepEqual(values, bins, key);
+  }
+  const fields = allFor('domain', { domain: '', sub: '' });
+  const channels = allFor('source');
+  const subfields = query({ sub: '' });
+  assert.equal(counts.subTotal, subfields.length);
+  assert.deepEqual([...counts.domains], catalog.meta.domains.map((_, i) =>
+    fields.filter(r => (r.domMask || (1 << r.primaryDomIdx)) & (1 << i)).length));
+  assert.deepEqual([...counts.subs], catalog.subcategories.map((_, i) =>
+    subfields.filter(r => r.subIdxs.includes(i)).length));
+  assert.deepEqual([...counts.sources], catalog.meta.sources.map((_, i) =>
+    channels.filter(r => r.srcMask & (1 << i)).length));
+  for (const key of ['preset', 'stars', 'freshness']) {
+    allFor(key);
+    for (const id of Object.keys(counts[key])) assert.equal(counts[key][id], query({ [key]: id }).length, key + ' ' + id);
+  }
+  allFor('archived', { hideArchived: false });
+}
+
+verifyFacets({});
+verifyFacets({ q: 'matrix -awesome', lang: 'Python', platform: 'github', license: 'MIT' });
+verifyFacets({ q: 'has:license -"linear algebra"', domain: catalog.meta.domains[5].id,
+  sub: catalog.meta.domains[5].subcategories[0].id, freshness: '365d', stars: '20-99', source: 'topic' });
+verifyFacets({ q: 'topic:linear-algebra', lang: 'nonexistent-language', sort: 'name' });
+verifyFacets({ q: 'lang:python', hideArchived: false, preset: 'active90', sort: 'pushed' });
+console.log('Faceted searches, ms:', countTimings.map(dt => dt.toFixed(2)).join(', '));
+for (const metric of metrics) {
+  const records = active.filter(r => r.metric === metric);
+  compare(metric + ':>=0', records);
+  assert.deepEqual(ids(search(catalog, 'metric:' + metric)), ids(records));
+  assert.deepEqual(ids(search(catalog, metric + ':>10')), ids(records.filter(r => r.stars > 10)));
+  const sorted = search(catalog, '', { sort: metric });
+  assert.ok(sorted.slice(0, records.length).every((r, i) => r.metric === metric && (!i || r.stars <= sorted[i - 1].stars)));
+}
+assert.deepEqual(ids(search(catalog, '', { stars: '1-19' })),
+  ids(active.filter(r => r.metric === 'stars' && r.stars >= 1 && r.stars < 20)));
+assert.deepEqual(ids(search(catalog, '', { license: 'Unspecified' })), ids(active.filter(r => !r.licIdx)));
+
+// Verify every intersection against actual queries, including multi-label
+// records. The map is based on all matches even when the first page has 30.
+const overlap = fieldOverlap(active, catalog.meta.domains.length);
+assert.equal(overlap.multi, active.filter(r => (r.domMask & (r.domMask - 1)) !== 0).length);
+for (const [i, a] of catalog.domainIdByIdx.entries()) {
+  assert.equal(overlap.counts[i][i], search(catalog, 'domain:' + a).length);
+  for (let j = i + 1; j < catalog.domainIdByIdx.length; j++) {
+    const b = catalog.domainIdByIdx[j];
+    const q = withFields('', [a, b], '');
+    const matched = search(catalog, q);
+    assert.equal(overlap.counts[i][j], matched.length, q);
+    assert.equal(overlap.counts[j][i], matched.length);
+    assert.ok(overlap.peak >= matched.length);
+    assert.deepEqual(ids(pairExamples(active, i, j)), ids(matched.slice(0, 3)));
+  }
+}
+assert.equal(overlap.peak, overlap.counts[overlap.strongest[0]][overlap.strongest[1]]);
+assert.equal(withFields('dom:analysis "domain:geometry-topology test"', ['analysis', 'geometry-topology'], ''),
+  'domain:geometry-topology dom:analysis "domain:geometry-topology test"');
+assert.equal(withFields('matrix', ['analysis', 'geometry-topology'], 'analysis'), 'domain:geometry-topology matrix');
+assert.equal(withFields('domain:analysis "unfinished', ['analysis', 'numerical-analysis'], ''),
+  'domain:numerical-analysis domain:analysis "unfinished');
+assert.deepEqual(queryParts('lang:“Jupyter Notebook” -name:"abc def" Matrix').map(t => t.raw),
+  ['lang:“Jupyter Notebook”', '-name:"abc def"', 'Matrix']);
+
+const suggest = (draft, hits = []) => searchSuggestions(draft, 'zh', catalog.meta, hits);
+assert.equal(suggest('矩阵 -lang:py')[0].query, '矩阵 -lang:Python');
+assert.ok(suggest('lang:"Jup').some(s => s.query === 'lang:"Jupyter Notebook"'));
+assert.ok(suggest('domain:微分').some(s => s.query === 'domain:differential-equations'));
+assert.equal(suggest('矩阵')[0].id, 'matrix-computing');
+assert.equal(suggest('sympy', search(catalog, 'sympy'))[0].repo.fullNameLower, 'sympy/sympy');
+assert.equal(suggest('sympy ').length, 0);
+assert.equal(suggest('"domain:').length, 0);
+assert.ok(suggest('has:').every(s => s.query.startsWith('has:')));
+
 const preview = hydrateCatalog(catalog.meta, { rows: raw.rows.slice(0, 120) }, catalog.descZhMap);
 const previewHits = search(preview, 'python');
 const fullHits = search(catalog, 'python');

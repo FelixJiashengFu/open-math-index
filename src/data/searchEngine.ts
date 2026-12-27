@@ -2,10 +2,9 @@ import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
 import { parseSearchQuery } from './searchQuery';
+import { countCandidate, facetMatcher, type FacetCounts } from './facets';
 
-const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
-
-const SYNONYM_GROUPS: string[][] = [
+export const SYNONYM_GROUPS: string[][] = [
   // Algebra & number theory
   ['abstract algebra', '抽象代数'],
   ['group theory', '群论', 'permutation group', '置换群'],
@@ -358,19 +357,26 @@ function recordTextOf(catalog: LoadedCatalog, id: number): string {
 
 // Reuse completed terms while the user adds words, changes facets, or backspaces.
 // Only full scans are reusable. Snapshot identity keeps preview hits isolated
-// from the full catalog, and 16 text bitmaps cost ~1.7 MB per 105k records.
+// from the full catalog. Bound the text bitmaps by both count and bytes.
 const termCache = new WeakMap<LoadedCatalog, Map<string, CompiledTermGroup>>();
-const MAX_CACHED_TERMS = 16;
+const MAX_CACHED_TERMS = 32;
+const TERM_CACHE_BYTES = 4 * 1024 * 1024;
 
 function compileTermGroup(
   variants: string[],
   catalog: LoadedCatalog,
   candidates: Int32Array | null,
 ): CompiledTermGroup {
-  const key = variants[0]; // a normalized term determines its synonym group
+  // An English term and its Chinese equivalent can share the bitmap only
+  // when the full set of variants agrees. Ranking still uses the typed term.
+  const key = variants.length === 1 ? variants[0] : [...variants].sort().join('\0');
   const cache = termCache.get(catalog);
   const hit = cache?.get(key);
-  if (hit) return hit;
+  if (cache && hit) {
+    cache.delete(key);
+    cache.set(key, hit);
+    return hit;
+  }
   const labels = catalog.searchLabels;
   // A variant that contains another variant only matches records the shorter one already matches
   const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && coveredBy(v, u)));
@@ -480,9 +486,9 @@ function compileTermGroup(
   }
   const anyLabel = domBits !== 0 || anySub || srcBits !== 0 || anyPlat || anyLang;
   const group = { minimal, textHit, domBits, subHit, anySub, platHit, anyPlat, srcBits, langHit, anyLang, anyLabel };
-  if (!candidates && key.length <= 128) {
+  if (!candidates && key.length <= 256 && textHit.byteLength <= TERM_CACHE_BYTES) {
     const entries = cache ?? new Map<string, CompiledTermGroup>();
-    if (entries.size >= MAX_CACHED_TERMS) {
+    if (entries.size >= MAX_CACHED_TERMS || (entries.size + 1) * textHit.byteLength > TERM_CACHE_BYTES) {
       const first = entries.keys().next();
       if (!first.done) entries.delete(first.value);
     }
@@ -519,7 +525,11 @@ function nameHasTerm(name: string, term: string): boolean {
 // Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
 const NARROW_SCAN_RATIO = 6;
 
+// Search runs synchronously. None of these working buffers escape into the
+// result set or the term cache. Reuse them across keystrokes and snapshots.
 let candidateScratch = new Int32Array(0);
+let scoreScratch = new Float64Array(0);
+let facetScratch = new Uint16Array(0);
 function getCandidateBuffer(len: number): Int32Array {
   if (candidateScratch.length < len) candidateScratch = new Int32Array(len);
   return candidateScratch;
@@ -549,84 +559,21 @@ function containsPhrase(r: RepoRecord, value: string, catalog: LoadedCatalog): b
     || !!catalog.descZhMap[r.fullNameLower]?.toLowerCase().includes(value);
 }
 
-export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
+export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState, counts?: FacetCounts): RepoRecord[] {
   const pq = parseSearchQuery(filters.q, catalog, SYNONYM_MAP);
-  const domIdx = filters.domain ? catalog.domainIdxById[filters.domain] : undefined;
-  const subIdx = filters.sub ? catalog.subIdxById[filters.sub] : undefined;
-  const platIdx = filters.platform ? catalog.platformIdxById[filters.platform] : undefined;
-  const srcIdx = filters.source ? catalog.sourceIdxById[filters.source] : undefined;
-  if ((filters.domain && !Number.isInteger(domIdx)) || (filters.sub && !Number.isInteger(subIdx))
-    || (filters.platform && !Number.isInteger(platIdx)) || (filters.source && !Number.isInteger(srcIdx))) return [];
-  const domBit = domIdx !== undefined ? 1 << domIdx : 0;
-  const srcBit = srcIdx !== undefined ? 1 << srcIdx : 0;
-  const langFilter = filters.lang.toLowerCase();
-  const licFilter = filters.license.toLowerCase();
-
-  // Apply all structured constraints first. Keep only ids in this synchronous,
-  // reusable scratch buffer; result arrays and cached bitmaps never alias it.
+  const { misses, inField } = facetMatcher(catalog, filters);
   const list = catalog.repos;
   const ids = getCandidateBuffer(list.length);
+  // For live counts, keep candidates that could match if exactly one facet
+  // changed. The same text, phrase and operator tests apply to those candidates.
+  if (counts && facetScratch.length < list.length) facetScratch = new Uint16Array(list.length);
+  const failed = counts ? facetScratch : null;
   let count = 0;
-  const langs = catalog.searchLabels.langs;
-  const langPos = langFilter && langFilter !== 'other' ? langs.indexOf(langFilter) : -1;
-  const langIdx = langPos >= 0 && langs.lastIndexOf(langFilter) === langPos ? langPos : -1;
   nextRecord: for (let i = 0; i < list.length; i++) {
     const r = list[i];
-    if (filters.hideArchived && r.isArchived) continue;
-    if (domBit && ((r.domMask || (1 << r.primaryDomIdx)) & domBit) === 0) continue;
-    if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
-    if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
-    if (srcBit && (r.srcMask & srcBit) === 0) continue;
-    if (langIdx >= 0 ? r.langIdx !== langIdx : langFilter && r.langLower !== langFilter) continue;
-    if (licFilter && r.licenseLower !== licFilter) continue;
-
-    // Quick preset
-    switch (filters.preset) {
-      case 'beyond-github':
-        if (!r.isNonGithub) continue;
-        break;
-      case 'niche':
-        if (!r.isNicheGem) continue;
-        break;
-      case 'new':
-        if (!r.isNew) continue;
-        break;
-      case 'active90':
-        if (r.pushedDays > 90 || r.isArchived) continue;
-        break;
-      case 'joss':
-        if (!r.isJoss) continue;
-        break;
-      case 'systems':
-        if (!SYSTEMS_LANGS.has(r.langLower)) continue;
-        break;
-      case 'awesome':
-        if (!r.isAwesome) continue;
-        break;
-    }
-
-    // Star buckets exclude citation counts.
-    const sv = r.metric === 'citations' ? -1 : r.stars;
-    switch (filters.stars) {
-      case '500+':
-        if (sv < 500) continue;
-        break;
-      case '100-499':
-        if (sv < 100 || sv > 499) continue;
-        break;
-      case '20-99':
-        if (sv < 20 || sv > 99) continue;
-        break;
-      case '1-19':
-        if (sv < 1 || sv > 19) continue;
-        break;
-    }
-
-    // Freshness
-    if (filters.freshness === '30d' && r.pushedDays > 30) continue;
-    if (filters.freshness === '180d' && r.pushedDays > 180) continue;
-    if (filters.freshness === '365d' && r.pushedDays > 365) continue;
-
+    const mask = misses(r);
+    if (mask && (!failed || (mask & (mask - 1)))) continue;
+    if (failed) failed[i] = mask;
     for (const test of pq.metadata) {
       if (!test(r)) continue nextRecord;
     }
@@ -678,6 +625,16 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     }
     count = kept;
   }
+  if (counts && failed) {
+    let matched = 0;
+    for (let i = 0; i < count; i++) {
+      const id = ids[i];
+      const r = list[id];
+      countCandidate(counts, r, failed[id], inField(r));
+      if (!failed[id]) ids[matched++] = id;
+    }
+    count = matched;
+  }
   const out: RepoRecord[] = new Array(count);
   for (let i = 0; i < count; i++) out[i] = list[ids[i]];
 
@@ -694,7 +651,8 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     const primaryTerms = pq.termGroups.map((g) => g[0]);
     const qJoined = primaryTerms.join(' ');
     const slashQ = `/${qJoined}`;
-    const score = new Float64Array(list.length);
+    if (scoreScratch.length < list.length) scoreScratch = new Float64Array(list.length);
+    const score = scoreScratch; // Every survivor's slot is overwritten before sorting.
     for (let i = 0; i < out.length; i++) {
       const r = out[i];
       const name = nameWithoutRegistry(r.fullNameLower);
@@ -732,13 +690,10 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       score[r.id] = r.quality + nameEvidence * trust * trust + (directAll ? OWN_TEXT_BONUS : 0);
     }
     out.sort((a, b) => score[b.id] - score[a.id] || b.stars - a.stars);
-  } else if (filters.sort === 'stars') {
-    // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
-    const starOf = (r: RepoRecord) => (r.metric === 'citations' ? -1 : r.stars);
-    out.sort((a, b) => starOf(b) - starOf(a) || b.quality - a.quality);
-  } else if (filters.sort === 'citations') {
-    const citeOf = (r: RepoRecord) => (r.metric === 'citations' ? r.stars : -1);
-    out.sort((a, b) => citeOf(b) - citeOf(a) || b.quality - a.quality);
+  } else if (filters.sort === 'stars' || filters.sort === 'citations' || filters.sort === 'likes') {
+    // A zero in the chosen unit still sorts above records measured in a different unit.
+    const value = (r: RepoRecord) => r.metric === filters.sort ? r.stars : -1;
+    out.sort((a, b) => value(b) - value(a) || b.quality - a.quality);
   } else if (filters.sort === 'pushed') {
     out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'rising') {

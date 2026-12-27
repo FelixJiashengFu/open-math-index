@@ -194,10 +194,10 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Install dependencies & build
+      - name: Build the web atlas and the matching offline archive
         run: |
           npm ci
-          npm run build
+          npm run build:pages
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

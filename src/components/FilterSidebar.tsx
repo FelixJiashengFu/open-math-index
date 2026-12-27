@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { RotateCcw, X } from 'lucide-react';
 import { modalPortal, useModalDialog } from '../hooks/useModalDialog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
-import { FilterGroup } from './FilterGroup';
+import { FacetList, type FacetOption } from './FacetList';
+import { Facet, type FacetCounts } from '../data/facets';
 import type {
   CatalogMeta,
   FilterState,
@@ -15,6 +16,8 @@ import type {
 
 interface FilterSidebarProps {
   meta: CatalogMeta;
+  counts: FacetCounts | null;
+  totalMatches: number;
   platforms: PlatformMeta[];
   filters: FilterState;
   lang: Lang;
@@ -27,6 +30,8 @@ interface FilterSidebarProps {
 
 export function FilterSidebar({
   meta,
+  counts,
+  totalMatches,
   platforms,
   filters,
   lang,
@@ -36,8 +41,7 @@ export function FilterSidebar({
   mobileOpen,
   onCloseMobile,
 }: FilterSidebarProps) {
-  const [showAllLangs, setShowAllLangs] = useState(false);
-  const [showAllChannels, setShowAllChannels] = useState(false);
+  const zh = lang === 'zh';
   const mobileDialog = useModalDialog(mobileOpen, onCloseMobile);
   const desktopRef = useRef<HTMLElement>(null);
 
@@ -67,11 +71,16 @@ export function FilterSidebar({
     { id: 'awesome', label: t(lang, 'presetAwesome') },
   ];
 
-  const populatedPlatforms = platforms.filter((p) => p.count > 0 || filters.platform === p.id);
-  const activeSources = [...meta.sources]
-    .filter((src) => (meta.channel_stats?.[src] ?? 0) > 0 || filters.source === src)
-    .sort((a, b) => (meta.channel_stats?.[b] ?? 0) - (meta.channel_stats?.[a] ?? 0));
-  const visibleSources = showAllChannels ? activeSources : activeSources.slice(0, 10);
+  const total = (facet: number) => counts ? totalMatches + counts.extra[facet] : undefined;
+  const ranked = (items: FacetOption[]) => items.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
+  const languageOptions = ranked(meta.languages.map(({ name }, i) => ({
+    id: name, label: name, count: counts?.languages[i],
+  })));
+  const licenseOptions = ranked(meta.licenses.map(({ name }, i) => ({
+    id: name, label: name === 'Unspecified' && zh ? '未注明' : name, count: counts?.licenses[i],
+  })));
+  const selectedId = (options: FacetOption[], value: string) =>
+    options.find(o => o.id.toLowerCase() === value.toLowerCase())?.id ?? value;
 
   const starBuckets: { id: StarBucket; label: string }[] = [
     { id: 'all', label: t(lang, 'starAll') },
@@ -87,8 +96,6 @@ export function FilterSidebar({
     { id: '180d', label: t(lang, 'fresh180') },
     { id: '365d', label: t(lang, 'fresh365') },
   ];
-
-  const visibleLangs = showAllLangs ? meta.languages.slice(0, 40) : meta.languages.slice(0, 12);
 
   const renderContent = (isMobile: boolean) => (
     <div className="space-y-6 text-[13px]">
@@ -119,268 +126,50 @@ export function FilterSidebar({
         </div>
       </div>
 
-      {/* Quick Views */}
-      <FilterGroup label={t(lang, 'quickViews')}>
-        {presets.map((p) => {
-          const active = filters.preset === p.id;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onUpdate({ preset: p.id })}
-              className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
-              style={{
-                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontWeight: active ? 600 : 400,
-              }}
-            >
-              {p.label}
-            </button>
-          );
-        })}
-      </FilterGroup>
+      <p className="facet-caption">{counts
+        ? (zh ? '数字表示保留其他条件时的匹配数。' : 'Counts keep all other filters in place.')
+        : (zh ? '正在计算匹配数…' : 'Calculating counts…')}</p>
+      <FacetList label={t(lang, 'quickViews')} lang={lang}
+        all={{ ...presets[0], count: counts?.preset.all }} selected={filters.preset}
+        options={presets.slice(1).map(p => ({ ...p, count: counts?.preset[p.id] }))}
+        onSelect={preset => onUpdate({ preset: preset as QuickPreset })} />
 
-      {/* Platform */}
-      {populatedPlatforms.length > 1 && (
-        <FilterGroup label={t(lang, 'platformFacet')} className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
-          <button
-            type="button"
-            aria-pressed={!filters.platform}
-            onClick={() => onUpdate({ platform: '' })}
-            className="w-full text-left px-2.5 py-1 rounded-lg cursor-pointer press"
-            style={{
-              backgroundColor: !filters.platform ? 'var(--accent-primary-soft)' : 'transparent',
-              color: !filters.platform ? 'var(--text-primary)' : 'var(--text-secondary)',
-              fontWeight: !filters.platform ? 600 : 400,
-            }}
-          >
-            {t(lang, 'allPlatforms')}
-          </button>
-          {populatedPlatforms.map((plat) => {
-            const active = filters.platform === plat.id;
-            return (
-              <button
-                key={plat.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onUpdate({ platform: active ? '' : plat.id })}
-                className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                <span className="truncate">{lang === 'zh' ? plat.name_zh : plat.name_en}</span>
-                <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                  {plat.count.toLocaleString()}
-                </span>
-              </button>
-            );
-          })}
-        </FilterGroup>
-      )}
+      <FacetList label={t(lang, 'languageFacet')} lang={lang} limit={8}
+        all={{ id: '', label: t(lang, 'allLanguages'), count: total(Facet.lang) }}
+        selected={selectedId(languageOptions, filters.lang)} options={languageOptions}
+        onSelect={lang => onUpdate({ lang })} />
 
-      {/* Star Scale */}
-      <FilterGroup label={t(lang, 'starBucket')}>
-        {starBuckets.map((b) => {
-          const active = filters.stars === b.id;
-          return (
-            <button
-              key={b.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onUpdate({ stars: b.id })}
-              className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
-              style={{
-                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontWeight: active ? 600 : 400,
-              }}
-            >
-              {b.label}
-            </button>
-          );
-        })}
-      </FilterGroup>
+      {platforms.length > 1 && <FacetList label={t(lang, 'platformFacet')} lang={lang} limit={6}
+        all={{ id: '', label: t(lang, 'allPlatforms'), count: total(Facet.platform) }}
+        selected={filters.platform}
+        options={ranked(platforms.map((p, i) => ({ id: p.id, label: zh ? p.name_zh : p.name_en, count: counts?.platforms[i] })))}
+        onSelect={platform => onUpdate({ platform })} />}
 
-      {/* Freshness */}
-      <FilterGroup
-        label={t(lang, 'freshnessFacet')}
-        footer={
-          <label className="mt-2.5 flex min-h-6 items-center gap-2 px-2.5 cursor-pointer select-none" style={{ color: 'var(--text-secondary)' }}>
-            <input
-              type="checkbox"
-              checked={filters.hideArchived}
-              onChange={(e) => onUpdate({ hideArchived: e.target.checked })}
-              className="rounded accent-[var(--accent-primary)]"
-            />
-            <span>{t(lang, 'hideArchived')}</span>
-          </label>
-        }
-      >
-        {freshnessOptions.map((f) => {
-          const active = filters.freshness === f.id;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onUpdate({ freshness: f.id })}
-              className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
-              style={{
-                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontWeight: active ? 600 : 400,
-              }}
-            >
-              {f.label}
-            </button>
-          );
-        })}
-      </FilterGroup>
+      <FacetList label={t(lang, 'licenseFacet')} lang={lang} limit={6}
+        all={{ id: '', label: t(lang, 'allLicenses'), count: total(Facet.license) }}
+        selected={selectedId(licenseOptions, filters.license)} options={licenseOptions}
+        onSelect={license => onUpdate({ license })} />
 
-      {/* Language */}
-      <FilterGroup
-        label={t(lang, 'languageFacet')}
-        className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1"
-        footer={
-          meta.languages.length > 12 ? (
-            <button
-              type="button"
-              aria-expanded={showAllLangs}
-              onClick={() => setShowAllLangs((v) => !v)}
-              className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {showAllLangs ? t(lang, 'showLess') : t(lang, 'showAll')}
-            </button>
-          ) : undefined
-        }
-      >
-        <button
-          type="button"
-          aria-pressed={!filters.lang}
-          onClick={() => onUpdate({ lang: '' })}
-          className="w-full flex items-center justify-between px-2.5 py-1 rounded-lg cursor-pointer press"
-          style={{
-            backgroundColor: !filters.lang ? 'var(--accent-primary-soft)' : 'transparent',
-            color: !filters.lang ? 'var(--text-primary)' : 'var(--text-secondary)',
-            fontWeight: !filters.lang ? 600 : 400,
-          }}
-        >
-          <span>{t(lang, 'allLanguages')}</span>
-        </button>
-        {visibleLangs.map((l) => {
-          const active = filters.lang.toLowerCase() === l.name.toLowerCase();
-          return (
-            <button
-              key={l.name}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onUpdate({ lang: active ? '' : l.name })}
-              className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
-              style={{
-                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontWeight: active ? 600 : 400,
-              }}
-            >
-              <span className="truncate">{l.name}</span>
-              <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                {l.count.toLocaleString()}
-              </span>
-            </button>
-          );
-        })}
-      </FilterGroup>
+      <FacetList label={t(lang, 'freshnessFacet')} lang={lang}
+        all={{ ...freshnessOptions[0], count: counts?.freshness.all }} selected={filters.freshness}
+        options={freshnessOptions.slice(1).map(f => ({ ...f, count: counts?.freshness[f.id] }))}
+        onSelect={freshness => onUpdate({ freshness: freshness as FreshnessFilter })}
+        footer={<label className="facet-archived">
+          <input type="checkbox" checked={filters.hideArchived}
+            onChange={e => onUpdate({ hideArchived: e.target.checked })} />
+          {t(lang, 'hideArchived')}
+        </label>} />
 
-      {/* Discovery Channel */}
-      <FilterGroup
-        label={t(lang, 'channelFacet')}
-        className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1"
-        footer={
-          activeSources.length > 10 ? (
-            <button
-              type="button"
-              aria-expanded={showAllChannels}
-              onClick={() => setShowAllChannels((v) => !v)}
-              className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {showAllChannels ? t(lang, 'showLess') : t(lang, 'showAll')}
-            </button>
-          ) : undefined
-        }
-      >
-        <button
-          type="button"
-          aria-pressed={!filters.source}
-          onClick={() => onUpdate({ source: '' })}
-          className="w-full text-left px-2.5 py-1 rounded-lg cursor-pointer press"
-          style={{
-            backgroundColor: !filters.source ? 'var(--accent-primary-soft)' : 'transparent',
-            color: !filters.source ? 'var(--text-primary)' : 'var(--text-secondary)',
-            fontWeight: !filters.source ? 600 : 400,
-          }}
-        >
-          {t(lang, 'allChannels')}
-        </button>
-        {visibleSources.map((src) => {
-          const active = filters.source === src;
-          const label = SOURCE_LABELS[src]?.[lang] || src;
-          const cnt = meta.channel_stats?.[src] ?? 0;
-          return (
-            <button
-              key={src}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onUpdate({ source: active ? '' : src })}
-              className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
-              style={{
-                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontWeight: active ? 600 : 400,
-              }}
-            >
-              <span className="truncate">{label}</span>
-              <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                {cnt.toLocaleString()}
-              </span>
-            </button>
-          );
-        })}
-      </FilterGroup>
+      <FacetList label={t(lang, 'starBucket')} lang={lang}
+        all={{ ...starBuckets[0], count: counts?.stars.all }} selected={filters.stars}
+        options={starBuckets.slice(1).map(b => ({ ...b, count: counts?.stars[b.id] }))}
+        onSelect={stars => onUpdate({ stars: stars as StarBucket })} />
 
-      {/* License */}
-      <div>
-        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-          {t(lang, 'licenseFacet')}
-        </h3>
-        <select
-          aria-label={t(lang, 'licenseFacet')}
-          value={filters.license}
-          onChange={(e) => onUpdate({ license: e.target.value })}
-          className="pill-select w-full px-3 py-2 rounded-full border text-[13px]"
-          style={{
-            backgroundColor: 'var(--bg-canvas)',
-            borderColor: 'var(--border-control)',
-            color: 'var(--text-primary)',
-          }}
-        >
-          <option value="">{t(lang, 'allLicenses')}</option>
-          {meta.licenses
-            .filter((l) => l.name !== 'Unspecified' && l.count >= 5)
-            .slice(0, 20)
-            .map((l) => (
-              <option key={l.name} value={l.name}>
-                {l.name} ({l.count.toLocaleString()})
-              </option>
-            ))}
-        </select>
-      </div>
+      <FacetList label={t(lang, 'channelFacet')} lang={lang} limit={6}
+        all={{ id: '', label: t(lang, 'allChannels'), count: total(Facet.source) }}
+        selected={filters.source}
+        options={ranked(meta.sources.map((id, i) => ({ id, label: SOURCE_LABELS[id]?.[lang] || id, count: counts?.sources[i] })))}
+        onSelect={source => onUpdate({ source })} />
 
       {/* Search Operators & Synonyms Hint */}
       <div
@@ -453,6 +242,12 @@ export function FilterSidebar({
             }}
           >
             {renderContent(true)}
+            <div className="facet-apply">
+              <button type="button" className="action primary" onClick={onCloseMobile}>
+                {counts ? (zh ? '查看 ' + totalMatches.toLocaleString() + ' 项结果' : 'Show ' + totalMatches.toLocaleString() + ' results')
+                  : (zh ? '返回结果' : 'Back to results')}
+              </button>
+            </div>
           </div>
         </dialog>
       )}

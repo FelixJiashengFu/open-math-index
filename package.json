@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:pages": "npm run build -- --mode pages && node scripts/build_offline.mjs .cache/OpenMathIndex-offline.html && python3 -m zipfile -c dist/OpenMathIndex-offline.zip .cache/OpenMathIndex-offline.html && python3 -m zipfile -t dist/OpenMathIndex-offline.zip",
     "preview": "vite preview",
     "offline": "npm run build && node scripts/build_offline.mjs",
     "test:ui": "vitest run && node scripts/verify_liquid_glass.mjs",

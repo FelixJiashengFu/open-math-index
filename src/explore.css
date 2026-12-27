@@ -1,0 +1,324 @@
+/* Contextual counts, long dictionaries and the mobile results action. */
+.facet-row, .facet-find, .facet-archived, .facet-more {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.125rem;
+  padding: .32rem .625rem;
+  color: var(--text-secondary);
+}
+.facet-row {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: .45rem;
+  text-align: left;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.facet-row:hover, .facet-more:hover { background: var(--accent-primary-soft) }
+.facet-row[aria-pressed=true] { background: var(--atlas-fill); color: var(--atlas-ink); font-weight: 600 }
+.facet-total { flex: none; color: var(--text-muted); font-size: .75rem; font-variant-numeric: tabular-nums }
+.facet-row[aria-pressed=true] .facet-total { color: inherit }
+.facet-find { margin: .375rem .1875rem .5rem; border-radius: .5rem; border: 1px solid var(--border-control); background: var(--bg-surface) }
+.facet-find:focus-within { outline: 2px solid var(--atlas-ink); outline-offset: 2px }
+.facet-find input { outline: 0; min-width: 0; flex: 1; color: var(--text-primary) }
+.facet-find input::placeholder { color: var(--text-muted) }
+.facet-more { font-size: .8125rem; border-radius: .45rem; color: var(--atlas-ink); margin-top: .125rem }
+.facet-more[aria-expanded=true] svg { transform: rotate(180deg) }
+.facet-scroll { max-height: 16rem; overflow-y: auto; scroll-padding-block: .375rem; padding: .25rem; margin: -.25rem }
+.facet-missing, .facet-caption { color: var(--text-muted); font-size: .75rem; padding: .375rem .625rem }
+.facet-caption { margin-top: -1.125rem; margin-bottom: .875rem; line-height: 1.55 }
+.facet-archived { cursor: pointer; accent-color: var(--atlas-ink) }
+.facet-apply { position: sticky; bottom: -1rem; padding: .8rem 0 max(1rem, env(safe-area-inset-bottom)); background: var(--bg-surface) }
+.facet-apply button { width: 100%; min-height: 2.75rem; font-size: .875rem }
+@media(max-width: 1023px) {
+  .facet-row, .facet-archived, .facet-more { min-height: 2.5rem; font-size: .875rem }
+  .facet-find input { font-size: 1rem }
+}
+
+/* The field matrix uses the same blue ink as the mathematical illustration. */
+.domain-options .explore-trigger {
+  background: var(--atlas-fill);
+  color: var(--atlas-ink);
+  border-color: transparent;
+  padding-inline: .85rem;
+  margin-left: auto;
+  font-weight: 600;
+}
+.domain-options .explore-trigger:hover:not(:disabled) { border-color: var(--atlas-ink); background: var(--atlas-fill) }
+.field-dialog {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  max-width: none;
+  width: min(96vw, 72rem);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--border-default);
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-pop);
+  overscroll-behavior: contain;
+}
+.field-dialog::backdrop { background: #050f2380 }
+.field-dialog h2 { font-weight: 650; font-size: 1.55rem; letter-spacing: -.015em }
+.overlap-intro { margin-block: .625rem 1.5rem; font-size: .925rem; color: var(--text-secondary); line-height: 1.65 }
+.overlap-layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(18rem,1fr); gap: 1.75rem }
+.field-matrix { min-width: 0; align-self: center }
+.field-matrix table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: .155rem;
+  font-size: .8rem;
+}
+.field-matrix th {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.field-matrix th:first-child { text-align: left; width: 32%; padding-right: .5rem }
+.field-matrix thead th, .axis-id { color: var(--text-muted); font-size: .73rem; font-variant-numeric: tabular-nums }
+.axis-id { margin-right: .5rem }
+.field-matrix th.marked, .marked .axis-id { color: var(--atlas-ink); font-weight: 650 }
+.field-matrix td button, .matrix-diagonal {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: .21rem;
+}
+.field-matrix td button[aria-pressed=true] { outline: 2px solid var(--text-primary); outline-offset: 1px }
+.field-matrix td button[aria-pressed=true]::after {
+  content: '';
+  display: block;
+  margin: auto;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--text-primary);
+}
+.field-matrix td button.pointed, .field-matrix td button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px }
+.matrix-diagonal { background: linear-gradient(135deg,transparent 47%,var(--border-strong) 48% 52%,transparent 53%) }
+.matrix-legend, .matrix-readout, .overlap-examples p, .overlap-parts p {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--text-muted);
+  font-size: .775rem;
+  font-variant-numeric: tabular-nums;
+}
+.matrix-legend { justify-content: end; margin-top: .75rem }
+.matrix-spectrum { width: 6rem; height: .5rem; background: linear-gradient(90deg,var(--bg-surface-alt), var(--atlas-figure)); border-radius: .125rem }
+.matrix-readout { min-height: 2.5rem; color: var(--atlas-ink); font-weight: 550; font-size: .875rem }
+.overlap-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 1.25rem;
+  gap: .95rem;
+  border-radius: .875rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+}
+.overlap-info label, .overlap-examples h3 { font-size: .8rem; color: var(--text-secondary); font-weight: 550 }
+.overlap-info select {
+  display: block;
+  margin-top: .375rem;
+  border: 1px solid var(--border-control);
+  border-radius: .5rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: .375rem .5rem;
+  text-overflow: ellipsis;
+  font-size: .875rem;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+.overlap-stats { display: grid; grid-template-columns: 1fr 1fr; color: var(--text-secondary); font-size: .8125rem }
+.overlap-stats strong { display: block; font-size: 1.95rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--atlas-ink) }
+.overlap-scale { display: flex; height: .625rem; overflow: hidden; border-radius: .1875rem; margin-bottom: .375rem }
+.overlap-scale span { background: color-mix(in srgb,var(--atlas-figure) 30%,var(--bg-surface)); flex-basis: 0 }
+.overlap-scale span:nth-child(2) { background: var(--atlas-ink) }
+.overlap-scale span:nth-child(3) { background: color-mix(in srgb,var(--atlas-figure) 55%,var(--bg-surface)) }
+.overlap-parts p, .overlap-examples p { justify-content: space-between; gap: .75rem }
+.overlap-info .action { min-height: 2.75rem; font-size: .9375rem }
+.overlap-examples { min-height: 6.75rem }
+.overlap-examples p { color: var(--text-primary); margin-top: .45rem; font-size: .8125rem }
+.overlap-examples p > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.overlap-examples small { color: var(--text-muted); font-size: .75rem; flex-shrink: 0; max-width: 38% }
+@media(max-width: 1060px) {
+  .field-dialog { padding: 1.25rem }
+  .overlap-layout { gap: 1rem }
+  .field-matrix th:first-child { width: 29% }
+}
+@media(max-width: 959px) {
+  .field-matrix { display: none }
+  .overlap-layout { display: block }
+  .field-dialog { width: min(95vw, 30rem); padding: 1.25rem }
+  .overlap-info { background: transparent; border: 0; padding: 0 }
+  .overlap-info select { font-size: 1rem }
+}
+@media(max-width: 767px) {
+  .domain-options { gap: .5rem .375rem }
+  .domain-options > button.action { margin-left: 0; font-size: .75rem; padding-inline: .625rem; min-height: 2.25rem }
+  .domain-options > button.explore-trigger { margin-left: auto }
+  .domain-options > button:first-child { padding-inline: .625rem; gap: .375rem }
+  .domain-options > button:first-child span:first-child { font-size: .75rem }
+}
+@media(max-width: 390px) {
+  .domain-options > button:first-child span:last-child { display: none }
+}
+.overlap-ranking { display: none }
+@media(max-width:959px) {
+  .overlap-ranking { display: block; color: var(--atlas-ink); font-size: .875rem }
+  .overlap-ranking summary { cursor: pointer; padding-block: .25rem }
+  .overlap-ranking button {
+    width: 100%;
+    padding-block: .65rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    text-align: left;
+    gap: .5rem;
+    position: relative;
+  }
+  .overlap-ranking button[aria-pressed=true] { color: var(--atlas-ink); font-weight: 600 }
+  .overlap-ranking i { position: absolute; height: .2rem; background: var(--atlas-figure); bottom: .1875rem; border-radius: .2rem }
+  .overlap-ranking b { font-variant-numeric: tabular-nums }
+  .overlap-info { gap: .625rem }
+  .overlap-intro { margin-bottom: 1rem }
+}
+@media(max-height:730px) and (max-width:959px) {
+  .field-dialog { padding: 1rem; max-height: 96dvh }
+  .overlap-stats strong { font-size: 1.5rem }
+  .overlap-examples { min-height: auto }
+}
+
+.search-box { position: relative; z-index: 12 }
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + .55rem);
+  inset-inline: 0;
+  padding: .375rem;
+  border-radius: .75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-pop);
+  max-height: min(42dvh, 19rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.search-suggestions li {
+  display: flex;
+  gap: .625rem;
+  align-items: center;
+  padding: .625rem .75rem;
+  min-height: 2.75rem;
+  border-radius: .5rem;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  cursor: pointer;
+}
+.search-suggestions li:hover, .search-suggestions [aria-selected=true] { color: var(--atlas-ink); background: var(--atlas-fill) }
+.search-suggestions svg { flex-shrink: 0; color: var(--atlas-ink) }
+.search-suggestions span, .search-suggestions small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.search-suggestions span { font-weight: 550 }
+.search-suggestions small { color: var(--text-muted); font-size: .8125rem; margin-left: auto; max-width: 42%; flex-shrink: 0 }
+@media(max-width: 639px) {
+  .search-suggestions li { padding-inline: .5rem; gap: .5rem; font-size: .875rem }
+  .search-suggestions small { font-size: .75rem; max-width: 36% }
+}
+
+.backup-tools { margin-top: -1rem; margin-bottom: 2rem }
+.backup-preview h2 { font-size: 1.25rem; font-weight: 600 }
+.backup-preview dl { display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; margin-bottom: 1rem }
+.backup-preview dl div { border-top: 1px solid var(--border-default); padding-top: .75rem }
+.backup-preview dt { font-size: .8125rem; color: var(--text-secondary) }
+.backup-preview dd { font-size: 1.625rem; font-weight: 600; color: var(--atlas-ink) }
+.backup-preview summary { cursor: pointer; font-size: .875rem; color: var(--text-secondary) }
+.backup-preview ul { font-size: .8125rem; overflow-wrap: anywhere; margin-block: .5rem; max-height: 9rem; overflow: auto }
+.backup-preview .tool-actions { justify-content: end; margin-top: 1.25rem }
+.library-search { margin: 1rem 0; max-width: 30rem; font-size: .9375rem; min-height: 2.75rem }
+
+.collection-find { min-height: 2.625rem; margin: .25rem; font-size: .875rem }
+.collection-count { color: var(--text-muted); font-size: .8125rem; margin: .75rem .375rem .5rem; font-variant-numeric: tabular-nums }
+.collection-nav { position: relative; max-height: min(62dvh, 42rem); overflow-y: auto; scrollbar-gutter: stable; padding: .25rem .75rem .25rem .25rem }
+.collection-links, .collection-links a { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem .75rem }
+.collection-links a { color: var(--atlas-ink); gap: .15rem; min-height: 1.5rem; font-weight: 550 }
+.collection-links a:hover { text-decoration: underline; text-underline-offset: .25rem }
+@media(max-width:959px) {
+  .collection-find { margin-inline: 0; font-size: 1rem }
+  .collection-select { padding: .625rem }
+  .collection-layout { gap: 1rem }
+}
+
+.offline-download {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding-inline-start: .75rem;
+  margin-inline-start: .25rem;
+  border-inline-start: 1px solid var(--border-strong);
+  color: var(--atlas-ink);
+  font-weight: 550;
+}
+.offline-download:hover { text-decoration: underline; text-underline-offset: .2rem }
+@media(max-width:480px) {
+  .edition { font-size: .75rem; gap: .375rem }
+  .offline-download { padding-inline-start: .5rem }
+}
+@media(max-width:365px) {
+  .edition .issue-dot, .offline-download svg { display: none }
+  .offline-download { padding-inline-start: .375rem; margin-inline-start: 0 }
+}
+
+.figure-controls {
+  position: absolute;
+  left: .375rem;
+  bottom: 1.125rem;
+  display: flex;
+  gap: .125rem;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.figure-controls button { padding: .5rem; border-radius: 50% }
+.figure-controls button:hover { color: var(--atlas-ink); background: var(--atlas-fill) }
+@media(min-width:768px) and (max-width:970px) {
+  .figure-controls { left: 50%; transform: translateX(-50%); bottom: .5rem }
+  .figure-link span { bottom: 2.5rem; width: 100%; right: 0; justify-content: center; font-size: .75rem }
+  .figure-link .specimen { height: 68% }
+}
+@media(max-width:767px) {
+  .figure-controls { display: none }
+}
+
+.compare-name { display: flex; align-items: start; gap: .125rem; min-height: 2.75rem }
+.compare-name .project-name { min-width: 0; line-height: 1.4 }
+.table-scroll:has(.compare-table) { max-height: max(22rem, 72dvh) }
+.compare-table thead th { position: sticky; top: 0; z-index: 2 }
+.compare-table thead th:first-child { z-index: 3 }
+.compare-table tbody tr:hover > * { background: var(--atlas-fill) }
+@media(max-width:399px) {
+  .hero-stats { text-wrap: balance }
+  .domain-options > button.action { padding-inline: .5rem }
+  .domain-options > button:first-child span:last-child { display: none }
+}
+@media(max-width:359px) {
+  .domain-options > button.explore-trigger svg { display: none }
+  .catalog-toolbar > div:nth-child(2) { gap: .375rem }
+  .catalog-toolbar > div:nth-child(2) > button, .catalog-toolbar .pill-select { padding-inline: .5rem }
+  .compare-table tr > :first-child { min-width: 4.25rem; width: 4.25rem }
+  .compare-table th, .compare-table td { min-width: 11.25rem; padding: .625rem }
+}
+
+.result-notes { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; font-size: .75rem; color: var(--text-muted) }
+.result-notes p { margin-left: auto }
+.result-notes button { min-height: 1.5rem; color: var(--atlas-ink); text-align: left }
+.result-notes button:hover { text-decoration: underline; text-underline-offset: .2rem }

@@ -1,24 +1,29 @@
 import { useState } from 'react';
 import { t } from '../i18n/translations';
 import type { DomainMeta, Lang } from '../types/catalog';
+import { Facet, type FacetCounts } from '../data/facets';
 import { DomainIcon } from './DomainIcon';
 
 interface DomainAtlasProps {
   domains: DomainMeta[];
-  totalRepos: number;
+  counts: FacetCounts | null;
+  totalMatches: number;
   selectedDomain: string;
   selectedSub: string;
   lang: Lang;
+  explorer: React.ReactNode;
   onSelectDomain: (domainId: string) => void;
   onSelectSub: (subId: string) => void;
 }
 
 export function DomainAtlas({
   domains,
-  totalRepos,
+  counts,
+  totalMatches,
   selectedDomain,
   selectedSub,
   lang,
+  explorer,
   onSelectDomain,
   onSelectSub,
 }: DomainAtlasProps) {
@@ -26,6 +31,9 @@ export function DomainAtlas({
   const activeDomain = domains.find((d) => d.id === selectedDomain);
 
   const primary = domains.filter(d => d !== activeDomain);
+  const fieldCount = (d: DomainMeta) => counts?.domains[domains.indexOf(d)];
+  const subOffset = activeDomain ? domains.slice(0, domains.indexOf(activeDomain))
+    .reduce((sum, d) => sum + d.subcategories.length, 0) : 0;
   const visible = expanded ? domains : activeDomain ? [activeDomain, ...primary.slice(0, 3)] : primary.slice(0, 4);
 
   return (
@@ -48,7 +56,7 @@ export function DomainAtlas({
         >
           <span className="text-[13px] font-semibold whitespace-nowrap">{t(lang, 'allDomains')}</span>
           <span className="text-[11px] font-mono-num shrink-0 opacity-85">
-            {totalRepos.toLocaleString()}
+            {counts ? (totalMatches + counts.extra[Facet.domain]).toLocaleString() : '–'}
           </span>
         </button>
 
@@ -76,14 +84,18 @@ export function DomainAtlas({
                 </span>
               </span>
               <span className="text-[11px] font-mono-num shrink-0" style={{ color: active ? 'inherit' : 'var(--text-muted)', opacity: active ? 0.9 : 1 }}>
-                {dom.count.toLocaleString()}
+                {fieldCount(dom)?.toLocaleString() ?? '–'}
               </span>
             </button>
           );
         })}
         <button className="action" type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
-          {expanded ? t(lang, 'showLess') : (lang === 'zh' ? '展开全部 ' + domains.length + ' 个领域' : 'Show all ' + domains.length + ' fields')}
+          {expanded ? t(lang, 'showLess') : <>
+            <span className="hidden min-[400px]:inline">{lang === 'zh' ? '展开全部 ' + domains.length + ' 个领域' : 'Show all ' + domains.length + ' fields'}</span>
+            <span className="min-[400px]:hidden">{lang === 'zh' ? '展开 ' + domains.length + ' 项' : 'All ' + domains.length}</span>
+          </>}
         </button>
+        {explorer}
       </div>
 
       {activeDomain && (
@@ -107,9 +119,9 @@ export function DomainAtlas({
               color: !selectedSub ? 'var(--accent-primary-fg)' : 'var(--text-secondary)',
             }}
           >
-            {t(lang, 'allSubcategories')}
+            {t(lang, 'allSubcategories')} · {counts?.subTotal.toLocaleString() ?? '–'}
           </button>
-          {activeDomain.subcategories.map((sub) => {
+          {activeDomain.subcategories.map((sub, i) => {
             const subActive = selectedSub === sub.id;
             return (
               <button
@@ -124,7 +136,7 @@ export function DomainAtlas({
                 }}
               >
                 <span className="truncate">{lang === 'zh' ? sub.name_zh : sub.name_en}</span>
-                <span className="font-mono-num text-[10.5px] opacity-85 shrink-0">{sub.count.toLocaleString()}</span>
+                <span className="font-mono-num text-[10.5px] opacity-85 shrink-0">{counts?.subs[subOffset + i]?.toLocaleString() ?? '–'}</span>
               </button>
             );
           })}

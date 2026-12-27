@@ -3,10 +3,10 @@ import { build } from 'esbuild';
 import { readFileSync } from 'node:fs';
 
 const out = await build({
-  stdin: { contents: "export * from './src/data/library'; export * from './src/hooks/useUrlFilters';", resolveDir: process.cwd() },
+  stdin: { contents: "export * from './src/data/library'; export * from './src/data/libraryBackup'; export * from './src/hooks/useUrlFilters';", resolveDir: process.cwd() },
   platform: 'node', bundle: true, format: 'esm', write: false, define: { 'process.env.NODE_ENV': '"production"' },
 });
-const { STORAGE_KEY, MAX_COMPARE, toggleEntry, uniqueNames, resolveNames, parseLibrary, readRoute,
+const { libraryBackup, readBackup, mergeLibrary, STORAGE_KEY, MAX_COMPARE, toggleEntry, uniqueNames, resolveNames, parseLibrary, readRoute,
   searchParams, entryParams, compareParams, DEFAULT_FILTERS } =
   await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].contents).toString('base64'));
 assert.equal(STORAGE_KEY, 'open-math-index.library.v1');
@@ -43,6 +43,32 @@ assert.deepEqual(toggleEntry(saved, 'names', 'example').notes, {});
 assert.deepEqual(toggleEntry(saved, 'searches', encoded).searches, []);
 assert.deepEqual(parseLibrary('{"names":[null,3],"searches":[1],"notes":{"other":"x"}}'), parseLibrary(null));
 assert.throws(() => parseLibrary('{'));
+// A private backup includes notes. Invalid files never become a partial import.
+const backup = libraryBackup({ ...saved, temporary: true, unrelated: 'not part of the backup' });
+assert.deepEqual(readBackup(backup), saved);
+assert.ok(!backup.includes('unrelated') && !backup.includes('temporary'));
+assert.equal(readRoute(new URLSearchParams('sort=likes')).filters.sort, 'likes');
+const remote = { names: ['Example', 'Gone', 'New', 'new'], searches: [encoded, 'q=solver'],
+  notes: { example: 'conflicting note', gone: 'no longer listed', new: '私人笔记' } };
+const parsed = readBackup(libraryBackup(remote));
+const plan = mergeLibrary(saved, parsed);
+assert.deepEqual(plan.conflicts, ['example']);
+assert.equal(plan.toolsAdded, 2);
+assert.equal(plan.searchesAdded, 1);
+assert.equal(plan.notesAdded, 2);
+assert.deepEqual(plan.merged.names, ['example', 'gone', 'new']);
+assert.deepEqual(plan.merged.notes, { example: 'private text', gone: 'no longer listed', new: '私人笔记' });
+assert.deepEqual(mergeLibrary(plan.merged, parsed).merged, plan.merged);
+assert.deepEqual(saved, readBackup(backup)); // preview is immutable
+const emptyNote = { ...saved, notes: { example: '' } };
+assert.equal(mergeLibrary(emptyNote, parsed).merged.notes.example, 'conflicting note');
+for (const bad of ['{', '[]', '{}', 'null', '[{"full_name":"org/project"}]']) {
+  assert.throws(() => readBackup(bad));
+}
+for (const invalid of [{ version: 2 }, { format: 'unknown' }, { searches: [1] }, { names: [''] },
+  { notes: { example: 'x'.repeat(1001) } }, { notes: { missing: 'x' } }, { notes: { example: 1 } }]) {
+  assert.throws(() => readBackup(JSON.stringify({ ...JSON.parse(backup), ...invalid })));
+}
 globalThis.window = { location: { protocol: 'file:', hash: '#?' + encoded, search: '' } };
 assert.deepEqual(readRoute(entryParams()).filters, query);
 console.log('PASS: URL round trips, offline links, comparison, saved searches and private notes.');

@@ -37,6 +37,7 @@ export function useLibrary(lang: Lang) {
 
   return {
     ...state.data, temporary: state.temporary, toggleSaved,
+    applyMergedLibrary: commit,
     toggleSearch: (query: string) => commit(toggleEntry(state.data, 'searches', query)),
     editNote: (name: string, text: string) => {
       commit({ ...state.data, notes: { ...state.data.notes, [name]: text.slice(0, 1000) } });

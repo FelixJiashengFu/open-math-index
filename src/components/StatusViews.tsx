@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { AlertTriangle, FlaskConical, RotateCcw } from 'lucide-react';
 import { t } from '../i18n/translations';
-import type { Lang } from '../types/catalog';
+import { Facet, type FacetCounts } from '../data/facets';
+import type { FilterState, Lang } from '../types/catalog';
 import { useLiveAnnouncer } from './LiveAnnouncer';
 
 export function LoadingView({ lang, announceOnMount = false }: { lang: Lang; announceOnMount?: boolean }) {
@@ -93,7 +94,27 @@ export function HydratingListView({ lang }: { lang: Lang }) {
   );
 }
 
-export function EmptyView({ lang, onReset }: { lang: Lang; onReset: () => void }) {
+interface EmptyProps {
+  lang: Lang;
+  counts: FacetCounts | null;
+  onReset: () => void;
+  onUpdate: (patch: Partial<FilterState>) => void;
+}
+
+export function EmptyView({ lang, counts, onReset, onUpdate }: EmptyProps) {
+  // Only promise counts that have been checked against the complete query.
+  const choices: [number, string, Partial<FilterState>][] = [
+    [Facet.domain, t(lang, 'allDomains'), { domain: '', sub: '' }],
+    [Facet.platform, t(lang, 'allPlatforms'), { platform: '' }],
+    [Facet.lang, t(lang, 'allLanguages'), { lang: '' }],
+    [Facet.license, t(lang, 'allLicenses'), { license: '' }],
+    [Facet.source, t(lang, 'allChannels'), { source: '' }],
+    [Facet.preset, t(lang, 'presetAll'), { preset: 'all' }],
+    [Facet.stars, t(lang, 'starAll'), { stars: 'all' }],
+    [Facet.freshness, t(lang, 'freshAll'), { freshness: 'all' }],
+    [Facet.archived, t(lang, 'includeArchived'), { hideArchived: false }],
+  ];
+  const recovery = counts ? choices.filter(([idx]) => counts.extra[idx] > 0) : [];
   return (
     <div
       role="status"
@@ -102,9 +123,14 @@ export function EmptyView({ lang, onReset }: { lang: Lang; onReset: () => void }
     >
       <FlaskConical className="w-8 h-8 mx-auto" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
       <h3 className="text-sm font-semibold">{t(lang, 'emptyTitle')}</h3>
-      <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-        {t(lang, 'emptyDesc')}
+      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+        {recovery.length ? (lang === 'zh' ? '保留关键词，放宽一项筛选即可找到结果。' : 'Keep your query and relax one filter to see matches.')
+          : t(lang, 'emptyDesc')}
       </p>
+      {counts && !!recovery.length && <div className="flex justify-center flex-wrap gap-2">
+        {recovery.map(([idx, label, patch]) => <button type="button" className="action primary" key={idx}
+          onClick={() => onUpdate(patch)}>{label} · {counts.extra[idx].toLocaleString()}</button>)}
+      </div>}
       <button
         type="button"
         onClick={onReset}

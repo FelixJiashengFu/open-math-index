@@ -5,7 +5,7 @@
 <h1>OpenMathIndex</h1>
 
 <p><b>A weekly-updated, multi-platform atlas of open-source mathematical software: algebra &amp; number theory, computer algebra, geometry &amp; topology, differential equations, numerical analysis, optimization, statistics, combinatorics, formal proof, cryptography and AI for math</b><br>
-{{total}} verified tools · {{platforms_n}} platforms · {{sources_n}} discovery channels · {{domains_n}} fields · {{subs_n}} subfields · bilingual ZH+EN search under 60 ms</p>
+{{total}} indexed entries · {{platforms_n}} platforms · {{sources_n}} discovery channels · {{domains_n}} fields · {{subs_n}} subfields · bilingual search · {{collections_n}} curated collections</p>
 
 <p>
   <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-{{total_url}}%20tools-7c3aed?style=flat-square"></a>
@@ -54,10 +54,10 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>{{total}}</h3><sub>Verified math tools<br>{{gh}} GitHub · {{non_gh}} beyond GitHub</sub></td>
+    <td align="center" width="25%"><h3>{{total}}</h3><sub>Indexed entries<br>{{gh}} GitHub · {{non_gh}} beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>{{platforms_n}} × {{sources_n}}</h3><sub>Populated platforms<br>× discovery channels</sub></td>
     <td align="center" width="25%"><h3>{{niche}}</h3><sub>Active niche gems (&lt;60★)<br>from a G = {{gini}} long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>{{repos_mb}} MB columnar index ({{compression}}×)</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Warm search benchmark (CI)<br>{{repos_mb}} MB columnar index ({{compression}}×)</sub></td>
   </tr>
 </table>
 
@@ -78,16 +78,30 @@ Three engineering guarantees:
 
 ## Find and compare software
 
-**[Download the offline edition](https://github.com/FelixJiashengFu/open-math-index/releases/latest/download/OpenMathIndex-offline.html)** · [Release notes](CHANGELOG.md)
+**[Download the current offline ZIP](https://felixjiashengfu.github.io/open-math-index/OpenMathIndex-offline.zip)** · [Release notes](CHANGELOG.md)
 
-Open **Collections** and try **Matrix computation**. Each of the 16 bilingual collections explains when to use four tools. **Compare set** puts them side by side. You can also pick up to four tools from different results or from a detail panel. Missing values reflect this snapshot. Check upstream for the current version and license.
+### Start with a question
 
-- Search for `topic:linear-algebra has:license` to require a tag and a recorded license. Use `"linear algebra"` for a literal phrase in a single field. `name:` matches part of a name, `source:swmath` selects a discovery channel, and `-lang:java` excludes a language. Spaces combine conditions.
-- Use `has:zh` for curated Chinese descriptions. Other presence checks include `has:release`, `has:homepage`, `has:topics` and `has:install`. Press **Ctrl/⌘ + K** to focus search or choose **Search syntax** to try a query.
-- **Save search** keeps filters and sorting. **Save** bookmarks a tool by name across weekly refreshes. Your browser stores these lists and notes locally. Changing devices or clearing storage can remove access. The CSV and JSON exports exclude private notes.
-- **Copy link** shares the current search, detail, collection or comparison on the hosted site. For example, `?tab=collections&set=matrix-computing&ui=en` opens the collection above. The shared view uses the recipient’s current snapshot.
+| I want to… | Try this |
+|---|---|
+| Find solvers that span two fields | Open **Field overlaps** or [intersect differential equations and numerical analysis](https://felixjiashengfu.github.io/open-math-index/?q=domain%3Adifferential-equations+domain%3Anumerical-analysis&ui=en). Select any pair, inspect examples, then open its results. |
+| Propagate measurement errors or rank model inputs | Open [Uncertainty and sensitivity](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=uncertainty&ui=en) and choose **Compare set**. Turn on **Differences only** to hide common values. |
+| Find Python libraries with a recorded license | Try [`topic:linear-algebra lang:Python has:license`](https://felixjiashengfu.github.io/open-math-index/?q=topic%3Alinear-algebra+lang%3APython+has%3Alicense&ui=en). Select one search term to remove it. |
+| Reuse a shortlist on another computer | Open **Saved → Back up library with notes**. Import the private JSON on the other device. Review the counts before merging. Existing notes take precedence. |
 
-CSV and JSON exports separate stars, citations and likes. The `metric` field identifies the applicable unit. Inapplicable counters are empty in CSV and `null` in JSON.
+<div align="center">
+<img src="docs/assets/field-map.png" width="940" alt="Field overlaps showing the shared tools, share of union and examples for differential equations and numerical analysis.">
+</div>
+
+The screenshot shows the 2026-12-17 snapshot. The map uses every current match before pagination. On small screens, pick field A and expand the ranked list to choose field B. Selecting a pair keeps your current query and filters.
+
+**Search and refine.** Press **Ctrl/⌘ + K**, type `lang:` or `domain:`, then use the arrow keys and Enter. A quoted phrase such as `"linear algebra"` must occur in one field. Use `name:numpy`, `source:swmath` or `-lang:java` to narrow a query. Presence checks include `has:zh`, `has:release`, `has:license`, `has:homepage`, `has:topics` and `has:install`.
+
+Each sidebar count shows the result of switching just that choice. Search all {{langs_n}} language labels and {{licenses_n}} license labels, including uncommon ones. When a single filter blocks all matches, a suggested change displays the number of results it would recover.
+
+**Compare and share.** The {{collections_n}} searchable collections cover {{collection_tools_n}} tools, including [inverse problems](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=inverse-imaging&ui=en) and [equation discovery](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=equation-discovery&ui=en). Compare up to four tools across searches or collections. **Copy link** shares a search, tool, collection or comparison on the hosted site. Recipients see their current snapshot. Check upstream for license terms and releases.
+
+**Metrics and privacy.** Use `stars:>=500`, `likes:>=20` or `citations:>10` to filter in one unit. The `metric` field identifies the applicable counter. Inapplicable counters are blank in CSV and `null` in JSON. Ordinary tool exports and links omit private notes. Keep the separate library backup private. It contains plain-text notes, saved searches and bookmarks.
 
 ## Ecosystem Panorama (13 Platforms)
 
@@ -225,7 +239,7 @@ npm run build    # production bundle -> dist/
 
 ### Single-file offline edition
 
-After installing dependencies, run `npm run offline` and open `.cache/open-math-index-offline.html`. The snapshot embeds the entire catalog and interface. External project pages need a connection. Link sharing is hidden offline and local-file storage depends on the browser.
+Every Pages build includes a ZIP of the same snapshot. Unzip it and open `OpenMathIndex-offline.html`. To build locally, run `npm run offline` and open `.cache/open-math-index-offline.html`. The snapshot embeds the entire catalog and interface. External project pages need a connection. Link sharing is hidden offline and local-file storage depends on the browser. Run `npm run build:pages` with Node.js and Python 3 to reproduce the site and ZIP in `dist/`.
 
 The weekly sync publishes a preview of the first 200 non-archived tools for the web catalog. Only a small sample is shown while the full catalog loads. Filtered links skip the preview. Run `npm test` to check the production build, loading, search and saved selections. Run `python scripts/check_collections.py --strict` to verify every featured tool.
 

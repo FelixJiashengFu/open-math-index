@@ -1,3 +1,4 @@
+import { queryParts } from '../data/searchQuery';
 import { useId } from 'react';
 import { Download, LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
@@ -8,6 +9,7 @@ import type { FilterState, Lang, QuickPreset, SortKey, ViewMode } from '../types
 interface RepoListToolbarProps {
   busy?: boolean;
   totalMatches: number;
+  hiddenArchived: number;
   exportLimit: number;
   filters: FilterState;
   catalog: LoadedCatalog;
@@ -36,6 +38,7 @@ const PRESET_LABEL_KEYS: Record<Exclude<QuickPreset, 'all'>, Parameters<typeof t
 export function RepoListToolbar({
   busy = false,
   totalMatches,
+  hiddenArchived,
   exportLimit,
   filters,
   catalog,
@@ -53,7 +56,19 @@ export function RepoListToolbar({
   const exportCapId = useId();
   const isExportCapped = !isHydratingCount && totalMatches > exportLimit;
   const chips: { key: string; label: string; clear: () => void }[] = [];
-  if (filters.q) chips.push({ key: 'q', label: `"${filters.q}"`, clear: () => onUpdate({ q: '' }) });
+  const parts = queryParts(filters.q);
+  if (parts.length > 12) {
+    chips.push({ key: 'q', label: filters.q, clear: () => onUpdate({ q: '' }) });
+  } else {
+    parts.forEach((part, i) => {
+      const field = !part.negated && (part.op === 'domain' || part.op === 'dom')
+        ? catalog.meta.domains.find(d => d.id === part.value) : undefined;
+      chips.push({
+        key: 'q-' + i, label: field ? (lang === 'zh' ? field.name_zh : field.name_en) : part.raw,
+        clear: () => onUpdate({ q: parts.filter((_, j) => i !== j).map(t => t.raw).join(' ') }),
+      });
+    });
+  }
   if (filters.domain) {
     const domIdx = catalog.domainIdxById[filters.domain];
     const domMeta = domIdx !== undefined ? catalog.meta.domains[domIdx] : undefined;
@@ -146,6 +161,7 @@ export function RepoListToolbar({
               <option value="quality">{t(lang, 'sortQuality')}</option>
               <option value="stars">{t(lang, 'sortStars')}</option>
               <option value="citations">{t(lang, 'sortCitations')}</option>
+              <option value="likes">{t(lang, 'sortLikes')}</option>
               <option value="pushed">{t(lang, 'sortPushed')}</option>
               <option value="rising">{t(lang, 'sortRising')}</option>
               <option value="created">{t(lang, 'sortCreated')}</option>
@@ -210,9 +226,13 @@ export function RepoListToolbar({
         </div>
       </div>
 
-      {isExportCapped && (
-        <p id={exportCapId} className="text-xs text-right" style={{ color: 'var(--text-muted)' }}>{t(lang, 'exportCapped')}</p>
-      )}
+      {(isExportCapped || (hiddenArchived > 0 && totalMatches > 0)) && <div className="result-notes">
+        {hiddenArchived > 0 && totalMatches > 0 && <button type="button" onClick={() => onUpdate({ hideArchived: false })}>
+          {lang === 'zh' ? '显示另 ' + hiddenArchived.toLocaleString() + ' 项归档记录'
+            : 'Include ' + hiddenArchived.toLocaleString() + ' archived results'}
+        </button>}
+        {isExportCapped && <p id={exportCapId}>{t(lang, 'exportCapped')}</p>}
+      </div>}
       {chips.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           {chips.map((c) => (

@@ -10,17 +10,27 @@ interface Token {
   quoted: boolean;
 }
 
-// Preserve the field prefix and leading minus when a value contains whitespace.
-// The closing quote is optional so a partially typed phrase already finds results.
-function* tokens(query: string): Generator<Token> {
-  const input = query.replace(/\0/g, ' ').replace(/[“”]/g, '"').toLowerCase();
-  const seen = new Set<string>();
-  for (const match of input.matchAll(/(-?)(?:([a-z]+):)?(?:"([^"]*)"?|(\S+))/g)) {
+// Keep token boundaries for editable query chips. Parsing and editing must
+// agree on quoted values, including curly quotes and an unfinished last term.
+export function queryParts(query: string) {
+  const input = query.replace(/\0/g, ' ').replace(/[“”]/g, '"');
+  return Array.from(input.matchAll(/(-?)(?:([a-zA-Z]+):)?(?:"([^"]*)"?|(\S+))/g), match => {
     const [raw, minus, op, quoted, bare] = match;
-    const value = (quoted ?? bare).trim();
-    if (!value || seen.has(raw)) continue;
-    seen.add(raw);
-    yield { op: op ?? '', value, negated: !!minus, quoted: quoted !== undefined };
+    return {
+      raw: query.slice(match.index, match.index + raw.length),
+      op: op?.toLowerCase() ?? '', value: (quoted ?? bare).trim().toLowerCase(),
+      negated: !!minus, quoted: quoted !== undefined,
+    };
+  });
+}
+
+function* tokens(query: string): Generator<Token> {
+  const seen = new Set<string>();
+  for (const part of queryParts(query)) {
+    const key = part.raw.toLowerCase().replace(/[“”]/g, '"');
+    if (!part.value || seen.has(key)) continue;
+    seen.add(key);
+    yield part;
   }
 }
 
@@ -73,15 +83,21 @@ function fieldTest(op: string, value: string, catalog: LoadedCatalog): Predicate
       return r => (r.srcMask & bit) !== 0;
     }
     case 'stars':
-    case 'star': {
+    case 'star':
+    case 'citations':
+    case 'likes': {
+      const metric = op === 'star' ? 'stars' : op;
       const parts = /^(>=|<=|>|<)?(\d+)$/.exec(value);
       if (!parts) return;
       const threshold = Number(parts[2]);
       const cmp = parts[1] ?? '>=';
       const min = cmp === '>' ? threshold + 1 : cmp === '>=' ? threshold : 0;
       const max = cmp === '<' ? threshold - 1 : cmp === '<=' ? threshold : Infinity;
-      return r => r.metric !== 'citations' && r.stars >= min && r.stars <= max;
+      return r => r.metric === metric && r.stars >= min && r.stars <= max;
     }
+    case 'metric':
+      if (value === 'stars' || value === 'likes' || value === 'citations') return r => r.metric === value;
+      return;
     case 'is':
       if (value === 'unarchived') return r => !r.isArchived;
       return;
