@@ -11,6 +11,7 @@ const bundle = await build({
       "export * from './src/data/facets.ts'",
       "export * from './src/data/searchQuery.ts'",
       "export * from './src/data/fieldOverlap.ts'",
+      "export * from './src/data/trigrams.ts'",
       "export * from './src/data/searchSuggestions.ts'",
     ].join('\n'),
     resolveDir: process.cwd(),
@@ -19,7 +20,7 @@ const bundle = await build({
   format: 'esm',
   write: false,
 });
-const { fieldOverlap, pairExamples, withFields, searchSuggestions, queryParts, hydrateCatalog, DEFAULT_FILTERS, createFacetCounts, Facet, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
+const { mightContain, queryTrigrams, fieldOverlap, pairExamples, withFields, searchSuggestions, queryParts, hydrateCatalog, DEFAULT_FILTERS, createFacetCounts, Facet, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const read = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'));
 const search = (catalog, q, patch = {}) => filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q, ...patch });
@@ -134,6 +135,24 @@ for (const q of ['matrix', '矩阵', 'matrix -awesome']) {
   assert.deepEqual(ids(scoped), ids(expected), q);
   compare(q + ' topic:linear-algebra', expected);
 }
+// Skipping a chunk must never discard a real hit. Compare the candidate
+// filter with an independent, uncached scan of exactly the same snapshot.
+const unindexed = { ...catalog, searchText: catalog.searchText.map(c => ({ ...c, trigrams: undefined })) };
+for (const q of ['拓扑数据分析', '群论', '概率论', '矩阵 -awesome', 'C++', 'a', 'R', 'fft', 'eigen',
+  'case-sensitive', 'solver -github', 'mcmc', 'Gaussian process', '🎯', 'sympy/sympy', 'a'.repeat(120)]) {
+  assert.deepEqual(search(catalog, q).map(r => r.id), search(unindexed, q).map(r => r.id), q);
+}
+for (const chunk of catalog.searchText) {
+  assert.ok(chunk.trigrams);
+  for (const term of [chunk.text.slice(0, 12), chunk.text.slice(-8), chunk.text.slice(5, 100)]) {
+    assert.ok(mightContain(chunk.trigrams, queryTrigrams(term)), 'lost a substring at a chunk boundary');
+  }
+}
+const probe = queryTrigrams('topological data analysis');
+const skipped = catalog.searchText.filter(c => !mightContain(c.trigrams, probe)).length;
+assert.ok(skipped > 0 && skipped < catalog.searchText.length);
+console.log('Trigram prefilter skipped ' + skipped + '/' + catalog.searchText.length + ' chunks for a multiword probe.');
+
 // Compare every contextual count to an independent histogram of a real search
 // with only that control cleared. Also check that near misses never enter results.
 const countTimings = [];
