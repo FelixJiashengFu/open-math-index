@@ -291,6 +291,75 @@ describe('Catalog UI performance optimizations', () => {
     expect(replaceStateSpy).toHaveBeenCalledTimes(0);
   });
 
+  it('keeps IME composition local and accepts a keyboard completion without a stale search', () => {
+    vi.useFakeTimers();
+    act(() => root.render(<App />));
+    const input = container.querySelector<HTMLInputElement>('input[role=combobox]')!;
+    const key = (key: string) => act(() => {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    });
+    act(() => {
+      input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+      setNativeInputValue(input, '矩');
+      vi.advanceTimersByTime(200);
+    });
+    expect(filterAndSortSpy).toHaveBeenCalledTimes(1);
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    act(() => {
+      input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+      setNativeInputValue(input, 'solver lang:py');
+    });
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+    key('ArrowDown');
+    expect(document.getElementById(input.getAttribute('aria-activedescendant')!)?.textContent).toContain('lang:Python');
+    key('Enter');
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(input.value).toBe('solver lang:Python');
+    expect(new URLSearchParams(window.location.search).get('q')).toBe(input.value);
+    expect(container.querySelector('[role=listbox]')).toBeNull();
+    act(() => { container.querySelector<HTMLButtonElement>('[aria-label="Remove filter: lang:Python"]')!.click(); });
+    expect(input.value).toBe('solver');
+  });
+
+  it('keeps the query when dropping a conflicting facet and restores the advertised count', () => {
+    window.history.replaceState(null, '', '/?ui=en&q=solver&lang=Julia');
+    act(() => root.render(<App />));
+    expect(container.querySelector('.catalog-toolbar strong')?.textContent).toBe('0');
+    const action = container.querySelector<HTMLButtonElement>('main .action.primary')!;
+    expect(action.textContent).toBe('All Languages · 70');
+    act(() => { action.click(); });
+    expect(container.querySelector('.catalog-toolbar strong')?.textContent).toBe('70');
+    expect(new URLSearchParams(window.location.search).get('q')).toBe('solver');
+    expect(new URLSearchParams(window.location.search).has('lang')).toBe(false);
+  });
+
+  it('finds languages beyond the first forty and keeps a rare selection visible when collapsed', () => {
+    const extra = Array.from({ length: 60 }, (_, i) => ({ name: 'Rare-' + i, count: 0 }));
+    mockCatalog.meta.languages.push(...extra);
+    act(() => root.render(<App />));
+    const expand = container.querySelector<HTMLButtonElement>('.facet-more')!;
+    act(() => { expand.click(); });
+    const input = container.querySelector<HTMLInputElement>('.facet-find input')!;
+    act(() => { setNativeInputValue(input, 'rare-55'); });
+    const option = container.querySelector<HTMLButtonElement>('.facet-scroll button')!;
+    expect(option.textContent).toContain('Rare-55');
+    act(() => { option.click(); });
+    act(() => { expand.click(); });
+    expect(container.querySelector('button[title="Rare-55"]')?.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('opens a figure collection on demand without changing the current catalog search', () => {
+    window.history.replaceState(null, '', '/?ui=en&q=solver');
+    act(() => root.render(<App />));
+    act(() => { container.querySelector<HTMLButtonElement>('[aria-label="Previous figure"]')!.click(); });
+    expect(container.querySelector('.figure-link')?.textContent).toContain('Uncertainty');
+    act(() => { container.querySelector<HTMLButtonElement>('.figure-link')!.click(); });
+    const route = new URLSearchParams(window.location.search);
+    expect(route.get('set')).toBe('uncertainty');
+    expect(route.get('q')).toBe('solver');
+    expect(route.get('tab')).toBe('collections');
+  });
+
   it('attaches the global keydown listener once on mount instead of reattaching on rerenders', () => {
     const addSpy = vi.spyOn(window, 'addEventListener');
     const removeSpy = vi.spyOn(window, 'removeEventListener');

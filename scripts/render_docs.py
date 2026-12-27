@@ -80,6 +80,7 @@ def compute_doc_stats() -> dict[str, str]:
     sources_cfg = json.loads((DATA_DIR / "sources_config.json").read_text(encoding="utf-8"))
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 
+    collections = json.loads((ROOT / "src" / "data" / "collections.json").read_text(encoding="utf-8"))
     rows: list[list[Any]] = raw["rows"]
     total = len(rows)
     if total == 0:
@@ -104,6 +105,8 @@ def compute_doc_stats() -> dict[str, str]:
         "sources_n": str(len(meta["sources"])),
         "langs_n": str(len(meta["languages"])),
         "licenses_n": str(len(meta["licenses"])),
+        "collections_n": str(len(collections)),
+        "collection_tools_n": str(len({item["name"].lower() for group in collections for item in group["items"]})),
         "desc_zh_n": fmt_int(len(desc_zh)),
         "seeds_gh_n": str(len(seeds)),
         "seeds_ngh_n": str(len(ng_seeds)),

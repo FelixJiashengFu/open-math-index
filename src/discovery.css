@@ -87,6 +87,7 @@ button:disabled { cursor: default; opacity: .6 }
 .syntax-dialog .syntax-line { display: flex; width: 100%; justify-content: space-between; gap: .375rem; flex-wrap: wrap;
   text-align: left; padding: .75rem .25rem; border-top: 1px solid var(--border-default) }
 .syntax-line span { color: var(--text-secondary) }
+.figure-gallery { position: relative; align-self: stretch }
 .figure-link {
   position: relative;
   height: 100%;
@@ -104,7 +105,7 @@ button:disabled { cursor: default; opacity: .6 }
   background-size: 17px 17px;
   mask-image: radial-gradient(ellipse, black 0%, transparent 74%);
 }
-.specimen { position: absolute; height: 84%; max-width: 100%; overflow: visible }
+.specimen { position: absolute; height: 77%; top: 7%; max-width: 100%; overflow: visible }
 .figure-link span {
   display: inline-flex;
   align-items: center;
@@ -208,8 +209,9 @@ button:disabled { cursor: default; opacity: .6 }
   .hero-stats { font-size: .875rem; text-wrap: pretty }
   .search-box { margin-top: .875rem; padding: .25rem .25rem .25rem .75rem; gap: .5rem }
   .submit-query { padding-inline: .875rem; height: 2.625rem }
-  .figure-link { position: absolute; top: 1rem; right: .75rem; width: 27%; height: 5.5rem }
-  .figure-link span { clip-path: inset(100%) }
+  .figure-gallery { position: absolute; top: 1rem; right: .75rem; width: 27%; height: 5.5rem }
+  .figure-link span { clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden }
+  .figure-link .specimen { height: 88% }
   .examples { font-size: .75rem; gap: .25rem .625rem }
   .examples .syntax-link { gap: .25rem }
   .feature-view { padding: 1.5rem 1rem 4rem }

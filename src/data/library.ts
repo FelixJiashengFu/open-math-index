@@ -20,7 +20,7 @@ export function parseLibrary(raw: string | null): Library {
   const searches: string[] = Array.isArray(stored?.searches)
     ? stored.searches.filter((q: unknown) => typeof q === 'string' && q) : [];
   const notes = Object.fromEntries(names.flatMap(name => {
-    const text = stored?.notes?.[name];
+    const text = stored?.notes && Object.hasOwn(stored.notes, name) ? stored.notes[name] : null;
     return typeof text === 'string' ? [[name, text.slice(0, 1000)]] : [];
   }));
   return { names, searches: [...new Set(searches)], notes };

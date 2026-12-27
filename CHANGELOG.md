@@ -4,7 +4,16 @@ All notable releases and catalog milestones of **OpenMathIndex** are documented 
 
 ## [Unreleased]
 
+### Added
+- Explore field intersections for the current search, inspect shared tools and open an exact two-field query. Sidebar counts reflect the remaining filters and include searchable language, license and source lists.
+- Complete structured searches from the keyboard, remove individual query terms and recover from conflicting filters without clearing the entire search.
+- Added eight bilingual scientific computing collections, bringing the total to 24 with 96 tools. Search collections by project, compare use cases and show only differences.
+- Filter saved tools by name, language, license or note. Back up a private library locally and preview a merge before importing bookmarks, searches and notes.
+- Publish a matching offline ZIP alongside each Pages deployment. Four interactive figure links lead to geometry, differential equations, Fourier analysis and uncertainty.
+
 ### Fixed
+- Stars, paper citations and likes now have separate thresholds and sorts. Use `likes:` for Hugging Face and `citations:` for papers. Saved `stars:` queries now exclude likes.
+- Identical bilingual synonym sets share a bounded cache. Only complete text scans can populate the cache.
 - The weekly swMATH pass stops after 40 minutes and the merge carries the remaining records over. On 2026-12-21 zbMATH answered so slowly that this one connector took 2 h 22 min, the job ran into GitHub's 6-hour limit and that week's data was never published.
 - Registry packages whose only mathematics is one everyday keyword (`katex`, `interpolation`, `fft`, `mathml`, `pde` …) and whose name, description and other keywords describe another product leave the catalog at the next sync: 68 packages today, such as Markdown editors, string templates, tween helpers and a weather client. Packages with any mathematical vocabulary, curated seeds and packages listed by a scholarly channel stay.
 

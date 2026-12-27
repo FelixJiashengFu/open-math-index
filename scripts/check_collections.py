@@ -7,6 +7,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,6 +54,12 @@ def check_collections(collections: list, names: set[str]) -> tuple[int, list[str
             location = f"{slug}.items[{item_index}]"
             name = required_text(item, "name", location)
             check_copy(item, location)
+            if "guide" in item:
+                url = required_text(item, "guide", location)
+                parsed = urlsplit(url)
+                if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                        or parsed.password is not None or any(char.isspace() for char in url)):
+                    raise ValueError(f"{location}.guide must be a public HTTPS link")
             key = name.lower()
             if key in seen["name"]:
                 raise ValueError(f"{slug} repeats a project: {name}")

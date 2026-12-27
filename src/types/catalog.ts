@@ -1,7 +1,7 @@
 export type Lang = 'zh' | 'en';
 export type ViewTab = 'catalog' | 'weekly' | 'insights' | 'collections' | 'library' | 'compare';
 export type ViewMode = 'list' | 'grid';
-export type SortKey = 'quality' | 'stars' | 'citations' | 'pushed' | 'rising' | 'created' | 'name';
+export type SortKey = 'quality' | 'stars' | 'citations' | 'likes' | 'pushed' | 'rising' | 'created' | 'name';
 
 /** What the record's `stars` number means: repository stars, paper citations, or Hugging Face likes. */
 export type RepoMetric = 'stars' | 'citations' | 'likes';

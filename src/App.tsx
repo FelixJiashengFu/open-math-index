@@ -5,6 +5,7 @@ import { LibraryView, SearchActions } from './components/LibraryView';
 import { CompareBar, CompareView } from './components/CompareView';
 import { useLibrary } from './hooks/useLibrary';
 import { DomainAtlas } from './components/DomainAtlas';
+import { FieldExplorer } from './components/FieldExplorer';
 import { FilterSidebar } from './components/FilterSidebar';
 import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
@@ -18,6 +19,8 @@ import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
 import { EmptyView, ErrorView, HydratingListView, LoadingView } from './components/StatusViews';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
+import { triggerDownload } from './data/download';
+import { Facet, createFacetCounts } from './data/facets';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
 import { DEFAULT_FILTERS, entryParams, searchParams, useUrlFilters } from './hooks/useUrlFilters';
@@ -28,19 +31,6 @@ import type { FilterState, Lang, RepoRecord, ViewTab } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
 const EXPORT_LIMIT = 5000;
-
-function triggerDownload(content: string, filename: string, mime: string) {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  // Revoking in the same tick can cancel the download in Safari/Firefox.
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
-}
 
 function AppContent() {
   const { announce } = useLiveAnnouncer();
@@ -144,11 +134,13 @@ function AppContent() {
   const deferredQ = useDeferredValue(q);
   const searching = deferredQ !== q;
   const waitingForFull = previewing && !defaultView;
-  const filteredRepos = useMemo(() => {
-    if (!catalog || activeTab !== 'catalog' || waitingForFull) return [];
-    return filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q: deferredQ, domain, sub, platform, preset,
-      lang: language, stars, freshness, hideArchived, source, license, sort });
-  }, [catalog, activeTab, waitingForFull, deferredQ, domain, sub, platform, preset, language, stars,
+  const { filteredRepos, counts } = useMemo(() => {
+    if (!catalog || activeTab !== 'catalog' || waitingForFull) return { filteredRepos: [], counts: null };
+    const counts = previewing ? null : createFacetCounts(catalog);
+    const filteredRepos = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q: deferredQ, domain, sub, platform, preset,
+      lang: language, stars, freshness, hideArchived, source, license, sort }, counts ?? undefined);
+    return { filteredRepos, counts };
+  }, [catalog, activeTab, waitingForFull, previewing, deferredQ, domain, sub, platform, preset, language, stars,
     freshness, hideArchived, source, license, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
@@ -300,6 +292,7 @@ function AppContent() {
             </div>}
             {activeTab === 'catalog' && <>
               <Hero lang={lang} meta={catalog.meta} platforms={catalog.platforms}
+                hits={searching || previewing ? [] : pageSlice} onInspect={inspect}
                 query={filters.q} resetVersion={resetVersion} inputRef={inputRef} onQueryChange={q => updateFilters({ q })}
                 onRun={q => runSearch({ ...DEFAULT_FILTERS, q })} onSubmit={showResults}
                 onOpenSet={id => { setCollection(id); navigate('collections'); }} />
@@ -315,9 +308,13 @@ function AppContent() {
               <>
                 <DomainAtlas
                   domains={catalog.meta.domains}
-                  totalRepos={catalog.meta.total_repos}
+                  counts={searching ? null : counts}
+                  totalMatches={filteredRepos.length}
                   selectedDomain={filters.domain}
                   selectedSub={filters.sub}
+                  explorer={<FieldExplorer domains={catalog.meta.domains} lang={lang} repos={filteredRepos}
+                    filters={filters} busy={previewing || searching}
+                    onApply={q => runSearch({ ...filters, q })} />}
                   lang={lang}
                   onSelectDomain={(domId) => updateFilters({ domain: domId, sub: '' })}
                   onSelectSub={(subId) => updateFilters({ sub: subId })}
@@ -327,6 +324,8 @@ function AppContent() {
                   className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
                 >
                   <FilterSidebar
+                    counts={searching ? null : counts}
+                    totalMatches={filteredRepos.length}
                     meta={catalog.meta}
                     platforms={catalog.platforms}
                     filters={filters}
@@ -348,6 +347,7 @@ function AppContent() {
                       isHydratingCount={previewing}
                       exportPending={!!pendingExport}
                       totalMatches={filteredRepos.length}
+                      hiddenArchived={searching ? 0 : counts?.extra[Facet.archived] ?? 0}
                       exportLimit={EXPORT_LIMIT}
                       filters={filters}
                       catalog={catalog}
@@ -365,7 +365,7 @@ function AppContent() {
                       <p role="status" className="notice mb-3">{zh ? '首屏预览 · 正在加载完整目录…' : 'Preview · Loading the full catalog…'}</p>
                     )}
                     {waitingForFull ? <HydratingListView lang={lang} /> : pageSlice.length === 0 ? (
-                      <EmptyView lang={lang} onReset={reset} />
+                      <EmptyView lang={lang} counts={searching ? null : counts} onUpdate={updateFilters} onReset={reset} />
                     ) : filters.viewMode === 'list' ? (
                       <div className="space-y-3">
                         {pageSlice.map((repo) => (

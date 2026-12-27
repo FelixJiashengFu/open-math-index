@@ -184,7 +184,7 @@ A curated signal is a seed, a JOSS paper, a math-org membership or an arXiv code
 
 ## 7. Columnar bitmask encoding and client-side retrieval (`loadCatalog.ts`, `searchEngine.ts`)
 
-The browser filters all {{total}} entries instantly with no backend server. `public/data/repos.json` packs each record into a **{{fields_n}}-element tuple**. Language (`langIdx`) and license (`licIdx`) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. Measured on the live catalog:
+The browser filters all {{total}} entries locally. `public/data/repos.json` packs each record into a **{{fields_n}}-element tuple**. Language (`langIdx`) and license (`licIdx`) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. Measured on the live catalog:
 
 - Columnar `repos.json` is **`{{repos_mb}} MB`**, compared with **`{{keyed_mb}} MB`** as keyed-object JSON. That is a **{{compression}}× compression ratio** (**{{savings_pct}}% smaller**, about `{{repos_gz_mb}} MB` over gzip).
 - Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts)) does the following:
@@ -196,6 +196,14 @@ The browser filters all {{total}} entries instantly with no backend server. `pub
 - Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts)) parses the structured operators `lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `-negation` and `"exact"`. It expands more than 200 ZH↔EN math synonym groups (定理证明 ↔ theorem proving, 凸优化 ↔ convex optimization, 拓扑数据分析 ↔ topological data analysis, …) and applies bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`). Each term is compiled once per query. Its matches against domain, subfield, platform, registry and language labels become bitmasks. Its matches in record text come from one native `indexOf` pass per chunk, not one `includes` call per record. A variant that contains a shorter variant is skipped, because its hits are a subset. In a query of several terms, once fewer than one record in six matches every earlier term, the next term tests only those records' text instead of scanning every chunk again.
 - Relevance order (the default sort) gives each match one score, $`s = Q + (Q/100)^2 \cdot N + 15 \cdot D`$. Here $`Q`$ is the 0–100 quality score and $`D = 1`$ when every term appears in the record's own text rather than only in a label. $`N`$ is the name evidence: 60 when the name equals the query (40 when it contains the whole query), plus 10 for each term found in the name, at most 3. Registry prefixes such as `pypi:` and `lean:` are dropped from the name first, and a term of up to 4 characters must start a word of it. Names are cheap to choose, so the square makes a name match count only for well-established records: a 2-star repository named `computer-algebra-system` no longer ranks above SymPy.
 - [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) checks that flagship tools rank near the top of multi-word searches. It also times every benchmark query and domain filter. It fails the build if any single query takes 60 ms or more.
+
+### Contextual counts and field intersections
+
+[`facets.ts`](../src/data/facets.ts) assigns one bit to each independent filter. A change of field also clears the subfield. With counts enabled, a record that fails two or more controls can be discarded immediately. The remaining records must satisfy the entire text query, including exclusions and quoted phrases. A record passing every control contributes to the list and all relevant counts. A record missing just one control contributes only to that control's alternatives. This yields counts for switching one choice while leaving the rest intact.
+
+[`fieldOverlap.ts`](../src/data/fieldOverlap.ts) counts shared memberships across the complete result set on demand. For fields A and B, the displayed share is the Jaccard index $`J(A,B)=|A\cap B|/|A\cup B|`$. An empty union is displayed as a dash. The square-root color scale encodes shared counts. Opening a pair adds field constraints to the existing search. [The test suite](../scripts/test_search.mjs) checks every pair against the actual query results.
+
+The 60 ms gate covers a warmed search benchmark. Cold queries, browser rendering, live counts and data loading can take longer. Equivalent synonym sets share cached text matches within one snapshot, capped at 32 groups and 4 MiB of text bitmaps.
 
 ---
 

@@ -462,5 +462,260 @@
         "en": "Read a formal Isabelle treatment of Euler’s formula for convex polyhedra."
       }
     ]
+  },
+  {
+    "id": "uncertainty",
+    "zh": "测量不确定度与灵敏度",
+    "en": "Uncertainty and sensitivity",
+    "descriptionZh": "从带误差的测量值计算结果，或找出对模型输出影响最大的输入量。先看你已有的是测量误差还是一组输入分布。",
+    "descriptionEn": "Start with individual measurement errors or a distribution of inputs. Propagate uncertainty through a calculation or rank the inputs that drive variation in a model.",
+    "items": [
+      {
+        "name": "lmfit/uncertainties",
+        "zh": "在 Python 公式里保留测量值之间的相关性，用一阶传播估计结果的不确定度。",
+        "en": "Carry correlated measurements through Python expressions with first-order uncertainty propagation.",
+        "guide": "https://uncertainties.readthedocs.io/en/latest/"
+      },
+      {
+        "name": "JuliaPhysics/Measurements.jl",
+        "zh": "用 Julia 处理带不确定度的实数或复数，适合已有 Julia 数值计算流程的实验数据。",
+        "en": "Propagate errors through real or complex calculations in a Julia analysis.",
+        "guide": "https://juliaphysics.github.io/Measurements.jl/stable/"
+      },
+      {
+        "name": "SALib/SALib",
+        "zh": "用 Morris 方法筛选重要参数，或用 Sobol 指数比较各输入对输出方差的贡献。",
+        "en": "Screen parameters with Morris or compare contributions to output variance with Sobol indices.",
+        "guide": "https://salib.readthedocs.io/en/latest/"
+      },
+      {
+        "name": "openturns/openturns",
+        "zh": "给不确定的输入建立概率模型，研究这些输入怎样改变模拟结果的分布。",
+        "en": "Build a probabilistic input model and study how it shapes the distribution of simulated outputs."
+      }
+    ]
+  },
+  {
+    "id": "bayesian-workflow",
+    "zh": "贝叶斯推断与诊断",
+    "en": "Bayesian inference and diagnostics",
+    "descriptionZh": "从模型得到后验样本，再检查推断是否可靠。建模语言、采样器和诊断库各自负责不同的步骤。",
+    "descriptionEn": "Go from a probabilistic model to posterior draws, then check those draws. Choose a modeling language, a sampler or a diagnostic library for the step you need.",
+    "items": [
+      {
+        "name": "TuringLang/Turing.jl",
+        "zh": "在 Julia 中写出参数的先验分布和观测模型，再选择合适的推断算法。",
+        "en": "Specify priors and observations in Julia and choose an inference algorithm for the model.",
+        "guide": "https://turinglang.org/docs/core-functionality/"
+      },
+      {
+        "name": "pyro-ppl/numpyro",
+        "zh": "用 JAX 的自动微分和即时编译运行 Python 概率模型。",
+        "en": "Use JAX differentiation and compilation to run probabilistic models in Python.",
+        "guide": "https://num.pyro.ai/en/stable/"
+      },
+      {
+        "name": "dfm/emcee",
+        "zh": "已经有计算对数后验的函数时，用一组相互协作的采样点运行 MCMC。",
+        "en": "Supply a log posterior to an ensemble of walkers for affine-invariant MCMC.",
+        "guide": "https://emcee.readthedocs.io/en/stable/"
+      },
+      {
+        "name": "arviz-devs/arviz",
+        "zh": "把后验样本转为诊断图和统计摘要，检查采样链的表现。",
+        "en": "Turn posterior samples into diagnostic plots and summaries to assess sampling behavior.",
+        "guide": "https://python.arviz.org/en/stable/"
+      }
+    ]
+  },
+  {
+    "id": "gaussian-processes",
+    "zh": "高斯过程回归",
+    "en": "Gaussian process regression",
+    "descriptionZh": "用有限的观测点拟合未知函数并估计预测不确定度。可以从现有项目使用的数组和自动微分框架入手。",
+    "descriptionEn": "Model an unknown function from a limited set of observations and quantify predictive uncertainty. Start with the array and differentiation framework used in your project.",
+    "items": [
+      {
+        "name": "SheffieldML/GPy",
+        "zh": "在 Python 中试验不同的协方差核，比较回归曲线和预测区间。",
+        "en": "Experiment with covariance kernels in Python and compare fitted curves and prediction intervals."
+      },
+      {
+        "name": "GPflow/GPflow",
+        "zh": "希望把高斯过程接入现有 TensorFlow 流程时使用。",
+        "en": "Fit Gaussian processes within a TensorFlow workflow.",
+        "guide": "https://gpflow.github.io/GPflow/"
+      },
+      {
+        "name": "cornellius-gp/gpytorch",
+        "zh": "把高斯过程模型与现有 PyTorch 张量和训练代码结合。",
+        "en": "Integrate a Gaussian process with existing PyTorch tensors and training code.",
+        "guide": "https://gpytorch.ai/"
+      },
+      {
+        "name": "QuantClimate/GPJax",
+        "zh": "在 JAX 和 Equinox 环境中构建高斯过程模型。",
+        "en": "Define a Gaussian process model in JAX and Equinox."
+      }
+    ]
+  },
+  {
+    "id": "inverse-imaging",
+    "zh": "反问题与图像重建",
+    "en": "Inverse problems and imaging",
+    "descriptionZh": "从投影重建图像，或从观测反推方程中的参数。根据正向模型、离散化方式和求解方法选择工具。",
+    "descriptionEn": "Reconstruct an image from projections or infer parameters in a differential equation. Match the software to your forward model and reconstruction method.",
+    "items": [
+      {
+        "name": "astra-toolbox/astra-toolbox",
+        "zh": "从投影数据重建二维切片或三维体数据，支持 Python 和 MATLAB。",
+        "en": "Work with two- or three-dimensional tomographic projections in Python or MATLAB.",
+        "guide": "https://astra-toolbox.com/"
+      },
+      {
+        "name": "odlgroup/odl",
+        "zh": "将正向模型写成算子，尝试不同的离散化和反演算法。",
+        "en": "Describe the forward model as an operator and prototype discretizations and inversion algorithms.",
+        "guide": "https://odl.readthedocs.io/"
+      },
+      {
+        "name": "hippylib/hippylib",
+        "zh": "用伴随方法求解以偏微分方程为约束的大规模参数反演问题。",
+        "en": "Use adjoint methods for large inverse problems governed by partial differential equations.",
+        "guide": "https://hippylib.github.io/"
+      },
+      {
+        "name": "deepinv/deepinv",
+        "zh": "基于 PyTorch 试验用深度学习恢复图像的方法。",
+        "en": "Test learned image reconstruction methods with PyTorch.",
+        "guide": "https://deepinv.github.io/deepinv/"
+      }
+    ]
+  },
+  {
+    "id": "polynomial-systems",
+    "zh": "多项式方程组",
+    "en": "Polynomial systems",
+    "descriptionZh": "需要近似解、解集的几何结构或代数消元结果时，可分别考察同伦延拓、数值分解和 Gröbner 基方法。",
+    "descriptionEn": "Choose between tracking solution paths, studying the geometry of the solution set and using algebraic elimination.",
+    "items": [
+      {
+        "name": "janverschelde/PHCpack",
+        "zh": "从已知解的起始系统出发，沿同伦路径追踪目标多项式方程组的数值解。",
+        "en": "Track solutions from a known start system to a target polynomial system by homotopy continuation."
+      },
+      {
+        "name": "JuliaHomotopyContinuation/HomotopyContinuation.jl",
+        "zh": "在 Julia 里建立多项式系统并用同伦延拓求解。",
+        "en": "Formulate and solve polynomial systems by homotopy continuation in Julia."
+      },
+      {
+        "name": "academic:Bertini",
+        "zh": "在数值代数几何中研究解集的不可约分支。",
+        "en": "Investigate the irreducible components of a solution set with numerical algebraic geometry."
+      },
+      {
+        "name": "macaulay2:Msolve",
+        "zh": "在 Macaulay2 里调用 msolve，计算 Gröbner 基或求实解。",
+        "en": "Call msolve from Macaulay2 to compute a Gröbner basis or find real solutions."
+      }
+    ]
+  },
+  {
+    "id": "topological-data",
+    "zh": "拓扑数据分析",
+    "en": "Topological data analysis",
+    "descriptionZh": "观察点云中的连通分支和孔洞怎样随尺度变化，再将这些特征用于可视化或机器学习。",
+    "descriptionEn": "Study how connected components and holes change with scale, then use those features for visualization or learning.",
+    "items": [
+      {
+        "name": "GUDHI/gudhi-devel",
+        "zh": "用 C++ 或 Python 从数据构造单纯复形并计算持续同调。",
+        "en": "Build simplicial complexes and compute persistent homology in C++ or Python.",
+        "guide": "https://gudhi.inria.fr/"
+      },
+      {
+        "name": "scikit-tda/ripser.py",
+        "zh": "在 Python 中从点云或距离矩阵快速得到持续图。",
+        "en": "Compute persistence diagrams in Python from a point cloud or a distance matrix.",
+        "guide": "https://ripser.scikit-tda.org/en/latest/"
+      },
+      {
+        "name": "giotto-ai/giotto-tda",
+        "zh": "把拓扑特征提取和机器学习步骤连接为 Python 分析流程。",
+        "en": "Connect topological feature extraction to a Python machine-learning pipeline.",
+        "guide": "https://giotto-ai.github.io/gtda-docs/latest/"
+      },
+      {
+        "name": "topology-tool-kit/ttk",
+        "zh": "可视化网格上标量场的拓扑结构，观察等值集如何变化。",
+        "en": "Visualize the topology of scalar fields on meshes and explore changes in level sets.",
+        "guide": "https://topology-tool-kit.github.io/"
+      }
+    ]
+  },
+  {
+    "id": "validated-numerics",
+    "zh": "区间算术与验证计算",
+    "en": "Validated numerics",
+    "descriptionZh": "用区间包住计算结果，定位可能含根的区域，或在证明助手里核验表达式的上下界。",
+    "descriptionEn": "Enclose a computed quantity, isolate regions that may contain roots or verify bounds inside a proof assistant.",
+    "items": [
+      {
+        "name": "JuliaIntervals/IntervalArithmetic.jl",
+        "zh": "在 Julia 中按区间进行运算，跟踪真实值可能落入的范围。",
+        "en": "Use interval operations in Julia to enclose the possible values of a calculation.",
+        "guide": "https://juliaintervals.github.io/IntervalArithmetic.jl/stable/"
+      },
+      {
+        "name": "JuliaIntervals/IntervalRootFinding.jl",
+        "zh": "划分给定的区间盒，区分可以确认的根和仍需检查的区域。",
+        "en": "Subdivide a box to distinguish isolated roots from regions that need further checks.",
+        "guide": "https://juliaintervals.github.io/IntervalRootFinding.jl/stable/"
+      },
+      {
+        "name": "gitlab.inria.fr:mpfi/mpfi",
+        "zh": "需要可调精度的 C 区间运算时，使用基于 MPFR 的 MPFI。",
+        "en": "Choose MPFI for adjustable-precision interval arithmetic in C using MPFR."
+      },
+      {
+        "name": "gitlab.inria.fr:coqinterval/interval",
+        "zh": "在 Rocq 证明中使用区间策略核验实值表达式的上下界。",
+        "en": "Use interval tactics in Rocq proofs to verify upper and lower bounds on real expressions.",
+        "guide": "https://coqinterval.gitlabpages.inria.fr/"
+      }
+    ]
+  },
+  {
+    "id": "equation-discovery",
+    "zh": "从数据发现方程",
+    "en": "Equation discovery",
+    "descriptionZh": "对时间序列辨识动力系统，或从输入输出数据寻找解析表达式。用独立数据检查候选方程的预测能力。",
+    "descriptionEn": "Identify dynamics from a time series or fit an expression to input and output data. Evaluate candidate equations on independent observations.",
+    "items": [
+      {
+        "name": "dynamicslab/pysindy",
+        "zh": "用稀疏回归从候选函数中筛选少量项，辨识描述观测动力学的方程。",
+        "en": "Select a sparse set of candidate terms to identify equations governing measured dynamics.",
+        "guide": "https://pysindy.readthedocs.io/en/latest/"
+      },
+      {
+        "name": "SciML/DataDrivenDiffEq.jl",
+        "zh": "在 Julia 的 SciML 环境中根据观测数据建立动力系统模型。",
+        "en": "Build models of dynamical systems from observations in the Julia SciML ecosystem.",
+        "guide": "https://docs.sciml.ai/DataDrivenDiffEq/stable/"
+      },
+      {
+        "name": "astroautomata/SymbolicRegression.jl",
+        "zh": "在 Julia 中搜索能拟合数据的解析表达式，权衡误差和公式复杂度。",
+        "en": "Search for expressions in Julia and weigh fit error against equation complexity."
+      },
+      {
+        "name": "cavalab/srbench",
+        "zh": "用共同的基准任务比较符号回归方法，检查自己的结果是否可复现。",
+        "en": "Compare symbolic regression methods on shared benchmark tasks and check reproducibility.",
+        "guide": "https://cavalab.org/srbench/"
+      }
+    ]
   }
 ]
