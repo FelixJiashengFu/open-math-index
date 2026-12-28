@@ -1,276 +1,276 @@
 {
-  "generated_at": "2026-12-17T22:57:03Z",
+  "generated_at": "2026-12-28T14:42:32Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 105770,
-  "github_count": 78892,
-  "non_github_count": 26878,
-  "github_before_reclassify": 79551,
-  "github_purged_count": 653,
-  "carried_over_non_github": 26780,
-  "carried_over_purged": 0,
-  "filtered_out_count": 653,
+  "total_repos": 108163,
+  "github_count": 80973,
+  "non_github_count": 27190,
+  "github_before_reclassify": 81858,
+  "github_purged_count": 390,
+  "carried_over_non_github": 16520,
+  "carried_over_purged": 68,
+  "filtered_out_count": 4734,
   "top_reject_reasons": {
-    "no_math_evidence": 569,
-    "insufficient_evidence": 22,
-    "awesome_non_math": 16,
-    "trap:ethereum": 6,
-    "trap:backtesting": 4,
-    "trap:android calculator": 2,
-    "trap:coding agents": 2,
-    "trap:game_math": 2,
-    "trap:non_math_optimization": 2,
-    "trap:solidity": 2,
-    "trap:toy_calculator": 2,
-    "trap:algorithmic trading": 1,
-    "trap:bitcoin": 1,
-    "trap:blockchain": 1,
-    "trap:coding agent": 1,
-    "trap:copilot": 1,
-    "trap:cs_exercises": 1,
-    "trap:defi": 1,
-    "trap:dsa": 1,
-    "trap:fault injection": 1,
-    "trap:game engine": 1,
-    "trap:godot": 1,
-    "trap:graph database": 1,
-    "trap:graphql": 1,
-    "trap:knowledge graph": 1
+    "registry_low_usage": 1897,
+    "non_github_no_math_evidence": 1737,
+    "owner_flood": 490,
+    "no_math_evidence": 311,
+    "insufficient_evidence": 34,
+    "keyword_only:interpolation": 31,
+    "keyword_only:katex": 19,
+    "trap:stats_product": 19,
+    "awesome_non_math": 17,
+    "keyword_only:fft": 17,
+    "trap:non_math_optimization": 16,
+    "placeholder": 14,
+    "trap:toy_calculator": 14,
+    "keyword_only:mathml": 11,
+    "trap:game_math": 10,
+    "trap:network topology": 5,
+    "keyword_only:math": 4,
+    "keyword_only:pde": 4,
+    "trap:backtesting": 3,
+    "trap:graphql": 3,
+    "trap:performance optimization": 3,
+    "trap:seo": 3,
+    "trap:tensorboard": 3,
+    "trap:text-to-speech": 3,
+    "trap:trading strategies": 3
   },
   "top_dropped_github_samples": [
     {
       "full_name": "freeCodeCamp/freeCodeCamp",
-      "stars": 460315,
+      "stars": 460661,
       "reason": "awesome_non_math"
     },
     {
-      "full_name": "microsoft/TypeScript",
-      "stars": 112064,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "deepseek-ai/DeepSeek-V3",
-      "stars": 105049,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "NationalSecurityAgency/ghidra",
-      "stars": 103228,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "elastic/elasticsearch",
-      "stars": 79539,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "tesseract-ocr/tesseract",
-      "stars": 77952,
-      "reason": "no_math_evidence"
-    },
-    {
       "full_name": "FFmpeg/FFmpeg",
-      "stars": 69647,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "deepfakes/faceswap",
-      "stars": 57648,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "ReactiveX/RxJava",
-      "stars": 48136,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "mitmproxy/mitmproxy",
-      "stars": 47706,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "grpc/grpc",
-      "stars": 45503,
-      "reason": "no_math_evidence"
-    },
-    {
-      "full_name": "google/googletest",
-      "stars": 39886,
+      "stars": 70885,
       "reason": "no_math_evidence"
     },
     {
       "full_name": "PDFMathTranslate/PDFMathTranslate",
-      "stars": 39091,
+      "stars": 39309,
       "reason": "awesome_non_math"
     },
     {
-      "full_name": "CMU-Perceptual-Computing-Lab/openpose",
-      "stars": 34665,
+      "full_name": "doorlessai/explainer-video",
+      "stars": 7296,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "gorgonia/gorgonia",
+      "stars": 5926,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "zxing/zxing",
-      "stars": 34403,
+      "full_name": "BoltzmannEntropy/interviews.ai",
+      "stars": 4910,
+      "reason": "trap:cs_exercises"
+    },
+    {
+      "full_name": "graphif/project-graph",
+      "stars": 4628,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "explosion/spaCy",
-      "stars": 34151,
+      "full_name": "stack-of-tasks/pinocchio",
+      "stars": 3959,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "open-mmlab/mmdetection",
-      "stars": 33066,
+      "full_name": "pyvista/pyvista",
+      "stars": 3947,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "fabio-rovai/open-ontologies",
+      "stars": 3606,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "facebookresearch/fairseq",
-      "stars": 32199,
+      "full_name": "median-research-group/LibMTL",
+      "stars": 2598,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "NVIDIA/CUDALibrarySamples",
+      "stars": 2584,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "openssl/openssl",
-      "stars": 31735,
+      "full_name": "pschatzmann/arduino-audio-tools",
+      "stars": 2443,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "JaidedAI/EasyOCR",
-      "stars": 30226,
+      "full_name": "MarcSkovMadsen/awesome-streamlit",
+      "stars": 2280,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "orico/www.mlcompendium.com",
+      "stars": 2207,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "taichi-dev/taichi",
-      "stars": 28501,
+      "full_name": "ShisatoYano/AutonomousVehicleControlBeginnersGuide",
+      "stars": 2086,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "rethinkdb/rethinkdb",
-      "stars": 27012,
+      "full_name": "cloudflare/circl",
+      "stars": 1785,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "mozilla/DeepSpeech",
-      "stars": 26761,
-      "reason": "trap:raspberry pi"
-    },
-    {
-      "full_name": "argotorg/solidity",
-      "stars": 25780,
-      "reason": "trap:solidity"
-    },
-    {
-      "full_name": "processing/p5.js",
-      "stars": 24545,
+      "full_name": "LiangliangNan/Easy3D",
+      "stars": 1679,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "AlDanial/cloc",
-      "stars": 23719,
+      "full_name": "skforecast/skforecast",
+      "stars": 1561,
+      "reason": "trap:backtesting"
+    },
+    {
+      "full_name": "ahundt/awesome-robotics",
+      "stars": 1550,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "justcoding121/advanced-algorithms",
+      "stars": 1375,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "meta/flow",
-      "stars": 22326,
+      "full_name": "LiYangHart/Hyperparameter-Optimization-of-Machine-Learning-Algorithms",
+      "stars": 1348,
+      "reason": "awesome_non_math"
+    },
+    {
+      "full_name": "danburzo/culori",
+      "stars": 1279,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "apache/mxnet",
-      "stars": 20785,
+      "full_name": "openfootmanager/openfootmanager",
+      "stars": 1225,
+      "reason": "trap:game engine"
+    },
+    {
+      "full_name": "jfcere/ngx-markdown",
+      "stars": 1198,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "plotly/plotly.py",
-      "stars": 18985,
+      "full_name": "d0r1h/ML-University",
+      "stars": 958,
       "reason": "no_math_evidence"
     },
     {
-      "full_name": "microsoft/CNTK",
-      "stars": 17581,
+      "full_name": "ad-si/Coding-Flashcards",
+      "stars": 783,
+      "reason": "trap:godot"
+    },
+    {
+      "full_name": "Optima-CityU/LLM4AD_Next",
+      "stars": 740,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "snazzybean/roommind",
+      "stars": 717,
+      "reason": "no_math_evidence"
+    },
+    {
+      "full_name": "pilarpatterson/wolfram-system-modeler-14",
+      "stars": 653,
       "reason": "no_math_evidence"
     }
   ],
   "hygiene": {
-    "unspecified_license_count": 57619,
-    "unspecified_license_pct": 54.48,
-    "other_language_count": 16477,
-    "other_language_pct": 15.58,
+    "unspecified_license_count": 58634,
+    "unspecified_license_pct": 54.21,
+    "other_language_count": 16667,
+    "other_language_pct": 15.41,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 105770
+    "unique_full_names": 108163
   },
   "platforms": {
-    "github": 78892,
-    "gitlab": 212,
-    "swmath": 16128,
-    "formal-libs": 750,
+    "github": 80973,
+    "gitlab": 213,
+    "swmath": 16146,
+    "formal-libs": 776,
     "cas-packages": 314,
     "netlib": 583,
-    "conda-pypi": 5200,
-    "julia-matlab": 208,
+    "conda-pypi": 5273,
+    "julia-matlab": 262,
     "zenodo": 1090,
-    "huggingface": 491,
-    "journals": 706,
-    "sourceforge": 1140,
+    "huggingface": 624,
+    "journals": 711,
+    "sourceforge": 1142,
     "academic-web": 56
   },
   "domains": {
-    "algebra-number-theory": 7760,
-    "computer-algebra": 4886,
-    "geometry-topology": 6029,
-    "analysis": 6829,
-    "differential-equations": 9176,
-    "numerical-analysis": 17081,
-    "optimization-or": 16409,
-    "probability-statistics": 22874,
-    "discrete-combinatorics": 7638,
-    "logic-formal": 10958,
-    "coding-crypto": 2976,
-    "applied-modeling": 13778,
-    "ai4math": 1987,
-    "general-education": 16386
+    "algebra-number-theory": 8070,
+    "computer-algebra": 5088,
+    "geometry-topology": 6223,
+    "analysis": 6919,
+    "differential-equations": 9442,
+    "numerical-analysis": 17347,
+    "optimization-or": 16640,
+    "probability-statistics": 23083,
+    "discrete-combinatorics": 7807,
+    "logic-formal": 11737,
+    "coding-crypto": 3025,
+    "applied-modeling": 13943,
+    "ai4math": 2089,
+    "general-education": 16704
   },
   "thinnest_subcategories": [
     {
       "id": "math-benchmarks",
-      "count": 231
+      "count": 278
     },
     {
       "id": "math-reasoning-llm",
-      "count": 274
+      "count": 289
     },
     {
       "id": "awesome-math",
-      "count": 286
+      "count": 298
     },
     {
       "id": "symbolic-calculus",
-      "count": 316
+      "count": 323
     },
     {
       "id": "validated-numerics",
-      "count": 398
+      "count": 425
     },
     {
       "id": "stochastic-delay-de",
-      "count": 442
+      "count": 449
     },
     {
       "id": "bifurcation-continuation",
-      "count": 470
-    },
-    {
-      "id": "tda",
-      "count": 506
-    },
-    {
-      "id": "ml-discovery",
-      "count": 532
+      "count": 521
     },
     {
       "id": "neural-theorem-proving",
-      "count": 533
+      "count": 547
+    },
+    {
+      "id": "ml-discovery",
+      "count": 548
+    },
+    {
+      "id": "tda",
+      "count": 549
     }
   ],
-  "repos_json_bytes": 31531708
+  "repos_json_bytes": 32287767
 }
