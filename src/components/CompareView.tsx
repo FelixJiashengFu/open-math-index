@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import collections from '../data/collections.json';
 import { safeHttpUrl } from '../data/safeUrl';
+import { BilingualDescription } from './BilingualDescription';
 import { ExternalIconLink } from './ExternalIconLink';
 import { metricLabel } from './MetricValue';
-import { Columns2, X } from 'lucide-react';
-import { MAX_COMPARE, resolveNames } from '../data/library';
+import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { SOURCE_LABELS } from '../i18n/translations';
 import type { RepoRecord } from '../types/catalog';
@@ -12,23 +12,6 @@ import { compareParams } from '../hooks/useUrlFilters';
 import { Share, ToolActions, useSelection } from './ToolActions';
 
 const useCases = new Map(collections.flatMap(group => group.items.map(item => [item.name.toLowerCase(), item] as const)));
-
-export function CompareBar({ onOpen }: { onOpen: () => void }) {
-  const { picked, setPicked, lang } = useSelection();
-  const zh = lang === 'zh';
-  if (!picked.length) return null;
-  return (
-    <aside aria-label={zh ? '对比栏' : 'Comparison tray'} className="compare-bar">
-      <button type="button" className="action primary" onClick={onOpen}>
-        <Columns2 size={16} aria-hidden />
-        <span aria-live="polite">{zh ? '查看对比' : 'Compare'} · {picked.length}/{MAX_COMPARE}</span>
-      </button>
-      <button type="button" className="action" onClick={() => setPicked([])}>
-        <X size={14} aria-hidden />{zh ? '清空' : 'Clear'}
-      </button>
-    </aside>
-  );
-}
 
 interface Props {
   catalog: LoadedCatalog;
@@ -43,7 +26,7 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
   const [differencesOnly, setDifferencesOnly] = useState(false);
   const tools = resolveNames(picked, catalog.repoByNameLower);
   const unknown = zh ? '未提供' : 'Unknown';
-  const rows: [string, (r: RepoRecord) => string][] = [
+  const rows: [string, (r: RepoRecord) => string, ((r: RepoRecord, value: string) => ReactNode)?][] = [
     [zh ? '适用场景' : 'Use case', r => useCases.get(r.fullNameLower)?.[lang] ?? ''],
     [zh ? '平台' : 'Platform', r => zh ? r.platformNameZh : r.platformNameEn],
     [zh ? '编程语言' : 'Language', r => r.language],
@@ -60,9 +43,22 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
       .filter(Boolean).map(s => zh ? s.name_zh : s.name_en).join(' · ')],
     [zh ? '收录来源' : 'Sources', r => catalog.meta.sources.filter((_, i) => (r.srcMask & (1 << i)) !== 0)
       .map(s => SOURCE_LABELS[s]?.[lang] || s).join(' · ')],
-    [zh ? '简介' : 'Description', r => zh ? catalog.descZhMap[r.fullNameLower] || r.desc : r.desc],
+    [
+      zh ? '简介' : 'Description',
+      r => zh ? catalog.descZhMap[r.fullNameLower] || r.desc : r.desc,
+      (_, text) => (
+        <BilingualDescription
+          fallbackDesc={text}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={false}
+          primaryClassName="m-0"
+          emptyFallback={<span className="meta-line">{unknown}</span>}
+        />
+      ),
+    ],
   ];
-  const visibleRows = rows.map(([label, value]) => ({ label, values: tools.map(value) }))
+  const visibleRows = rows.map(([label, value, renderCell]) => ({ label, values: tools.map(value), renderCell }))
     .filter((row, index) => (index > 0 || row.values.some(Boolean)) &&
       (!differencesOnly || tools.length < 2 || new Set(row.values).size > 1));
   return (
@@ -104,9 +100,9 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
               </tr>
             </thead>
             <tbody>
-              {visibleRows.map(({ label, values }) => <tr key={label}>
+              {visibleRows.map(({ label, values, renderCell }) => <tr key={label}>
                 <th scope="row">{label}</th>
-                {tools.map((repo, i) => <td key={repo.id}>{values[i] || <span className="meta-line">{unknown}</span>}</td>)}
+                {tools.map((repo, i) => <td key={repo.id}>{renderCell ? renderCell(repo, values[i]) : (values[i] || <span className="meta-line">{unknown}</span>)}</td>)}
               </tr>)}
               {!visibleRows.length && <tr><td colSpan={tools.length + 1}>
                 {zh ? '这些字段的值均相同。' : 'All compared fields have the same values.'}

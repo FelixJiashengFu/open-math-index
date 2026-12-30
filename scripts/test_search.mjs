@@ -248,7 +248,7 @@ assert.equal(suggest('sympy ').length, 0);
 assert.equal(suggest('"domain:').length, 0);
 assert.ok(suggest('has:').every(s => s.query.startsWith('has:')));
 
-const preview = hydrateCatalog(catalog.meta, { rows: raw.rows.slice(0, 120) }, catalog.descZhMap);
+const preview = hydrateCatalog(catalog.meta, { rows: raw.rows.slice(0, 120), topicsVocab: raw.topicsVocab }, catalog.descZhMap);
 const previewHits = search(preview, 'python');
 const fullHits = search(catalog, 'python');
 assert.ok(fullHits.length > 120 && previewHits.length <= 120);

@@ -7,10 +7,10 @@
 <h1>OpenMathIndex</h1>
 
 <p><b>A weekly-updated, multi-platform atlas of open-source mathematical software: algebra &amp; number theory, computer algebra, geometry &amp; topology, differential equations, numerical analysis, optimization, statistics, combinatorics, formal proof, cryptography and AI for math</b><br>
-105,770 indexed entries · 13 platforms · 28 discovery channels · 14 fields · 69 subfields · bilingual search · 24 curated collections</p>
+108,163 indexed entries · 13 platforms · 28 discovery channels · 14 fields · 69 subfields · bilingual search · 24 curated collections</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-105%2C770%20tools-7c3aed?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-math-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-108%2C163%20tools-7c3aed?style=flat-square"></a>
   <a href="#ecosystem-panorama-13-platforms"><img alt="platforms and channels" src="https://img.shields.io/badge/platforms-13%20%C2%B7%2028%20channels-0f766e?style=flat-square"></a>
   <a href="#14-mathematical-fields"><img alt="fields and subfields" src="https://img.shields.io/badge/fields-14%20%C2%B7%2069%20subfields-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="21 methodology checks" src="https://img.shields.io/badge/methodology-21%20checks-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.svg" width="920" alt="Entry counts and shares for 14 mathematical fields, with a heatmap of the number of entries shared by each pair.">
 
-<sub>Panel A shows shares of all 105,770 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
+<sub>Panel A shows shares of all 108,163 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
 
 </div>
 
@@ -56,25 +56,25 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>105,770</h3><sub>Indexed entries<br>78,892 GitHub · 26,878 beyond GitHub</sub></td>
+    <td align="center" width="25%"><h3>108,163</h3><sub>Indexed entries<br>80,973 GitHub · 27,190 beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>13 × 28</h3><sub>Populated platforms<br>× discovery channels</sub></td>
-    <td align="center" width="25%"><h3>40,119</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.9012 long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Warm search benchmark (CI)<br>26.76 MB columnar index (1.88×)</sub></td>
+    <td align="center" width="25%"><h3>41,691</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.9027 long tail</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Warm search benchmark (CI)<br>27.40 MB columnar index (1.88×)</sub></td>
   </tr>
 </table>
 
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
-| **Explore and filter all 105,770 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-math-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 定理证明 ↔ theorem proving; 14 fields; 13 platforms; Lorenz and reliability analytics; CSV/JSON export |
-| **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 28-bit provenance mask and Gini $`G=0.9012`$ to $`s^\star=2{,}153\star`$ saturation, with 21 checks |
+| **Explore and filter all 108,163 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-math-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 定理证明 ↔ theorem proving; 14 fields; 13 platforms; Lorenz and reliability analytics; CSV/JSON export |
+| **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 28-bit provenance mask and Gini $`G=0.9027`$ to $`s^\star=2{,}153\star`$ saturation, with 21 checks |
 | **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.88×` smaller than keyed JSON) plus 1,098 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing math tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-math-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 13 forges or registries, plus a batched GraphQL refresh |
 
 Three engineering guarantees:
 
 1. **Math homonyms are rejected.** Mathematical words collide with unrelated software: `matrix` (Matrix chat servers), `prime` (PrimeNG and PrimeFaces), `sigma` (Sigma detection rules, sigma.js), `pi` (Pi-hole, Raspberry Pi), `vector` (vector graphics and vector databases), `graph` (GraphQL), `kernel` (operating systems), `topology` (network topology) and `stats` (profile-card generators). Every candidate passes [`score_math_relevance`](scripts/taxonomy.py) with negative boundary guards; interview-prep algorithm dumps and general LLM frameworks are rejected as well. Trusted math organisations, formal archives and CAS ecosystems take precedence. Unit tests and catalog gates check this.
-2. **Each tool appears once.** When a PyPI, conda, CRAN, Spack, Zenodo, swMATH, AFP, Lean or Rocq record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and peer-review flags carry over. The result has **zero duplicate `full_name` keys** across all 105,770 entries.
-3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`105{,}770`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
+2. **Each tool appears once.** When a PyPI, conda, CRAN, Spack, Zenodo, swMATH, AFP, Lean or Rocq record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and peer-review flags carry over. The result has **zero duplicate `full_name` keys** across all 108,163 entries.
+3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`108{,}163`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
 
 ---
 
@@ -99,7 +99,7 @@ The screenshot shows the 2026-12-17 snapshot. The map uses every current match b
 
 **Search and refine.** Press **Ctrl/⌘ + K**, type `lang:` or `domain:`, then use the arrow keys and Enter. A quoted phrase such as `"linear algebra"` must occur in one field. Use `name:numpy`, `source:swmath` or `-lang:java` to narrow a query. Presence checks include `has:zh`, `has:release`, `has:license`, `has:homepage`, `has:topics` and `has:install`.
 
-Each sidebar count shows the result of switching just that choice. Search all 448 language labels and 91 license labels, including uncommon ones. When a single filter blocks all matches, a suggested change displays the number of results it would recover.
+Each sidebar count shows the result of switching just that choice. Search all 449 language labels and 88 license labels, including uncommon ones. When a single filter blocks all matches, a suggested change displays the number of results it would recover.
 
 **Compare and share.** The 24 searchable collections cover 96 tools, including [inverse problems](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=inverse-imaging&ui=en) and [equation discovery](https://felixjiashengfu.github.io/open-math-index/?tab=collections&set=equation-discovery&ui=en). Compare up to four tools across searches or collections. **Copy link** shares a search, tool, collection or comparison on the hosted site. Recipients see their current snapshot. Check upstream for license terms and releases.
 
@@ -108,25 +108,25 @@ Each sidebar count shows the result of switching just that choice. Search all 44
 ## Ecosystem Panorama (13 Platforms)
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 25.4% of entries come from outside GitHub.">
+<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 25.1% of entries come from outside GitHub.">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | Platform ID | Integrated sources & coverage | Tools | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 463 strict topics, 97 README queries, 207 math orgs, 14 awesome lists, JOSS, arXiv code links, crates.io, npm, 800 curated seeds | **78,892** | 74.6% |
-| 1 | `swmath` | swMATH in zbMATH Open: software cited in the mathematical literature, classified by MSC 2020 | **16,128** | 15.2% |
-| 2 | `conda-pypi` | PyPI, conda-forge, CRAN task views, Spack and Debian Science blends via ecosyste.ms | **5,200** | 4.9% |
-| 3 | `sourceforge` | Classic open-source math tools (`Maxima`, `REDUCE`, `lp_solve`, `msieve`, `MatCont`, `JAGS`, `gnuplot`) | **1,140** | 1.1% |
+| 0 | `github` | 463 strict topics, 97 README queries, 207 math orgs, 14 awesome lists, JOSS, arXiv code links, crates.io, npm, 800 curated seeds | **80,973** | 74.9% |
+| 1 | `swmath` | swMATH in zbMATH Open: software cited in the mathematical literature, classified by MSC 2020 | **16,146** | 14.9% |
+| 2 | `conda-pypi` | PyPI, conda-forge, CRAN task views, Spack and Debian Science blends via ecosyste.ms | **5,273** | 4.9% |
+| 3 | `sourceforge` | Classic open-source math tools (`Maxima`, `REDUCE`, `lp_solve`, `msieve`, `MatCont`, `JAGS`, `gnuplot`) | **1,142** | 1.1% |
 | 4 | `zenodo` | DOI-minted research software archives on Zenodo | **1,090** | 1.0% |
-| 5 | `formal-libs` | Isabelle Archive of Formal Proofs, Lean Reservoir and the Rocq/Coq opam repository | **750** | 0.7% |
-| 6 | `journals` | Software papers via OpenAlex (`ACM TOMS`, `Mathematical Programming Computation`, `Journal of Statistical Software`, `Journal of Software for Algebra and Geometry`). Optional: needs an `OPENALEX_API_KEY` | **706** | 0.7% |
-| 7 | `netlib` | Netlib and the ACM TOMS Collected Algorithms (CALGO): refereed numerical algorithms and classic Fortran libraries | **583** | 0.6% |
-| 8 | `huggingface` | Math reasoning and theorem-proving models, math datasets (`MATH`, `GSM8K`, `miniF2F`, `NuminaMath`) and Spaces | **491** | 0.5% |
+| 5 | `formal-libs` | Isabelle Archive of Formal Proofs, Lean Reservoir and the Rocq/Coq opam repository | **776** | 0.7% |
+| 6 | `journals` | Software papers via OpenAlex (`ACM TOMS`, `Mathematical Programming Computation`, `Journal of Statistical Software`, `Journal of Software for Algebra and Geometry`). Optional: needs an `OPENALEX_API_KEY` | **711** | 0.7% |
+| 7 | `huggingface` | Math reasoning and theorem-proving models, math datasets (`MATH`, `GSM8K`, `miniF2F`, `NuminaMath`) and Spaces | **624** | 0.6% |
+| 8 | `netlib` | Netlib and the ACM TOMS Collected Algorithms (CALGO): refereed numerical algorithms and classic Fortran libraries | **583** | 0.5% |
 | 9 | `cas-packages` | GAP package distribution and Macaulay2 packages (with certified-package flags) | **314** | 0.3% |
-| 10 | `gitlab` | GitLab.com, Framagit, Codeberg and institutional forges: `gitlab.inria.fr`, PLMlab (CNRS), Strasbourg, MPI Magdeburg, KDE, ONELAB, DUNE (`Eigen`, `PETSc`, `CADO-NFS`, `Why3`, `Gmsh`) | **212** | 0.2% |
-| 11 | `julia-matlab` | Julia General registry, Octave packages and MATLAB File Exchange | **208** | 0.2% |
+| 10 | `julia-matlab` | Julia General registry, Octave packages and MATLAB File Exchange | **262** | 0.2% |
+| 11 | `gitlab` | GitLab.com, Framagit, Codeberg and institutional forges: `gitlab.inria.fr`, PLMlab (CNRS), Strasbourg, MPI Magdeburg, KDE, ONELAB, DUNE (`Eigen`, `PETSc`, `CADO-NFS`, `Why3`, `Gmsh`) | **213** | 0.2% |
 | 12 | `academic-web` | Standalone institute sites and math databases (`GMP`, `MPFR`, `PARI/GP`, `nauty`, `Mizar`, `TPTP`, `MIPLIB`, `OEIS`, `DLMF`) | **56** | 0.1% |
 
 <!-- /oci:sort-rows -->
@@ -135,26 +135,26 @@ Each sidebar count shows the result of switching just that choice. Search all 44
 
 ## 14 Mathematical Fields
 
-Every entry carries a 14-bit field bitmask (`domMask`) and a list of indices into the 69 subfields (`subIdxs`). Across the 105,770 entries there are **144,767** field assignments in total, or **1.369 fields per tool**. The Shannon entropy is $`H = 3.567\text{ bits}`$, which is **93.7%** of $`\log_2 14`$:
+Every entry carries a 14-bit field bitmask (`domMask`) and a list of indices into the 69 subfields (`subIdxs`). Across the 108,163 entries there are **148,117** field assignments in total, or **1.369 fields per tool**. The Shannon entropy is $`H = 3.573\text{ bits}`$, which is **93.8%** of $`\log_2 14`$:
 
 <!-- oci:sort-rows col=5 -->
 
 | # | Field ID | English & Chinese scope | Subfields | Indexed tools | Representative flagships |
 |---:|---|---|---:|---:|---|
-| 1 | `probability-statistics` | Probability & Statistics · 概率论与数理统计 | 6 | **22,874** | `Stan`, `PyMC`, `statsmodels`, `R`, `lme4`, `emcee`, `GPyTorch` |
-| 2 | `numerical-analysis` | Numerical Analysis & Scientific Computing · 数值分析与科学计算 | 5 | **17,081** | `NumPy`, `SciPy`, `LAPACK`, `OpenBLAS`, `Eigen`, `PETSc`, `SuiteSparse` |
-| 3 | `optimization-or` | Optimization & Operations Research · 最优化与运筹学 | 6 | **16,409** | `CVXPY`, `JuMP`, `OR-Tools`, `HiGHS`, `SCIP`, `Ipopt`, `Pyomo` |
-| 4 | `general-education` | General Math, Education & Visualization · 通用数学、教育与可视化 | 6 | **16,386** | `manim`, `GeoGebra`, `MathJax`, `KaTeX`, `Mathigon`, awesome lists |
-| 5 | `applied-modeling` | Applied Mathematics & Modeling · 应用数学与数学建模 | 6 | **13,778** | `QuantLib`, `python-control`, `Gambit`, `Covasim`, `COPASI`, `PyPortfolioOpt` |
-| 6 | `logic-formal` | Logic & Formalized Mathematics · 数理逻辑与形式化数学 | 4 | **10,958** | `Lean 4`, `Mathlib`, `Rocq`, `Isabelle/AFP`, `Agda`, `Z3`, `cvc5` |
-| 7 | `differential-equations` | Differential Equations & Dynamical Systems · 微分方程与动力系统 | 5 | **9,176** | `DifferentialEquations.jl`, `SUNDIALS`, `FEniCSx`, `deal.II`, `Dedalus`, `DynamicalSystems.jl` |
-| 8 | `algebra-number-theory` | Algebra & Number Theory · 代数与数论 | 5 | **7,760** | `GAP`, `FLINT`, `PARI/GP`, `Hecke.jl`, `LMFDB`, `fplll`, `galois` |
-| 9 | `discrete-combinatorics` | Discrete Mathematics, Combinatorics & Graphs · 离散数学、组合与图论 | 4 | **7,638** | `NetworkX`, `igraph`, `nauty`, `Graphs.jl`, `Kissat`, `OEIS` |
-| 10 | `analysis` | Analysis · 分析学 | 4 | **6,829** | `FFTW`, `mpmath`, `Boost.Math`, `PyWavelets`, `Chebfun`, `FINUFFT` |
-| 11 | `geometry-topology` | Geometry & Topology · 几何与拓扑 | 6 | **6,029** | `CGAL`, `GUDHI`, `SnapPy`, `Regina`, `polymake`, `libigl`, `geomstats` |
-| 12 | `computer-algebra` | Computer Algebra & Symbolic Computation · 计算机代数与符号计算 | 4 | **4,886** | `SymPy`, `SageMath`, `Singular`, `Macaulay2`, `OSCAR`, `Maxima`, `msolve` |
-| 13 | `coding-crypto` | Coding, Information & Cryptographic Mathematics · 编码、信息论与密码数学 | 3 | **2,976** | `AFF3CT`, `Microsoft SEAL`, `OpenFHE`, `arkworks`, `lattice-estimator`, `dit` |
-| 14 | `ai4math` | AI for Mathematics & Reasoning · 数学 AI 与智能推理 | 5 | **1,987** | `LeanDojo`, `DeepSeek-Prover`, `MATH`, `miniF2F`, `PySR`, `AlphaGeometry` |
+| 1 | `probability-statistics` | Probability & Statistics · 概率论与数理统计 | 6 | **23,083** | `Stan`, `PyMC`, `statsmodels`, `R`, `lme4`, `emcee`, `GPyTorch` |
+| 2 | `numerical-analysis` | Numerical Analysis & Scientific Computing · 数值分析与科学计算 | 5 | **17,347** | `NumPy`, `SciPy`, `LAPACK`, `OpenBLAS`, `Eigen`, `PETSc`, `SuiteSparse` |
+| 3 | `general-education` | General Math, Education & Visualization · 通用数学、教育与可视化 | 6 | **16,704** | `manim`, `GeoGebra`, `MathJax`, `KaTeX`, `Mathigon`, awesome lists |
+| 4 | `optimization-or` | Optimization & Operations Research · 最优化与运筹学 | 6 | **16,640** | `CVXPY`, `JuMP`, `OR-Tools`, `HiGHS`, `SCIP`, `Ipopt`, `Pyomo` |
+| 5 | `applied-modeling` | Applied Mathematics & Modeling · 应用数学与数学建模 | 6 | **13,943** | `QuantLib`, `python-control`, `Gambit`, `Covasim`, `COPASI`, `PyPortfolioOpt` |
+| 6 | `logic-formal` | Logic & Formalized Mathematics · 数理逻辑与形式化数学 | 4 | **11,737** | `Lean 4`, `Mathlib`, `Rocq`, `Isabelle/AFP`, `Agda`, `Z3`, `cvc5` |
+| 7 | `differential-equations` | Differential Equations & Dynamical Systems · 微分方程与动力系统 | 5 | **9,442** | `DifferentialEquations.jl`, `SUNDIALS`, `FEniCSx`, `deal.II`, `Dedalus`, `DynamicalSystems.jl` |
+| 8 | `algebra-number-theory` | Algebra & Number Theory · 代数与数论 | 5 | **8,070** | `GAP`, `FLINT`, `PARI/GP`, `Hecke.jl`, `LMFDB`, `fplll`, `galois` |
+| 9 | `discrete-combinatorics` | Discrete Mathematics, Combinatorics & Graphs · 离散数学、组合与图论 | 4 | **7,807** | `NetworkX`, `igraph`, `nauty`, `Graphs.jl`, `Kissat`, `OEIS` |
+| 10 | `analysis` | Analysis · 分析学 | 4 | **6,919** | `FFTW`, `mpmath`, `Boost.Math`, `PyWavelets`, `Chebfun`, `FINUFFT` |
+| 11 | `geometry-topology` | Geometry & Topology · 几何与拓扑 | 6 | **6,223** | `CGAL`, `GUDHI`, `SnapPy`, `Regina`, `polymake`, `libigl`, `geomstats` |
+| 12 | `computer-algebra` | Computer Algebra & Symbolic Computation · 计算机代数与符号计算 | 4 | **5,088** | `SymPy`, `SageMath`, `Singular`, `Macaulay2`, `OSCAR`, `Maxima`, `msolve` |
+| 13 | `coding-crypto` | Coding, Information & Cryptographic Mathematics · 编码、信息论与密码数学 | 3 | **3,025** | `AFF3CT`, `Microsoft SEAL`, `OpenFHE`, `arkworks`, `lattice-estimator`, `dit` |
+| 14 | `ai4math` | AI for Mathematics & Reasoning · 数学 AI 与智能推理 | 5 | **2,089** | `LeanDojo`, `DeepSeek-Prover`, `MATH`, `miniF2F`, `PySR`, `AlphaGeometry` |
 
 <!-- /oci:sort-rows -->
 
@@ -165,7 +165,7 @@ Every entry carries a 14-bit field bitmask (`domMask`) and a list of indices int
 > **Full methodology**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication rule and client retrieval bound. [`scripts/verify_methodology.py`](scripts/verify_methodology.py) backs it with **21 automated checks**.
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.9012), source counts, impact and recency scores. The top 1% of GitHub repositories account for 53.5% of stars.">
+<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.9027), source counts, impact and recency scores. The top 1% of GitHub repositories account for 53.7% of stars.">
 </div>
 
 ### 1. Normalized quality score (`compute_quality_and_flags`)
@@ -186,13 +186,13 @@ GitHub impact saturates at $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ s
 
 ### 2. Star concentration (Gini $`G`$) and niche-gem detection
 
-Across all $`N = 78{,}892`$ GitHub mathematics repositories, ordered by stars, the Gini coefficient shows extreme skew:
+Across all $`N = 80{,}973`$ GitHub mathematics repositories, ordered by stars, the Gini coefficient shows extreme skew:
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9012 \qquad (\text{top }1\% = 53.5\%\text{ of stars},\;\; s < 60\text{ accounts for }88.3\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9027 \qquad (\text{top }1\% = 53.7\%\text{ of stars},\;\; s < 60\text{ accounts for }88.6\%).
 ```
 
-Sorting by stars alone hides specialised research code. OpenMathIndex surfaces **40,119 active niche gems** (`37.9%` of the catalog) with this rule:
+Sorting by stars alone hides specialised research code. OpenMathIndex surfaces **41,691 active niche gems** (`38.5%` of the catalog) with this rule:
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -202,8 +202,8 @@ Sorting by stars alone hides specialised research code. OpenMathIndex surfaces *
 
 Every record packs a 28-bit source mask $`\sigma_i`$:
 
-- **92,662 entries (`87.6%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
-- **13,108 entries (`12.4%`)** are confirmed by 2 to 10 independent channels: `10,296` by 2 channels, `1,898` by 3 and `914` by 4 or more.
+- **94,553 entries (`87.4%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
+- **13,610 entries (`12.6%`)** are confirmed by 2 to 10 independent channels: `10,739` by 2 channels, `1,944` by 3 and `927` by 4 or more.
 
 ---
 
@@ -221,7 +221,7 @@ Every record packs a 28-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, SPDX/language/URL normalization and the 21-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 21 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_social_preview.py`](scripts/render_social_preview.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), the social preview PNG, README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 800 GitHub seeds, 109 non-GitHub seeds, 463 strict topics, `repos.json` (`26.76 MB`), `meta.json`, `desc_zh.json` (`1,098` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 800 GitHub seeds, 109 non-GitHub seeds, 463 strict topics, `repos.json` (`27.40 MB`), `meta.json`, `desc_zh.json` (`1,098` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (math-symbol mosaic hero, insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 

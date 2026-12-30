@@ -1,6 +1,6 @@
 import type { CatalogMeta, Lang, RepoRecord } from '../types/catalog';
 import { SOURCE_LABELS } from '../i18n/translations';
-import groups from './collections.json';
+import { COLLECTION_INDEX as groups } from './collectionIndex';
 import { SYNONYM_GROUPS } from './searchEngine';
 import { queryParts } from './searchQuery';
 

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type ChangeEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Download, Upload, X } from 'lucide-react';
 import { libraryBackup, MAX_BACKUP_BYTES, mergeLibrary, readBackup } from '../data/libraryBackup';
 import { triggerDownload } from '../data/download';
@@ -6,13 +6,16 @@ import type { Library } from '../data/library';
 import { modalPortal, useModalDialog } from '../hooks/useModalDialog';
 import { useSelection } from './ToolActions';
 
+type BackupStatus = 'ready' | 'invalid' | 'large' | 'merged' | 'exported';
+
 export function LibraryBackup() {
   const { library, lang } = useSelection();
   const zh = lang === 'zh';
   const fileInput = useRef<HTMLInputElement>(null);
+  const statusRafRef = useRef<number | null>(null);
   const [incoming, setIncoming] = useState<Library | null>(null);
   const [reading, setReading] = useState(false);
-  const [status, setStatus] = useState<'ready' | 'invalid' | 'large' | 'merged' | 'exported'>('ready');
+  const [status, setStatus] = useState<BackupStatus>('ready');
   const close = useCallback(() => setIncoming(null), []);
   const dialog = useModalDialog(!!incoming, close);
   const preview = incoming && mergeLibrary(library, incoming);
@@ -26,24 +29,49 @@ export function LibraryBackup() {
     exported: zh ? '已生成本地备份，请妥善保管私人笔记。' : 'Backup created. Keep your private notes safe.',
   };
 
+  useEffect(() => {
+    return () => {
+      if (statusRafRef.current !== null) {
+        cancelAnimationFrame(statusRafRef.current);
+      }
+    };
+  }, []);
+
+  const announceStatus = useCallback((next: BackupStatus) => {
+    if (statusRafRef.current !== null) {
+      cancelAnimationFrame(statusRafRef.current);
+      statusRafRef.current = null;
+    }
+    // Clear first so consecutive identical errors/statuses still trigger screen reader output.
+    setStatus('ready');
+    if (next === 'ready') return;
+    statusRafRef.current = requestAnimationFrame(() => {
+      statusRafRef.current = null;
+      setStatus(next);
+    });
+  }, []);
+
   async function upload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > MAX_BACKUP_BYTES) { setStatus('large'); return; }
-    setStatus('ready');
+    if (file.size > MAX_BACKUP_BYTES) { announceStatus('large'); return; }
+    announceStatus('ready');
     setReading(true);
     try { setIncoming(readBackup(await file.text())); }
-    catch { setStatus('invalid'); }
+    catch { announceStatus('invalid'); }
     finally { setReading(false); }
   }
+
+  const statusMessage = status === 'exported' || status === 'merged' ? messages[status] : '';
+  const alertMessage = status === 'invalid' || status === 'large' ? messages[status] : '';
 
   return <section className="backup-tools" aria-label={zh ? '收藏备份' : 'Library backup'}>
     <div className="tool-actions">
       <button type="button" className="action" disabled={!library.names.length && !library.searches.length}
         onClick={() => {
           triggerDownload(libraryBackup(library), 'openmathindex-private-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
-          setStatus('exported');
+          announceStatus('exported');
         }}>
         <Download size={15} aria-hidden />{zh ? '备份收藏（含笔记）' : 'Back up library with notes'}
       </button>
@@ -52,7 +80,12 @@ export function LibraryBackup() {
       </button>
       <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={upload} />
     </div>
-    {status !== 'ready' && <p className="meta-line" role="status">{messages[status]}</p>}
+    <p className={statusMessage ? 'meta-line' : 'sr-only'} role="status" aria-live="polite" aria-atomic="true">
+      {statusMessage}
+    </p>
+    <p className={alertMessage ? 'meta-line' : 'sr-only'} role="alert" aria-live="assertive" aria-atomic="true">
+      {alertMessage}
+    </p>
     {preview && modalPortal(
       <dialog {...dialog} className="syntax-dialog backup-preview" aria-labelledby="backup-title">
         <div className="section-line">
@@ -78,7 +111,7 @@ export function LibraryBackup() {
           <button type="button" className="action primary" disabled={!changed} onClick={() => {
             library.applyMergedLibrary(preview.merged);
             close();
-            setStatus('merged');
+            announceStatus('merged');
           }}>{zh ? '确认合并' : 'Merge backup'}</button>
         </div>
       </dialog>
