@@ -340,6 +340,96 @@ class InvertedIndexParityAndRegressionTests(unittest.TestCase):
         self.assertTrue(doms)
         self.assertTrue(subs)
 
+    def test_non_ascii_fallback_regexes_skipped_on_pure_ascii_text(self):
+        from unittest import mock
+        import taxonomy as taxonomy_mod
+
+        self.assertTrue(taxonomy_mod._SUBCATEGORY_NON_ASCII_FALLBACK_ENTRIES)
+        self.assertEqual(
+            taxonomy_mod._SUBCATEGORY_FALLBACK_ENTRIES,
+            taxonomy_mod._SUBCATEGORY_ASCII_FALLBACK_ENTRIES
+            + taxonomy_mod._SUBCATEGORY_NON_ASCII_FALLBACK_ENTRIES,
+        )
+
+        called = []
+
+        class _ForbiddenNonAsciiPattern:
+            def search(self, text):
+                called.append(text)
+                raise AssertionError(f"non-ASCII fallback regex must not run on pure-ASCII text: {text!r}")
+
+        guarded = [
+            (entry_id, sub_id, _ForbiddenNonAsciiPattern(), is_topic_only)
+            for entry_id, sub_id, _, is_topic_only in taxonomy_mod._SUBCATEGORY_NON_ASCII_FALLBACK_ENTRIES
+        ]
+        with mock.patch.object(taxonomy_mod, "_SUBCATEGORY_NON_ASCII_FALLBACK_ENTRIES", guarded):
+            primary, doms, subs, _ = classify_repo(
+                {
+                    "full_name": "org/sharpsat",
+                    "description": "Pure ASCII projected #sat model counter and solver",
+                    "topics": ["sat-solver"],
+                    "readme_snippet": "High-performance SAT solving in C++",
+                },
+                {"topic:sat"},
+            )
+        self.assertEqual(called, [])
+        self.assertTrue(primary)
+        self.assertTrue(doms)
+        self.assertTrue(subs)
+
+        # Confirm the guard still runs non-ASCII fallback patterns when non-ASCII text is present.
+        with mock.patch.object(taxonomy_mod, "_SUBCATEGORY_NON_ASCII_FALLBACK_ENTRIES", guarded):
+            with self.assertRaises(AssertionError):
+                taxonomy_mod._score_subcategories(set(), "org/repo", "数学建模 工具", "", "")
+
+    def test_fallback_parity_on_pure_ascii_mixed_cjk_and_ascii_punctuation_keywords(self):
+        import re
+        from unittest import mock
+        import taxonomy as taxonomy_mod
+
+        synthetic_rules = {
+            "sat-smt": ["#sat", ":::", "数学建模"],
+            "linear-algebra": ["svd", "+++", "线性代数"],
+        }
+        synthetic_topic_only = {"+++"}
+        token_idx, ascii_fb, non_ascii_fb, topic_map = taxonomy_mod._build_subcategory_index(
+            synthetic_rules, synthetic_topic_only, lowercase_patterns=False
+        )
+        self.assertEqual(len(ascii_fb), 2)
+        self.assertEqual(len(non_ascii_fb), 2)
+
+        synthetic_patterns = {
+            sub_id: [
+                (kw, re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"))
+                for kw in kws
+            ]
+            for sub_id, kws in synthetic_rules.items()
+        }
+
+        test_cases = [
+            # Pure ASCII with ASCII-punctuation fallback keywords (including topic-only in name vs desc)
+            (set(), "org/tool +++", "uses ::: delimiter and #sat solver", "", ""),
+            # Pure ASCII without matching fallback keywords
+            (set(), "org/plain", "fast svd decomposition", "", "+++"),
+            # Mixed ASCII and CJK
+            (set(), "org/cjk-tool", "#sat and 数学建模 with ::: notation", "query:线性代数", "svd"),
+            # CJK only in readme
+            ({"svd"}, "org/readme-cjk", "pure ascii description", "", "数学建模 线性代数"),
+        ]
+
+        with (
+            mock.patch.object(taxonomy_mod, "_SUBCATEGORY_TOKEN_INDEX", token_idx),
+            mock.patch.object(taxonomy_mod, "_SUBCATEGORY_ASCII_FALLBACK_ENTRIES", ascii_fb),
+            mock.patch.object(taxonomy_mod, "_SUBCATEGORY_NON_ASCII_FALLBACK_ENTRIES", non_ascii_fb),
+            mock.patch.object(taxonomy_mod, "_TOPIC_TO_ENTRIES", topic_map),
+            mock.patch.object(taxonomy_mod, "SUBCATEGORY_PATTERNS", synthetic_patterns),
+            mock.patch.object(taxonomy_mod, "TOPIC_ONLY_KEYWORDS", synthetic_topic_only),
+        ):
+            for topic_set, name_text, desc, query_hints, readme in test_cases:
+                got = taxonomy_mod._score_subcategories(topic_set, name_text, desc, query_hints, readme)
+                want = self._reference_score_subcategories(taxonomy_mod, topic_set, name_text, desc, query_hints, readme)
+                self.assertEqual(got, want)
+
 
 if __name__ == "__main__":
     unittest.main()
