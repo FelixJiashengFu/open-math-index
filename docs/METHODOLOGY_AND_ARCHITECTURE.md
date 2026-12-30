@@ -188,7 +188,7 @@ A curated signal is a seed, a JOSS paper, a math-org membership or an arXiv code
 
 The browser filters all 108,163 entries locally. `public/data/repos.json` packs each record into a **21-element tuple**. Language (`langIdx`) and license (`licIdx`) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. Measured on the live catalog:
 
-- Columnar `repos.json` is **`30.79 MB`**, compared with **`53.7 MB`** as keyed-object JSON. That is a **1.75× compression ratio** (**42.9% smaller**, about `9.8 MB` over gzip).
+- Columnar `repos.json` is **`27.40 MB`**, compared with **`49.2 MB`** as keyed-object JSON. That is a **1.88× compression ratio** (**46.8% smaller**, about `9.3 MB` over gzip).
 - Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts)) does the following:
   - lower-cases strings once
   - packs each record's own text (name, description, topics, curated Chinese) into chunks of up to 32 records. Records with CJK or other wide characters get chunks of their own, so the rest stays one-byte in V8
@@ -239,4 +239,4 @@ Every Monday at `03:00 UTC`, [`.github/workflows/weekly-sync.yml`](../.github/wo
 | Star Lorenz & Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9027`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
 | Partition conservation | Platforms = languages = licenses = $`108{,}163`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
 | Canonical dedup | `extract_github_slug` + DOI + normalized URL/homepage | [`normalizers.py`](../scripts/normalizers.py), [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py), #13 |
-| Columnar retrieval | 21-column tuple (`1.75×`), operators + bitmask filter (< 60 ms per query) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
+| Columnar retrieval | 21-column tuple (`1.88×`), operators + bitmask filter (< 60 ms per query) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
