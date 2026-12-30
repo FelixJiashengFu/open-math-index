@@ -1,5 +1,5 @@
 import { mightContain, queryTrigrams } from './trigrams';
-import type { FilterState, RepoRecord } from '../types/catalog';
+import type { FilterState, RepoRecord, SortKey } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
 import { parseSearchQuery } from './searchQuery';
@@ -531,6 +531,54 @@ const NARROW_SCAN_RATIO = 6;
 
 // Search runs synchronously. None of these working buffers escape into the
 // result set or the term cache. Reuse them across keystrokes and snapshots.
+const SORT_CACHE_THRESHOLD = 1024;
+type CachedSortKey = Exclude<SortKey, 'quality'>;
+const sortOrderCache = new WeakMap<LoadedCatalog, Partial<Record<CachedSortKey, Int32Array>>>();
+let sortMaskScratch = new Uint8Array(0);
+function getSortMaskBuffer(len: number): Uint8Array {
+  if (sortMaskScratch.length < len) sortMaskScratch = new Uint8Array(len);
+  return sortMaskScratch;
+}
+
+function compareRecords(a: RepoRecord, b: RepoRecord, sort: CachedSortKey): number {
+  if (sort === 'stars' || sort === 'citations' || sort === 'likes') {
+    // A zero in the chosen unit still sorts above records measured in a different unit.
+    const va = a.metric === sort ? a.stars : -1;
+    const vb = b.metric === sort ? b.stars : -1;
+    return vb - va || b.quality - a.quality;
+  }
+  if (sort === 'pushed') {
+    return a.pushedDays - b.pushedDays || b.stars - a.stars;
+  }
+  if (sort === 'rising') {
+    return b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars;
+  }
+  if (sort === 'created') {
+    return b.createdDateNum - a.createdDateNum || b.stars - a.stars;
+  }
+  if (sort === 'name') {
+    // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
+    return a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0;
+  }
+  return 0;
+}
+
+function getSortedOrder(catalog: LoadedCatalog, sort: CachedSortKey): Int32Array {
+  let byMode = sortOrderCache.get(catalog);
+  const cached = byMode?.[sort];
+  if (cached) return cached;
+  const list = catalog.repos;
+  const order = new Int32Array(list.length);
+  for (let i = 0; i < list.length; i++) order[i] = i;
+  order.sort((a, b) => compareRecords(list[a], list[b], sort) || a - b);
+  if (!byMode) {
+    byMode = {};
+    sortOrderCache.set(catalog, byMode);
+  }
+  byMode[sort] = order;
+  return order;
+}
+
 let candidateScratch = new Int32Array(0);
 let scoreScratch = new Float64Array(0);
 let facetScratch = new Uint16Array(0);
@@ -639,6 +687,23 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
     }
     count = matched;
   }
+  if (filters.sort !== 'quality' && count > SORT_CACHE_THRESHOLD) {
+    const order = getSortedOrder(catalog, filters.sort);
+    const out: RepoRecord[] = new Array(count);
+    if (count === list.length) {
+      for (let i = 0; i < order.length; i++) out[i] = list[order[i]];
+      return out;
+    }
+    const mask = getSortMaskBuffer(list.length);
+    mask.fill(0, 0, list.length);
+    for (let i = 0; i < count; i++) mask[ids[i]] = 1;
+    for (let i = 0, k = 0; i < order.length; i++) {
+      const id = order[i];
+      if (mask[id]) out[k++] = list[id];
+    }
+    return out;
+  }
+
   const out: RepoRecord[] = new Array(count);
   for (let i = 0; i < count; i++) out[i] = list[ids[i]];
 
@@ -697,19 +762,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
       score[r.id] = r.quality + nameEvidence * trust * trust + (directAll ? OWN_TEXT_BONUS : 0);
     }
     out.sort((a, b) => score[b.id] - score[a.id] || b.stars - a.stars);
-  } else if (filters.sort === 'stars' || filters.sort === 'citations' || filters.sort === 'likes') {
-    // A zero in the chosen unit still sorts above records measured in a different unit.
-    const value = (r: RepoRecord) => r.metric === filters.sort ? r.stars : -1;
-    out.sort((a, b) => value(b) - value(a) || b.quality - a.quality);
-  } else if (filters.sort === 'pushed') {
-    out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
-  } else if (filters.sort === 'rising') {
-    out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
-  } else if (filters.sort === 'created') {
-    out.sort((a, b) => b.createdDateNum - a.createdDateNum || b.stars - a.stars);
-  } else if (filters.sort === 'name') {
-    // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
-    out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
+  } else {
+    const sort = filters.sort;
+    out.sort((a, b) => compareRecords(a, b, sort));
   }
 
   return out;

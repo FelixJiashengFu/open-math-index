@@ -6,7 +6,6 @@ import type {
   PlatformMeta,
   RepoRecord,
   SubcategoryMeta,
-  WeeklyChangelog,
 } from '../types/catalog';
 
 export const ROW_BATCH_SIZE = 1000;
@@ -54,12 +53,12 @@ export interface SearchLabels {
 export interface RawReposJson {
   v: number;
   fields: string[];
+  topicsVocab?: string[];
   rows: any[][];
 }
 
 export interface InitialCatalogData {
   catalog: LoadedCatalog;
-  changelog: WeeklyChangelog | null;
   isPartial: boolean;
 }
 
@@ -81,10 +80,8 @@ export interface HydrationContext {
   langNamesLower: string[];
   licNames: string[];
   licNamesLower: string[];
-  subSearchStrings: string[];
-  platformSearchStrings: string[];
-  getDomainMetaLower: (mask: number, fallbackIdx: number) => string;
-  getRegistrySourcesLower: (mask: number) => string;
+  topicsVocab: string[] | null;
+  topicsVocabLen: number;
 }
 
 const SEARCH_CHUNK_SIZE = 32;
@@ -106,7 +103,7 @@ const DEFAULT_GITHUB_PLATFORM: PlatformMeta = {
   count: 0,
 };
 
-// Generic GitHub discovery channels excluded from keyword searchMetaLower to avoid noisy hits
+// Generic GitHub discovery channels excluded from keyword searchLabels to avoid noisy hits
 const GENERIC_SOURCES = new Set(['topic', 'readme', 'org', 'seed', 'awesome']);
 
 /** Curly quotes and dashes would make a chunk two-byte in V8, which slows every indexOf over it. */
@@ -183,6 +180,7 @@ export function prepareHydrationContext(
   meta: CatalogMeta,
   rowCount: number,
   descZhMap: Record<string, string> = {},
+  topicsVocab: string[] | null = null,
 ): HydrationContext {
   const domainIdByIdx = meta.domains.map((d) => d.id);
   const domainIdxById: Record<string, number> = {};
@@ -227,23 +225,6 @@ export function prepareHydrationContext(
     `${p.id} ${p.name_zh} ${p.name_en}`.toLowerCase()
   );
 
-  // Pre-build mask -> lowercase metadata caches for ultra-fast hydration
-  const domMetaCache = new Map<number, string>();
-  const getDomainMetaLower = (mask: number, fallbackIdx: number): string => {
-    const effectiveMask = mask !== 0 ? mask : 1 << fallbackIdx;
-    const cached = domMetaCache.get(effectiveMask);
-    if (cached !== undefined) return cached;
-    const parts: string[] = [];
-    for (let di = 0; di < domainSearchStrings.length; di++) {
-      if ((effectiveMask & (1 << di)) !== 0) {
-        parts.push(domainSearchStrings[di]);
-      }
-    }
-    const joined = parts.join(' ');
-    domMetaCache.set(effectiveMask, joined);
-    return joined;
-  };
-
   const registrySourceIndices: { bit: number; token: string }[] = [];
   for (let si = 0; si < meta.sources.length; si++) {
     const srcId = meta.sources[si].toLowerCase();
@@ -251,22 +232,6 @@ export function prepareHydrationContext(
       registrySourceIndices.push({ bit: 1 << si, token: srcId });
     }
   }
-  const srcMetaCache = new Map<number, string>();
-  const getRegistrySourcesLower = (mask: number): string => {
-    const cached = srcMetaCache.get(mask);
-    if (cached !== undefined) return cached;
-    const parts: string[] = [];
-    for (let i = 0; i < registrySourceIndices.length; i++) {
-      const entry = registrySourceIndices[i];
-      if ((mask & entry.bit) !== 0) {
-        parts.push(entry.token);
-      }
-    }
-    const joined = parts.join(' ');
-    srcMetaCache.set(mask, joined);
-    return joined;
-  };
-
   return {
     tables: {
       platforms,
@@ -289,10 +254,8 @@ export function prepareHydrationContext(
     langNamesLower,
     licNames,
     licNamesLower,
-    subSearchStrings,
-    platformSearchStrings,
-    getDomainMetaLower,
-    getRegistrySourcesLower,
+    topicsVocab,
+    topicsVocabLen: topicsVocab ? topicsVocab.length : 0,
   };
 }
 
@@ -309,10 +272,8 @@ export function hydrateRow(
     langNamesLower,
     licNames,
     licNamesLower,
-    subSearchStrings,
-    platformSearchStrings,
-    getDomainMetaLower,
-    getRegistrySourcesLower,
+    topicsVocab,
+    topicsVocabLen,
   } = ctx;
 
   const fullName = String(row[0] || '');
@@ -329,7 +290,26 @@ export function hydrateRow(
   const domMask = Number(row[10] || 0);
   const subIdxs = Array.isArray(row[11]) ? (row[11] as number[]) : [];
   const srcMask = Number(row[12] || 0);
-  const topics = Array.isArray(row[13]) ? (row[13] as string[]) : [];
+  const rawTopics = row[13];
+  let topics: string[];
+  if (!Array.isArray(rawTopics) || rawTopics.length === 0) {
+    topics = [];
+  } else if (topicsVocab) {
+    topics = [];
+    for (let ti = 0; ti < rawTopics.length; ti++) {
+      const entry = rawTopics[ti];
+      if (typeof entry === 'number') {
+        if (Number.isInteger(entry) && entry >= 0 && entry < topicsVocabLen) {
+          const term = topicsVocab[entry];
+          if (typeof term === 'string') topics.push(term);
+        }
+      } else if (typeof entry === 'string') {
+        topics.push(entry);
+      }
+    }
+  } else {
+    topics = rawTopics as string[];
+  }
   const rawHomepage = String(row[14] || '');
   const homepage = fastHttpUrl(rawHomepage);
   const releaseTag = String(row[15] || '');
@@ -351,37 +331,11 @@ export function hydrateRow(
   const license = licIdx > 0 ? licNames[licIdx] || '' : '';
   const licenseLower = licIdx > 0 ? licNamesLower[licIdx] || '' : '';
 
-  const domMeta = getDomainMetaLower(domMask, primaryDomIdx);
-  const platMeta = platformSearchStrings[platformIdx] || '';
-  const srcMeta = getRegistrySourcesLower(srcMask);
-  let searchMetaLower = domMeta;
-  if (subIdxs.length > 0) {
-    let subMeta = '';
-    for (let k = 0; k < subIdxs.length; k++) {
-      const sStr = subSearchStrings[subIdxs[k]];
-      if (sStr) subMeta = subMeta ? `${subMeta} ${sStr}` : sStr;
-    }
-    if (subMeta) {
-      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${subMeta}` : subMeta;
-    }
-  }
-  if (platMeta) {
-    searchMetaLower = searchMetaLower ? `${searchMetaLower} ${platMeta}` : platMeta;
-  }
-  if (srcMeta) {
-    searchMetaLower = searchMetaLower ? `${searchMetaLower} ${srcMeta}` : srcMeta;
-  }
-  if (langLower) {
-    searchMetaLower = searchMetaLower ? `${searchMetaLower} ${langLower}` : langLower;
-  }
   const fullNameLower = fullName.toLowerCase();
   const descLower = desc.toLowerCase();
   const topicsLower = topics.join(' ').toLowerCase();
   const curatedZh = descZhMap[fullNameLower];
   const curatedZhLower = curatedZh ? curatedZh.toLowerCase() : '';
-  if (curatedZhLower) {
-    searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZhLower}` : curatedZhLower;
-  }
   recordText[idx] = curatedZhLower
     ? `${fullNameLower} ${descLower} ${topicsLower} ${curatedZhLower}`
     : `${fullNameLower} ${descLower} ${topicsLower}`;
@@ -417,7 +371,6 @@ export function hydrateRow(
     srcMask,
     topics,
     topicsLower,
-    searchMetaLower,
     homepage,
     releaseTag,
     starsDelta,
@@ -436,7 +389,13 @@ export function hydrateCatalog(
   raw: RawReposJson,
   descZhMap: Record<string, string> = {},
 ): LoadedCatalog {
-  const ctx = prepareHydrationContext(meta, raw.rows.length, descZhMap);
+  const ctx = prepareHydrationContext(
+    meta,
+    raw.rows.length,
+    descZhMap,
+    Array.isArray(raw.topicsVocab) ? raw.topicsVocab : null,
+  );
+
   const recordText: string[] = new Array(raw.rows.length);
   const repos: RepoRecord[] = new Array(raw.rows.length);
   const repoByNameLower = new Map<string, RepoRecord>();
@@ -478,7 +437,12 @@ export async function hydrateCatalogTimeSliced(
     return hydrateCatalog(meta, raw, descZhMap);
   }
 
-  const ctx = prepareHydrationContext(meta, total, descZhMap);
+  const ctx = prepareHydrationContext(
+    meta,
+    total,
+    descZhMap,
+    Array.isArray(raw.topicsVocab) ? raw.topicsVocab : null,
+  );
   const recordText: string[] = new Array(total);
   const repos: RepoRecord[] = new Array(total);
   const repoByNameLower = new Map<string, RepoRecord>();

@@ -80,7 +80,12 @@ async function runHydration() {
     }
 
     const totalRows = raw.rows.length;
-    const ctx = prepareHydrationContext(meta, totalRows, descZhMap);
+    const ctx = prepareHydrationContext(
+      meta,
+      totalRows,
+      descZhMap,
+      Array.isArray(raw.topicsVocab) ? raw.topicsVocab : null,
+    );
     workerSelf.postMessage({ type: 'meta', totalRows, tables: ctx.tables });
 
     const recordText: string[] = new Array(totalRows);
