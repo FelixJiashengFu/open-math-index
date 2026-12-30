@@ -2,7 +2,27 @@
 
 All notable releases and catalog milestones of **OpenMathIndex** are documented here.
 
-## [Unreleased]
+## [v2.1.0] — 2026-12-29
+
+### Catalog format
+
+`public/data/repos.json` now carries a frequency-sorted `topicsVocab` dictionary and stores each record's `topics` as integer indices into it. On the 2026-12-28 snapshot this shrinks the file by about 11% (32.29 MB to 28.74 MB) while keeping schema v2. Importers that read `topics` straight from `repos.json` must map the indices through `topicsVocab`; the web atlas, CSV/JSON exports, the Stage 1 preview shard and the standalone offline build keep exposing plain topic strings.
+
+### Performance
+- Download, parse and hydrate the full catalog in a chunked Web Worker, with synchronous and time-sliced fallbacks for Node.js and the single-file offline build.
+- Lazy-load the Weekly changelog and the secondary views (Insights, Weekly, Collections, Library, Compare and the tool drawer). The initial entry bundle drops by about 29% raw and 26.5% gzipped.
+- Share a lazy per-sort-order `Int32Array` index cache for broad filter and sort updates, and skip non-ASCII fallback patterns for pure-ASCII repository text.
+- Drop the unused `searchMetaLower` field and its helper caches from catalog hydration.
+- Crawlers now reuse keep-alive HTTP connections with bounded thread pools, run the weekly external crawlers in parallel, and hydrate GitHub records in larger adaptive GraphQL batches with thread-safe rate-limit pacing.
+
+### Accessibility
+- Portal the live announcer to `document.body` and pre-mount the library backup status/alert regions so exports, merges and upload errors are announced reliably.
+- Render CompareView descriptions with the shared `BilingualDescription`, so English fallbacks carry `lang="en"` in Chinese mode.
+- Raise the contrast of interactive discovery controls to meet WCAG non-text contrast.
+
+### Fixed and security
+- Send `OPENALEX_API_KEY` in the `Authorization` header instead of the request URL.
+- Enforce strict full-string regex templates for copyable install commands, blocking CLI argument injection and inline R/Julia code injection.
 
 ### Added
 - Explore field intersections for the current search, inspect shared tools and open an exact two-field query. Sidebar counts reflect the remaining filters and include searchable language, license and source lists.

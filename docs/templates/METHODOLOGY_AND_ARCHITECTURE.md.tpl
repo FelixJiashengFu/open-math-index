@@ -184,10 +184,10 @@ A curated signal is a seed, a JOSS paper, a math-org membership or an arXiv code
 
 ## 7. Columnar bitmask encoding and client-side retrieval (`loadCatalog.ts`, `searchEngine.ts`)
 
-The browser filters all {{total}} entries locally. `public/data/repos.json` packs each record into a **{{fields_n}}-element tuple**. Language (`langIdx`) and license (`licIdx`) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. Measured on the live catalog:
+The browser filters all {{total}} entries locally. `public/data/repos.json` packs each record into a **{{fields_n}}-element tuple**. Language (`langIdx`), license (`licIdx`) and topics (`topics`, indexed into the top-level `topicsVocab` dictionary) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. Measured on the live catalog:
 
 - Columnar `repos.json` is **`{{repos_mb}} MB`**, compared with **`{{keyed_mb}} MB`** as keyed-object JSON. That is a **{{compression}}× compression ratio** (**{{savings_pct}}% smaller**, about `{{repos_gz_mb}} MB` over gzip).
-- Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts)) does the following:
+- Client hydration ([`hydrateCatalog`](../src/data/catalogHydration.ts)) does the following:
   - lower-cases strings once
   - packs each record's own text (name, description, topics, curated Chinese) into chunks of up to 32 records. Records with CJK or other wide characters get chunks of their own, so the rest stays one-byte in V8
   - sanitizes URLs (`safeHttpUrl`)
@@ -237,4 +237,4 @@ Every Monday at `03:00 UTC`, [`.github/workflows/weekly-sync.yml`](../.github/wo
 | Star Lorenz & Gini | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = {{gini}}`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11, #12 |
 | Partition conservation | Platforms = languages = licenses = $`{{total_tex}}`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7, #15 |
 | Canonical dedup | `extract_github_slug` + DOI + normalized URL/homepage | [`normalizers.py`](../scripts/normalizers.py), [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py), #13 |
-| Columnar retrieval | {{fields_n}}-column tuple (`{{compression}}×`), operators + bitmask filter (< 60 ms per query) | [`loadCatalog.ts`](../src/data/loadCatalog.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
+| Columnar retrieval | {{fields_n}}-column tuple (`{{compression}}×`), operators + bitmask filter (< 60 ms per query) | [`catalogHydration.ts`](../src/data/catalogHydration.ts), [`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs), #19 |
