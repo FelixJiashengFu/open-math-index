@@ -2,6 +2,11 @@
 
 All notable releases and catalog milestones of **OpenMathIndex** are documented here.
 
+## [Unreleased]
+
+### Fixed
+- One license spelled two ways (`ecl-2.0` from a registry, `ECL-2.0` from GitHub) now merges under its more common spelling, so it can no longer fail the weekly sync's case-duplicate check.
+
 ## [v2.1.0] — 2026-12-29
 
 ### Catalog format
