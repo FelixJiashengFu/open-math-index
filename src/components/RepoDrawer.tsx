@@ -1,5 +1,5 @@
 import { ToolActions, Share } from './ToolActions';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink, Terminal, X } from 'lucide-react';
 import { modalPortal, useModalDialog } from '../hooks/useModalDialog';
 import { MetricCounter, metricLabel } from './MetricValue';
@@ -45,10 +45,33 @@ export function RepoDrawer({
     closeBtnRef.current?.focus({ preventScroll: true });
   }, [repo?.fullName]);
 
-  const similar = useMemo(
-    () => (repo && !isHydratingFull ? findSimilarRepos(catalog, repo, 6) : []),
-    [catalog, repo, isHydratingFull]
+  const workerClient = catalog.workerClient ?? null;
+  const syncSimilar = useMemo(
+    () => (repo && !isHydratingFull && !workerClient ? findSimilarRepos(catalog, repo, 6) : []),
+    [catalog, repo, isHydratingFull, workerClient]
   );
+  const [workerSimilar, setWorkerSimilar] = useState<RepoRecord[]>([]);
+  const similarSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (!repo || isHydratingFull || !workerClient) {
+      setWorkerSimilar([]);
+      return;
+    }
+    const seq = ++similarSeqRef.current;
+    let active = true;
+    void workerClient.findSimilar(repo.fullNameLower, 6).then(
+      (res) => {
+        if (active && seq === similarSeqRef.current) setWorkerSimilar(res);
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+  }, [workerClient, repo?.fullNameLower, isHydratingFull]);
+
+  const similar = workerClient ? workerSimilar : syncSimilar;
 
   if (!repo) return null;
 

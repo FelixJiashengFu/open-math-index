@@ -1,6 +1,7 @@
 import { indexTrigrams, WORDS_PER_CHUNK } from './trigrams';
 import { metricForPlatform } from './metric';
 import { fastHttpUrl, safeInstallCmd } from './safeUrl';
+import type { CatalogWorkerClient } from './loadCatalog';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -31,6 +32,8 @@ export interface LoadedCatalog {
   /** Where record id's text sits: chunk searchText[textChunk[id]], slot textSlot[id] within it */
   textChunk: Int32Array;
   textSlot: Int32Array;
+  /** Present when the full catalog stays resident inside catalogWorker.ts. */
+  workerClient?: CatalogWorkerClient;
 }
 
 /** Records ids[k] joined by NUL; starts[k] is record k's offset in text. wide: holds chars above U+00FF. */

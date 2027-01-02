@@ -6,6 +6,7 @@ import { ExternalIconLink } from './ExternalIconLink';
 import { metricLabel } from './MetricValue';
 import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { SOURCE_LABELS } from '../i18n/translations';
 import type { RepoRecord } from '../types/catalog';
 import { compareParams } from '../hooks/useUrlFilters';
@@ -24,7 +25,8 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
   const { picked, lang, setPicked } = useSelection();
   const zh = lang === 'zh';
   const [differencesOnly, setDifferencesOnly] = useState(false);
-  const tools = resolveNames(picked, catalog.repoByNameLower);
+  const { map: repoByName, loading: resolving } = useResolvedRepos(catalog, picked);
+  const tools = resolveNames(picked, repoByName);
   const unknown = zh ? '未提供' : 'Unknown';
   const rows: [string, (r: RepoRecord) => string, ((r: RepoRecord, value: string) => ReactNode)?][] = [
     [zh ? '适用场景' : 'Use case', r => useCases.get(r.fullNameLower)?.[lang] ?? ''],
@@ -78,7 +80,7 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
           <button type="button" className="action" onClick={() => onExport(tools, 'json')}>{zh ? '导出对比 JSON' : 'Export JSON'}</button>
         </div>}
       </div>
-      {picked.filter(n => !catalog.repoByNameLower.has(n)).map(n =>
+      {!resolving && picked.filter(n => !repoByName.has(n)).map(n =>
         <p key={n} className="my-3 break-all">{n} · {zh ? '本期未收录' : 'Missing from this snapshot'}
           <button type="button" className="action" onClick={() => setPicked(picked.filter(x => x !== n))}>{zh ? '移除' : 'Remove'}</button>
         </p>)}

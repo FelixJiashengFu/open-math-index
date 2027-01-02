@@ -18,13 +18,14 @@ import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
 import { EmptyView, ErrorView, HydratingListView, LoadingView } from './components/StatusViews';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
+import { formatReposAsJson } from './data/catalogWorker';
 import { triggerDownload } from './data/download';
-import { Facet, createFacetCounts } from './data/facets';
+import { Facet, createFacetCounts, type FacetCounts } from './data/facets';
 import { useCatalog } from './hooks/useCatalog';
+import { useResolvedRepos } from './hooks/useResolvedRepos';
 import { useTheme } from './hooks/useTheme';
 import { DEFAULT_FILTERS, entryParams, searchParams, useUrlFilters } from './hooks/useUrlFilters';
 import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
-import { safeHttpUrl } from './data/safeUrl';
 import { t, toBcp47 } from './i18n/translations';
 import type { FilterState, Lang, RepoRecord, ViewTab } from './types/catalog';
 
@@ -73,10 +74,15 @@ function AppContent() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const focusPending = useRef(false);
-  const inspect = (repo: RepoRecord) => setDetail(repo.fullName);
+  const inspect = (repo: RepoRecord) => {
+    catalog?.workerClient?.seedCachedRepos([repo]);
+    setDetail(repo.fullName);
+  };
   const closeDetails = useCallback(() => setDetail(''), [setDetail]);
   const closeFilters = useCallback(() => setMobileFiltersOpen(false), []);
-  const inspectedRepo = detail ? catalog?.repoByNameLower.get(detail.toLowerCase()) ?? null : null;
+  const detailNames = useMemo(() => (detail ? [detail] : []), [detail]);
+  const { map: detailMap, loading: detailLoading } = useResolvedRepos(catalog, detailNames);
+  const inspectedRepo = detail ? detailMap.get(detail.toLowerCase()) ?? null : null;
 
   const navigate = useCallback((tab: ViewTab) => {
     setActiveTab(tab);
@@ -143,32 +149,110 @@ function AppContent() {
   const deferredQ = useDeferredValue(q);
   const searching = deferredQ !== q;
   const waitingForFull = previewing && !defaultView;
-  const { filteredRepos, counts } = useMemo(() => {
-    if (!catalog || activeTab !== 'catalog' || waitingForFull) return { filteredRepos: [], counts: null };
-    const counts = previewing ? null : createFacetCounts(catalog);
-    const filteredRepos = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q: deferredQ, domain, sub, platform, preset,
-      lang: language, stars, freshness, hideArchived, source, license, sort }, counts ?? undefined);
-    return { filteredRepos, counts };
-  }, [catalog, activeTab, waitingForFull, previewing, deferredQ, domain, sub, platform, preset, language, stars,
-    freshness, hideArchived, source, license, sort]);
+  const workerClient = catalog?.workerClient ?? null;
+  const queryFilters = useMemo<FilterState>(
+    () => ({
+      ...DEFAULT_FILTERS,
+      q: deferredQ,
+      domain,
+      sub,
+      platform,
+      preset,
+      lang: language,
+      stars,
+      freshness,
+      hideArchived,
+      source,
+      license,
+      sort,
+    }),
+    [deferredQ, domain, sub, platform, preset, language, stars, freshness, hideArchived, source, license, sort],
+  );
 
-  const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
+  const syncResult = useMemo(() => {
+    if (!catalog || workerClient || activeTab !== 'catalog' || waitingForFull) {
+      return { filteredRepos: [] as RepoRecord[], counts: null as FacetCounts | null };
+    }
+    const counts = previewing ? null : createFacetCounts(catalog);
+    const filteredRepos = filterAndSortRepos(catalog, queryFilters, counts ?? undefined);
+    return { filteredRepos, counts };
+  }, [catalog, workerClient, activeTab, waitingForFull, previewing, queryFilters]);
+
+  const [workerResult, setWorkerResult] = useState<{
+    totalCount: number;
+    pageSlice: RepoRecord[];
+    topHits: RepoRecord[];
+    counts: FacetCounts | null;
+    ready: boolean;
+  }>({ totalCount: 0, pageSlice: [], topHits: [], counts: null, ready: false });
+  const [workerQuerying, setWorkerQuerying] = useState(false);
+  const querySeqRef = useRef(0);
+  const lastPreviewSliceRef = useRef<RepoRecord[]>([]);
+
+  useEffect(() => {
+    if (!workerClient && previewing && syncResult.filteredRepos.length > 0) {
+      const start = (Math.max(1, filters.page) - 1) * filters.pageSize;
+      lastPreviewSliceRef.current = syncResult.filteredRepos.slice(start, start + filters.pageSize);
+    }
+  }, [workerClient, previewing, syncResult.filteredRepos, filters.page, filters.pageSize]);
+
+  useEffect(() => {
+    if (!workerClient || activeTab !== 'catalog' || waitingForFull) {
+      setWorkerQuerying(false);
+      return;
+    }
+    const seq = ++querySeqRef.current;
+    let active = true;
+    setWorkerQuerying(true);
+    void workerClient.query(queryFilters, filters.page, filters.pageSize, !previewing).then(
+      (res) => {
+        if (!active || seq !== querySeqRef.current) return;
+        setWorkerResult({
+          totalCount: res.totalCount,
+          pageSlice: res.pageSlice,
+          topHits: res.topHits,
+          counts: res.counts,
+          ready: true,
+        });
+        setWorkerQuerying(false);
+      },
+      () => {
+        if (active && seq === querySeqRef.current) setWorkerQuerying(false);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [workerClient, activeTab, waitingForFull, previewing, queryFilters, filters.page, filters.pageSize]);
+
+  const totalMatches = workerClient
+    ? (workerResult.ready ? workerResult.totalCount : (catalog?.meta.total_repos ?? 0))
+    : syncResult.filteredRepos.length;
+  const counts = workerClient ? workerResult.counts : syncResult.counts;
+  const totalPages = Math.max(1, Math.ceil(totalMatches / filters.pageSize));
   const safePage = Math.min(filters.page, totalPages);
 
   useEffect(() => {
-    if (catalog && !previewing && !searching && activeTab === 'catalog' && filters.page > totalPages) {
+    if (catalog && !previewing && !searching && !workerQuerying && activeTab === 'catalog' && filters.page > totalPages) {
       updateFilters({ page: totalPages }, false);
     }
-  }, [catalog, previewing, searching, activeTab, filters.page, totalPages, updateFilters]);
+  }, [catalog, previewing, searching, workerQuerying, activeTab, filters.page, totalPages, updateFilters]);
 
   const pageSlice = useMemo(() => {
+    if (workerClient) {
+      return workerResult.ready ? workerResult.pageSlice : lastPreviewSliceRef.current;
+    }
     const start = (safePage - 1) * filters.pageSize;
-    return filteredRepos.slice(start, start + filters.pageSize);
-  }, [filteredRepos, safePage, filters.pageSize]);
+    return syncResult.filteredRepos.slice(start, start + filters.pageSize);
+  }, [workerClient, workerResult.ready, workerResult.pageSlice, syncResult.filteredRepos, safePage, filters.pageSize]);
+
+  const suggestionHits = workerClient ? workerResult.topHits : pageSlice;
+
+  const [exportRunning, setExportRunning] = useState(false);
 
   const handleExport = (repos: RepoRecord[], format: 'csv' | 'json', kind = 'selected') => {
     if (!catalog || previewing || searching || !repos.length) return;
-    const total = kind === 'filtered' ? filteredRepos.length : repos.length;
+    const total = kind === 'filtered' ? totalMatches : repos.length;
     const fields = { format: format.toUpperCase(), count: repos.length, total, limit: EXPORT_LIMIT };
     const report = () => announce(t(lang, total > repos.length ? 'exportCompletedCapped' : 'exportCompleted', fields));
     const filename = 'openmathindex-' + kind;
@@ -177,28 +261,38 @@ function AppContent() {
       report();
       return;
     }
-    const payload = repos.map((r) => ({
-      full_name: r.fullName,
-      platform: r.platformId,
-      url: safeHttpUrl(r.url),
-      metric: r.metric,
-      stars: r.metric === 'stars' ? r.stars : null,
-      citations: r.metric === 'citations' ? r.stars : null,
-      likes: r.metric === 'likes' ? r.stars : null,
-      forks: r.forks,
-      language: r.language,
-      license: r.license,
-      release_tag: r.releaseTag,
-      install_cmd: r.installCmd,
-      pushed_days_ago: r.pushedDays,
-      description: r.desc,
-      description_zh: catalog.descZhMap[r.fullNameLower] || '',
-      primary_domain: catalog.domainIdByIdx[r.primaryDomIdx],
-      sources: catalog.meta.sources.filter((_, i) => (r.srcMask & (1 << i)) !== 0),
-      topics: r.topics,
-    }));
-    triggerDownload(JSON.stringify(payload, null, 2), filename + '.json', 'application/json');
+    triggerDownload(formatReposAsJson(catalog, repos), filename + '.json', 'application/json');
     report();
+  };
+
+  const runFilteredExport = (format: 'csv' | 'json') => {
+    if (!catalog || previewing || searching) return;
+    if (!workerClient) {
+      if (syncResult.filteredRepos.length) {
+        handleExport(syncResult.filteredRepos.slice(0, EXPORT_LIMIT), format, 'filtered');
+      } else {
+        announce(t(lang, 'emptyTitle'));
+      }
+      return;
+    }
+    setExportRunning(true);
+    void workerClient.exportMatches(queryFilters, EXPORT_LIMIT, format).then(
+      (res) => {
+        setExportRunning(false);
+        if (!res.count) {
+          announce(t(lang, 'emptyTitle'));
+          return;
+        }
+        const filename = 'openmathindex-filtered';
+        const mime = format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json';
+        triggerDownload(res.content, `${filename}.${format}`, mime);
+        const fields = { format: format.toUpperCase(), count: res.count, total: res.totalCount, limit: EXPORT_LIMIT };
+        announce(t(lang, res.totalCount > res.count ? 'exportCompletedCapped' : 'exportCompleted', fields));
+      },
+      () => {
+        setExportRunning(false);
+      },
+    );
   };
 
   // Queue only the exact selection requested while the full snapshot is downloading.
@@ -207,7 +301,7 @@ function AppContent() {
       setPendingExport({ format, filters });
       announce(zh ? '完整目录载入后将自动导出。' : 'Export queued until the full catalog loads.');
     } else {
-      handleExport(filteredRepos.slice(0, EXPORT_LIMIT), format, 'filtered');
+      runFilteredExport(format);
     }
   };
 
@@ -216,20 +310,41 @@ function AppContent() {
     if (pendingExport.filters !== filters || activeTab !== 'catalog' || error) {
       setPendingExport(null);
     } else if (catalog && !previewing && !searching) {
+      const format = pendingExport.format;
       setPendingExport(null);
-      if (filteredRepos.length) handleExport(filteredRepos.slice(0, EXPORT_LIMIT), pendingExport.format, 'filtered');
-      else announce(t(lang, 'emptyTitle'));
+      runFilteredExport(format);
     }
-  }, [pendingExport, filters, activeTab, error, catalog, previewing, searching, filteredRepos]);
+  }, [pendingExport, filters, activeTab, error, catalog, previewing, searching, syncResult.filteredRepos]);
 
   const handleJumpToRepo = (fullName: string) => {
-    const found = catalog?.repoByNameLower.get(fullName.toLowerCase());
-    if (found) {
-      inspect(found);
-    } else {
-      setActiveTab('catalog');
-      updateFilters({ q: fullName });
+    const lower = fullName.toLowerCase();
+    if (!workerClient) {
+      const found = catalog?.repoByNameLower.get(lower);
+      if (found) {
+        inspect(found);
+      } else {
+        setActiveTab('catalog');
+        updateFilters({ q: fullName });
+      }
+      return;
     }
+    const cached = workerClient.getCachedRepo(lower);
+    if (cached) {
+      inspect(cached);
+      return;
+    }
+    void workerClient.lookupByNames([lower]).then(
+      (res) => {
+        const found = res[lower];
+        if (found) {
+          inspect(found);
+        } else {
+          setActiveTab('catalog');
+          updateFilters({ q: fullName });
+        }
+      },
+      () => {},
+    );
   };
 
   const showResults = () => requestAnimationFrame(() => {
@@ -295,13 +410,13 @@ function AppContent() {
             {library.temporary && <p className="notice" role="status">
               {zh ? '浏览器存储不可用，收藏和笔记只能在本页临时保留。' : 'Browser storage unavailable. Changes last only until this page closes.'}
             </p>}
-            {!previewing && detail && !inspectedRepo && <div className="notice" role="status">
+            {!previewing && detail && !detailLoading && !inspectedRepo && <div className="notice" role="status">
               {zh ? '该工具未在本期索引中找到。' : 'Tool missing from the current snapshot.'}
               <button type="button" className="action" onClick={closeDetails}>{t(lang, 'close')}</button>
             </div>}
             {activeTab === 'catalog' && <>
               <Hero lang={lang} meta={catalog.meta} platforms={catalog.platforms}
-                hits={searching || previewing ? [] : pageSlice} onInspect={inspect}
+                hits={searching || previewing ? [] : suggestionHits} onInspect={inspect}
                 query={filters.q} resetVersion={resetVersion} inputRef={inputRef} onQueryChange={q => updateFilters({ q })}
                 onRun={q => runSearch({ ...DEFAULT_FILTERS, q })} onSubmit={showResults}
                 onOpenSet={id => { setCollection(id); navigate('collections'); }} />
@@ -318,11 +433,12 @@ function AppContent() {
                 <DomainAtlas
                   domains={catalog.meta.domains}
                   counts={searching ? null : counts}
-                  totalMatches={filteredRepos.length}
+                  totalMatches={totalMatches}
                   selectedDomain={filters.domain}
                   selectedSub={filters.sub}
-                  explorer={<FieldExplorer domains={catalog.meta.domains} lang={lang} repos={filteredRepos}
-                    filters={filters} busy={previewing || searching}
+                  explorer={<FieldExplorer domains={catalog.meta.domains} lang={lang} catalog={catalog}
+                    repos={syncResult.filteredRepos} totalMatches={totalMatches}
+                    filters={queryFilters} busy={previewing || searching || workerQuerying}
                     onApply={q => runSearch({ ...filters, q })} />}
                   lang={lang}
                   onSelectDomain={(domId) => updateFilters({ domain: domId, sub: '' })}
@@ -334,7 +450,7 @@ function AppContent() {
                 >
                   <FilterSidebar
                     counts={searching ? null : counts}
-                    totalMatches={filteredRepos.length}
+                    totalMatches={totalMatches}
                     meta={catalog.meta}
                     platforms={catalog.platforms}
                     filters={filters}
@@ -352,10 +468,10 @@ function AppContent() {
                       <SearchActions filters={filters} />
                     </div>
                     <RepoListToolbar
-                      busy={searching}
+                      busy={searching || workerQuerying}
                       isHydratingCount={previewing}
-                      exportPending={!!pendingExport}
-                      totalMatches={filteredRepos.length}
+                      exportPending={!!pendingExport || exportRunning}
+                      totalMatches={totalMatches}
                       hiddenArchived={searching ? 0 : counts?.extra[Facet.archived] ?? 0}
                       exportLimit={EXPORT_LIMIT}
                       filters={filters}
@@ -373,7 +489,7 @@ function AppContent() {
                     {previewing && defaultView && (
                       <p role="status" className="notice mb-3">{zh ? '首屏预览 · 正在加载完整目录…' : 'Preview · Loading the full catalog…'}</p>
                     )}
-                    {waitingForFull ? <HydratingListView lang={lang} /> : pageSlice.length === 0 ? (
+                    {waitingForFull || (Boolean(workerClient) && !workerResult.ready && pageSlice.length === 0) ? <HydratingListView lang={lang} /> : pageSlice.length === 0 ? (
                       <EmptyView lang={lang} counts={searching ? null : counts} onUpdate={updateFilters} onReset={reset} />
                     ) : filters.viewMode === 'list' ? (
                       <div className="space-y-3">
@@ -412,7 +528,7 @@ function AppContent() {
                     {!previewing && <Pagination
                       page={safePage}
                       pageSize={filters.pageSize}
-                      totalItems={filteredRepos.length}
+                      totalItems={totalMatches}
                       lang={lang}
                       onPageChange={(page) => {
                         updateFilters({ page }, false);
