@@ -6,17 +6,31 @@ import { hydrateCatalog, type LoadedCatalog } from '../data/loadCatalog';
 import { getCatalogAnalytics, InsightsView } from '../components/InsightsView';
 import type { CatalogMeta } from '../types/catalog';
 
-const { filterAndSortSpy } = vi.hoisted(() => ({
-  filterAndSortSpy: vi.fn(),
+import { createFacetCounts } from '../data/facets';
+import { filterAndSortRepos } from '../data/searchEngine';
+import { DEFAULT_FILTERS } from '../hooks/useUrlFilters';
+
+const { filterReposSpy, sortFilteredReposSpy, computeFacetCountsSpy } = vi.hoisted(() => ({
+  filterReposSpy: vi.fn(),
+  sortFilteredReposSpy: vi.fn(),
+  computeFacetCountsSpy: vi.fn(),
 }));
 
 vi.mock('../data/searchEngine', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../data/searchEngine')>();
   return {
     ...actual,
-    filterAndSortRepos: (...args: Parameters<typeof actual.filterAndSortRepos>) => {
-      filterAndSortSpy(...args);
-      return actual.filterAndSortRepos(...args);
+    filterRepos: (...args: Parameters<typeof actual.filterRepos>) => {
+      filterReposSpy(...args);
+      return actual.filterRepos(...args);
+    },
+    sortFilteredRepos: (...args: Parameters<typeof actual.sortFilteredRepos>) => {
+      sortFilteredReposSpy(...args);
+      return actual.sortFilteredRepos(...args);
+    },
+    computeFacetCounts: (...args: Parameters<typeof actual.computeFacetCounts>) => {
+      computeFacetCountsSpy(...args);
+      return actual.computeFacetCounts(...args);
     },
   };
 });
@@ -115,7 +129,9 @@ describe('Catalog UI performance optimizations', () => {
   beforeEach(() => {
     (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
     mockCatalog = buildTestCatalog(70);
-    filterAndSortSpy.mockClear();
+    filterReposSpy.mockClear();
+    sortFilteredReposSpy.mockClear();
+    computeFacetCountsSpy.mockClear();
     window.history.replaceState(null, '', '/?ui=en');
     Element.prototype.scrollIntoView = vi.fn();
     window.scrollTo = vi.fn();
@@ -146,13 +162,17 @@ describe('Catalog UI performance optimizations', () => {
     vi.restoreAllMocks();
   });
 
-  it('does not rerun filterAndSortRepos when page, pageSize, or viewMode changes', () => {
+  it('does not rerun filtering or facet counting when page, pageSize, viewMode, or sort changes', () => {
     act(() => {
       root.render(<App />);
     });
 
-    const initialCalls = filterAndSortSpy.mock.calls.length;
-    expect(initialCalls).toBe(1);
+    const initialFilterCalls = filterReposSpy.mock.calls.length;
+    const initialSortCalls = sortFilteredReposSpy.mock.calls.length;
+    const initialCountCalls = computeFacetCountsSpy.mock.calls.length;
+    expect(initialFilterCalls).toBe(1);
+    expect(initialSortCalls).toBe(1);
+    expect(initialCountCalls).toBe(1);
 
     // 1. Change page (click Next page button)
     const nextBtn = container.querySelector('button[aria-label="Next"]') as HTMLButtonElement | null;
@@ -160,7 +180,9 @@ describe('Catalog UI performance optimizations', () => {
     act(() => {
       nextBtn!.click();
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(initialCalls);
+    expect(filterReposSpy).toHaveBeenCalledTimes(initialFilterCalls);
+    expect(sortFilteredReposSpy).toHaveBeenCalledTimes(initialSortCalls);
+    expect(computeFacetCountsSpy).toHaveBeenCalledTimes(initialCountCalls);
 
     // 2. Change pageSize (click 60 per page)
     const pageSize60Btn = container.querySelector('button[aria-label="Per page 60"]') as HTMLButtonElement | null;
@@ -168,7 +190,9 @@ describe('Catalog UI performance optimizations', () => {
     act(() => {
       pageSize60Btn!.click();
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(initialCalls);
+    expect(filterReposSpy).toHaveBeenCalledTimes(initialFilterCalls);
+    expect(sortFilteredReposSpy).toHaveBeenCalledTimes(initialSortCalls);
+    expect(computeFacetCountsSpy).toHaveBeenCalledTimes(initialCountCalls);
 
     // 3. Change viewMode (switch to Grid view)
     const gridBtn = container.querySelector('[aria-label="Grid view"]') as HTMLElement | null;
@@ -176,16 +200,23 @@ describe('Catalog UI performance optimizations', () => {
     act(() => {
       gridBtn!.click();
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(initialCalls);
+    expect(filterReposSpy).toHaveBeenCalledTimes(initialFilterCalls);
+    expect(sortFilteredReposSpy).toHaveBeenCalledTimes(initialSortCalls);
+    expect(computeFacetCountsSpy).toHaveBeenCalledTimes(initialCountCalls);
 
-    // Sanity check: changing a sort/facet field DOES rerun filterAndSortRepos
+    // 4. Changing sort reruns ONLY sortFilteredRepos (skipping filtering and facet counting) and updates rendered order
+    const namesBefore = Array.from(container.querySelectorAll('main article h3')).map((el) => el.textContent);
     const sortSelect = container.querySelector('select[aria-label="Sort"]') as HTMLSelectElement | null;
     expect(sortSelect).not.toBeNull();
     act(() => {
-      sortSelect!.value = 'stars';
+      sortSelect!.value = 'name';
       sortSelect!.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(initialCalls + 1);
+    expect(filterReposSpy).toHaveBeenCalledTimes(initialFilterCalls);
+    expect(computeFacetCountsSpy).toHaveBeenCalledTimes(initialCountCalls);
+    expect(sortFilteredReposSpy).toHaveBeenCalledTimes(initialSortCalls + 1);
+    const namesAfter = Array.from(container.querySelectorAll('main article h3')).map((el) => el.textContent);
+    expect(namesAfter).not.toEqual(namesBefore);
   });
 
   it('debounces rapid typing in Hero search while keeping input immediate and respecting external resets', async () => {
@@ -196,7 +227,7 @@ describe('Catalog UI performance optimizations', () => {
       root.render(<App />);
     });
 
-    const initialFilterCalls = filterAndSortSpy.mock.calls.length;
+    const initialFilterCalls = filterReposSpy.mock.calls.length;
     replaceStateSpy.mockClear();
 
     const searchInput = container.querySelector('input[inputmode="search"]') as HTMLInputElement | null;
@@ -213,8 +244,8 @@ describe('Catalog UI performance optimizations', () => {
       expect(searchInput!.value).toBe(text);
     }
 
-    // Before debounce settles, neither filterAndSortRepos nor replaceState has fired for the typing burst
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(initialFilterCalls);
+    // Before debounce settles, neither filterRepos nor replaceState has fired for the typing burst
+    expect(filterReposSpy).toHaveBeenCalledTimes(initialFilterCalls);
     expect(replaceStateSpy).toHaveBeenCalledTimes(0);
 
     // After debounce delay, filtering and URL update run once (far fewer than 6 keystrokes)
@@ -222,9 +253,9 @@ describe('Catalog UI performance optimizations', () => {
       vi.advanceTimersByTime(200);
       await Promise.resolve();
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(initialFilterCalls + 1);
+    expect(filterReposSpy).toHaveBeenCalledTimes(initialFilterCalls + 1);
     expect(replaceStateSpy).toHaveBeenCalledTimes(1);
-    expect(filterAndSortSpy.mock.calls.at(-1)?.[1].q).toBe('solver');
+    expect(filterReposSpy.mock.calls.at(-1)?.[1].q).toBe('solver');
 
     // Type again and trigger external Reset before debounce fires: pending query must be cancelled
     await act(async () => {
@@ -244,14 +275,14 @@ describe('Catalog UI performance optimizations', () => {
     });
     expect(searchInput!.value).toBe('');
 
-    const callsAfterReset = filterAndSortSpy.mock.calls.length;
+    const callsAfterReset = filterReposSpy.mock.calls.length;
     await act(async () => {
       vi.advanceTimersByTime(300);
       await Promise.resolve();
     });
     // Stale debounced query must never overwrite the reset
     expect(searchInput!.value).toBe('');
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(callsAfterReset);
+    expect(filterReposSpy).toHaveBeenCalledTimes(callsAfterReset);
 
     // Browser Back/Forward (popstate) immediately syncs local input and cancels pending debounce
     await act(async () => {
@@ -265,13 +296,13 @@ describe('Catalog UI performance optimizations', () => {
       await Promise.resolve();
     });
     expect(searchInput!.value).toBe('restored');
-    const callsAfterPop = filterAndSortSpy.mock.calls.length;
+    const callsAfterPop = filterReposSpy.mock.calls.length;
     await act(async () => {
       vi.advanceTimersByTime(300);
       await Promise.resolve();
     });
     expect(searchInput!.value).toBe('restored');
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(callsAfterPop);
+    expect(filterReposSpy).toHaveBeenCalledTimes(callsAfterPop);
 
     // Unmounting while a debounce timer is pending cancels the timer
     await act(async () => {
@@ -279,7 +310,7 @@ describe('Catalog UI performance optimizations', () => {
       vi.advanceTimersByTime(50);
       await Promise.resolve();
     });
-    const callsBeforeUnmount = filterAndSortSpy.mock.calls.length;
+    const callsBeforeUnmount = filterReposSpy.mock.calls.length;
     replaceStateSpy.mockClear();
     act(() => {
       root.unmount();
@@ -287,7 +318,7 @@ describe('Catalog UI performance optimizations', () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(callsBeforeUnmount);
+    expect(filterReposSpy).toHaveBeenCalledTimes(callsBeforeUnmount);
     expect(replaceStateSpy).toHaveBeenCalledTimes(0);
   });
 
@@ -303,7 +334,7 @@ describe('Catalog UI performance optimizations', () => {
       setNativeInputValue(input, '矩');
       vi.advanceTimersByTime(200);
     });
-    expect(filterAndSortSpy).toHaveBeenCalledTimes(1);
+    expect(filterReposSpy).toHaveBeenCalledTimes(1);
     expect(input.getAttribute('aria-expanded')).toBe('false');
     act(() => {
       input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
@@ -430,5 +461,80 @@ describe('Catalog UI performance optimizations', () => {
     // A distinct catalog reference computes its own analytics object
     const otherCatalog = buildTestCatalog(20);
     expect(getCatalogAnalytics(otherCatalog)).not.toBe(firstAnalytics);
+  });
+
+  it('defers disjunctive facet counts under selective single-facet search, cancels stale idle passes, and matches filterAndSortRepos', () => {
+    // >1024 records so selective stars=500+ (51 hits, < 1200/6) defers near-miss facet counting
+    mockCatalog = buildTestCatalog(1200);
+    window.history.replaceState(null, '', '/?ui=en&stars=500%2B&q=solver');
+
+    const idleQueue = new Map<number, IdleRequestCallback>();
+    let nextIdleId = 1;
+    const cancelIdleSpy = vi.fn((id: number) => {
+      idleQueue.delete(id);
+    });
+    const origRic = window.requestIdleCallback;
+    const origCic = window.cancelIdleCallback;
+    window.requestIdleCallback = vi.fn((cb: IdleRequestCallback) => {
+      const id = nextIdleId++;
+      idleQueue.set(id, cb);
+      return id;
+    });
+    window.cancelIdleCallback = cancelIdleSpy;
+
+    try {
+      act(() => {
+        root.render(<App />);
+      });
+
+      // Strict filtering ran synchronously; facet counting is deferred to idle
+      expect(filterReposSpy).toHaveBeenCalledTimes(1);
+      expect(sortFilteredReposSpy).toHaveBeenCalledTimes(1);
+      expect(computeFacetCountsSpy).toHaveBeenCalledTimes(0);
+      expect(idleQueue.size).toBe(1);
+      // Sidebar shows loading placeholder while counts are pending
+      expect(container.querySelector('.facet-caption')?.textContent).toContain('Calculating counts');
+
+      // Update query before idle pass fires -> previous idle pass is cancelled
+      act(() => {
+        window.history.replaceState(null, '', '/?ui=en&stars=500%2B&q=differential');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+      expect(cancelIdleSpy).toHaveBeenCalledTimes(1);
+      expect(computeFacetCountsSpy).toHaveBeenCalledTimes(0);
+      expect(idleQueue.size).toBe(1);
+
+      // Run the surviving idle pass -> exact disjunctive counts populate
+      const pending = Array.from(idleQueue.values());
+      idleQueue.clear();
+      act(() => {
+        for (const cb of pending) cb({ didTimeout: false, timeRemaining: () => 50 });
+      });
+
+      expect(computeFacetCountsSpy).toHaveBeenCalledTimes(1);
+      expect(container.querySelector('.facet-caption')?.textContent).toContain('Counts keep all other filters');
+
+      // Verify committed counts match filterAndSortRepos(catalog, filters, counts)
+      const expectedCounts = createFacetCounts(mockCatalog);
+      const finalFilters = { ...DEFAULT_FILTERS, stars: '500+' as const, q: 'differential' };
+      filterAndSortRepos(mockCatalog, finalFilters, expectedCounts);
+      expect(container.querySelector('.domain-options button')?.textContent).toContain(
+        expectedCounts.domains[0].toLocaleString(),
+      );
+
+      // Changing sort after counts settled does NOT rerun filterRepos or computeFacetCounts
+      const sortSelect = container.querySelector('select[aria-label="Sort"]') as HTMLSelectElement | null;
+      expect(sortSelect).not.toBeNull();
+      act(() => {
+        sortSelect!.value = 'name';
+        sortSelect!.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      expect(filterReposSpy).toHaveBeenCalledTimes(2);
+      expect(computeFacetCountsSpy).toHaveBeenCalledTimes(1);
+      expect(sortFilteredReposSpy).toHaveBeenCalledTimes(3);
+    } finally {
+      window.requestIdleCallback = origRic;
+      window.cancelIdleCallback = origCic;
+    }
   });
 });
