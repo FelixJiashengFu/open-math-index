@@ -3,7 +3,7 @@ import type { FilterState, RepoRecord, SortKey } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
 import { parseSearchQuery } from './searchQuery';
-import { countCandidate, facetMatcher, type FacetCounts } from './facets';
+import { countCandidate, createFacetCounts, facetMatcher, type FacetCounts } from './facets';
 
 export const SYNONYM_GROUPS: string[][] = [
   // Algebra & number theory
@@ -528,6 +528,8 @@ function nameHasTerm(name: string, term: string): boolean {
 
 // Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
 const NARROW_SCAN_RATIO = 6;
+// Only defer near-miss facet counting when near-miss candidates exceed this floor (avoids async flicker on tiny catalogs)
+const DEFER_FACET_THRESHOLD = 1024;
 
 // Search runs synchronously. None of these working buffers escape into the
 // result set or the term cache. Reuse them across keystrokes and snapshots.
@@ -611,42 +613,43 @@ function containsPhrase(r: RepoRecord, value: string, catalog: LoadedCatalog): b
     || !!catalog.descZhMap[r.fullNameLower]?.toLowerCase().includes(value);
 }
 
-export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState, counts?: FacetCounts): RepoRecord[] {
-  const pq = parseSearchQuery(filters.q, catalog, SYNONYM_MAP);
-  const { misses, inField } = facetMatcher(catalog, filters);
-  const list = catalog.repos;
-  const ids = getCandidateBuffer(list.length);
-  // For live counts, keep candidates that could match if exactly one facet
-  // changed. The same text, phrase and operator tests apply to those candidates.
-  if (counts && facetScratch.length < list.length) facetScratch = new Uint16Array(list.length);
-  const failed = counts ? facetScratch : null;
-  let count = 0;
-  nextRecord: for (let i = 0; i < list.length; i++) {
-    const r = list[i];
-    const mask = misses(r);
-    if (mask && (!failed || (mask & (mask - 1)))) continue;
-    if (failed) failed[i] = mask;
-    for (const test of pq.metadata) {
-      if (!test(r)) continue nextRecord;
-    }
-    ids[count++] = r.id;
-  }
-  if (!count) return [];
+type ParsedQuery = ReturnType<typeof parseSearchQuery>;
 
+export interface FilteredRepos {
+  /** Matching record IDs in catalog order (pre-sorted by quality desc). */
+  ids: Int32Array;
+  /** Compiled term groups for quality relevance scoring. */
+  compiled: CompiledTermGroup[];
+  /** Primary query terms (one per term group) for quality relevance scoring. */
+  primaryTerms: string[];
+  /** True when near-miss retention for disjunctive facet counts would defeat NARROW_SCAN_RATIO. */
+  deferFacetCounts: boolean;
+}
+
+const EMPTY_IDS = new Int32Array(0);
+const EMPTY_COMPILED: CompiledTermGroup[] = [];
+const EMPTY_TERMS: string[] = [];
+
+function applyTextFilters(
+  catalog: LoadedCatalog,
+  pq: ParsedQuery,
+  ids: Int32Array,
+  count: number,
+  compiled: CompiledTermGroup[] | null,
+): number {
+  const list = catalog.repos;
   // Tighten candidates after every term; broad groups use joined chunk scans.
   // Selective groups only examine survivors and must not enter the full-hit cache.
-  const compiled: CompiledTermGroup[] = [];
-  const termGroupCount = pq.termGroups.length;
   for (const variants of pq.termGroups) {
     const narrow = count * NARROW_SCAN_RATIO < list.length;
     const group = compileTermGroup(variants, catalog, narrow ? ids.subarray(0, count) : null);
-    compiled.push(group);
+    if (compiled) compiled.push(group);
     let kept = 0;
     for (let i = 0; i < count; i++) {
       const id = ids[i];
       if (group.anyLabel ? groupMatches(group, list[id]) : group.textHit[id] === 1) ids[kept++] = id;
     }
-    if (!kept) return [];
+    if (!kept) return 0;
     count = kept;
   }
 
@@ -656,7 +659,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
       const id = ids[i];
       if (containsPhrase(list[id], value, catalog) !== negated) ids[kept++] = id;
     }
-    if (!kept) return [];
+    if (!kept) return 0;
     count = kept;
   }
 
@@ -677,18 +680,22 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
     }
     count = kept;
   }
-  if (counts && failed) {
-    let matched = 0;
-    for (let i = 0; i < count; i++) {
-      const id = ids[i];
-      const r = list[id];
-      countCandidate(counts, r, failed[id], inField(r));
-      if (!failed[id]) ids[matched++] = id;
-    }
-    count = matched;
-  }
-  if (filters.sort !== 'quality' && count > SORT_CACHE_THRESHOLD) {
-    const order = getSortedOrder(catalog, filters.sort);
+
+  return count;
+}
+
+function sortCandidateIds(
+  catalog: LoadedCatalog,
+  ids: Int32Array,
+  count: number,
+  compiled: CompiledTermGroup[],
+  primaryTerms: string[],
+  sort: SortKey,
+): RepoRecord[] {
+  if (!count) return [];
+  const list = catalog.repos;
+  if (sort !== 'quality' && count > SORT_CACHE_THRESHOLD) {
+    const order = getSortedOrder(catalog, sort);
     const out: RepoRecord[] = new Array(count);
     if (count === list.length) {
       for (let i = 0; i < order.length; i++) out[i] = list[order[i]];
@@ -708,7 +715,8 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
   for (let i = 0; i < count; i++) out[i] = list[ids[i]];
 
   // Sort
-  if (filters.sort === 'quality') {
+  if (sort === 'quality') {
+    const termGroupCount = primaryTerms.length;
     if (termGroupCount === 0) {
       // Already pre-sorted by quality desc
       return out;
@@ -717,7 +725,6 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
     // score = quality + name evidence x quality/100 + own-text bonus. A name that repeats the query
     // is cheap to have: a 2-star "computer-algebra-system" must not outrank SymPy, so a name match
     // counts in proportion to the record's quality instead of ranking ahead of it.
-    const primaryTerms = pq.termGroups.map((g) => g[0]);
     const qJoined = primaryTerms.join(' ');
     const slashQ = `/${qJoined}`;
     // Replacing separators can only affect a match that contains a space
@@ -763,11 +770,148 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState,
     }
     out.sort((a, b) => score[b.id] - score[a.id] || b.stars - a.stars);
   } else {
-    const sort = filters.sort;
     out.sort((a, b) => compareRecords(a, b, sort));
   }
 
   return out;
+}
+
+/** Strict filtering (mask === 0 only) so selective single-facet filters stay below NARROW_SCAN_RATIO. */
+export function filterRepos(catalog: LoadedCatalog, filters: FilterState): FilteredRepos {
+  const pq = parseSearchQuery(filters.q, catalog, SYNONYM_MAP);
+  const { misses } = facetMatcher(catalog, filters);
+  const list = catalog.repos;
+  const ids = getCandidateBuffer(list.length);
+  const hasTextWork = pq.termGroups.length > 0 || pq.phrases.length > 0 || pq.negTerms.length > 0;
+  let count = 0;
+  let nearMissCount = 0;
+  nextRecord: for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    const mask = misses(r);
+    if (mask) {
+      if (hasTextWork && (mask & (mask - 1)) === 0) nearMissCount++;
+      continue;
+    }
+    for (const test of pq.metadata) {
+      if (!test(r)) continue nextRecord;
+    }
+    ids[count++] = r.id;
+  }
+  const nearMissTotal = count + nearMissCount;
+  const deferFacetCounts = hasTextWork
+    && count * NARROW_SCAN_RATIO < list.length
+    && nearMissTotal * NARROW_SCAN_RATIO >= list.length
+    && nearMissTotal > DEFER_FACET_THRESHOLD;
+  if (!count) {
+    return { ids: EMPTY_IDS, compiled: EMPTY_COMPILED, primaryTerms: EMPTY_TERMS, deferFacetCounts };
+  }
+
+  const compiled: CompiledTermGroup[] = [];
+  count = applyTextFilters(catalog, pq, ids, count, compiled);
+  if (!count) {
+    return { ids: EMPTY_IDS, compiled: EMPTY_COMPILED, primaryTerms: EMPTY_TERMS, deferFacetCounts };
+  }
+
+  return {
+    ids: ids.slice(0, count),
+    compiled,
+    primaryTerms: pq.termGroups.map((g) => g[0]),
+    deferFacetCounts,
+  };
+}
+
+/** Sort an already-filtered result set without rerunning filtering or facet counting. */
+export function sortFilteredRepos(catalog: LoadedCatalog, filtered: FilteredRepos, sort: SortKey): RepoRecord[] {
+  return sortCandidateIds(
+    catalog,
+    filtered.ids,
+    filtered.ids.length,
+    filtered.compiled,
+    filtered.primaryTerms,
+    sort,
+  );
+}
+
+/** Compute exact disjunctive facet counts independently of strict filtering and sorting. */
+export function computeFacetCounts(
+  catalog: LoadedCatalog,
+  filters: FilterState,
+  target: FacetCounts = createFacetCounts(catalog),
+): FacetCounts {
+  const pq = parseSearchQuery(filters.q, catalog, SYNONYM_MAP);
+  const { misses, inField } = facetMatcher(catalog, filters);
+  const list = catalog.repos;
+  const ids = getCandidateBuffer(list.length);
+  if (facetScratch.length < list.length) facetScratch = new Uint16Array(list.length);
+  const failed = facetScratch;
+  let count = 0;
+  nextRecord: for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    const mask = misses(r);
+    if (mask && (mask & (mask - 1))) continue;
+    failed[i] = mask;
+    for (const test of pq.metadata) {
+      if (!test(r)) continue nextRecord;
+    }
+    ids[count++] = r.id;
+  }
+  if (!count) return target;
+
+  count = applyTextFilters(catalog, pq, ids, count, null);
+  for (let i = 0; i < count; i++) {
+    const id = ids[i];
+    const r = list[id];
+    countCandidate(target, r, failed[id], inField(r));
+  }
+  return target;
+}
+
+export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState, counts?: FacetCounts): RepoRecord[] {
+  if (!counts) {
+    return sortFilteredRepos(catalog, filterRepos(catalog, filters), filters.sort);
+  }
+  const pq = parseSearchQuery(filters.q, catalog, SYNONYM_MAP);
+  const { misses, inField } = facetMatcher(catalog, filters);
+  const list = catalog.repos;
+  const ids = getCandidateBuffer(list.length);
+  // For live counts, keep candidates that could match if exactly one facet
+  // changed. The same text, phrase and operator tests apply to those candidates.
+  if (facetScratch.length < list.length) facetScratch = new Uint16Array(list.length);
+  const failed = facetScratch;
+  let count = 0;
+  nextRecord: for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    const mask = misses(r);
+    if (mask && (mask & (mask - 1))) continue;
+    failed[i] = mask;
+    for (const test of pq.metadata) {
+      if (!test(r)) continue nextRecord;
+    }
+    ids[count++] = r.id;
+  }
+  if (!count) return [];
+
+  const compiled: CompiledTermGroup[] = [];
+  count = applyTextFilters(catalog, pq, ids, count, compiled);
+  if (!count) return [];
+
+  let matched = 0;
+  for (let i = 0; i < count; i++) {
+    const id = ids[i];
+    const r = list[id];
+    countCandidate(counts, r, failed[id], inField(r));
+    if (!failed[id]) ids[matched++] = id;
+  }
+  if (!matched) return [];
+
+  return sortCandidateIds(
+    catalog,
+    ids,
+    matched,
+    compiled,
+    pq.termGroups.map((g) => g[0]),
+    filters.sort,
+  );
 }
 
 // Build posting lists lazily. Most users never request related tools, and a

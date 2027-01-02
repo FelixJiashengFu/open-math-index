@@ -20,7 +20,7 @@ const bundle = await build({
   format: 'esm',
   write: false,
 });
-const { mightContain, queryTrigrams, fieldOverlap, pairExamples, withFields, searchSuggestions, queryParts, hydrateCatalog, DEFAULT_FILTERS, createFacetCounts, Facet, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
+const { mightContain, queryTrigrams, fieldOverlap, pairExamples, withFields, searchSuggestions, queryParts, hydrateCatalog, DEFAULT_FILTERS, createFacetCounts, Facet, filterRepos, sortFilteredRepos, computeFacetCounts, filterAndSortRepos, findSimilarRepos, highlightTerms, exportReposAsCsv } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const read = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'));
 const search = (catalog, q, patch = {}) => filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q, ...patch });
@@ -162,6 +162,12 @@ function verifyFacets(patch) {
   const start = performance.now();
   const hits = filterAndSortRepos(catalog, f, counts);
   countTimings.push(performance.now() - start);
+  // Composable filterRepos + sortFilteredRepos + computeFacetCounts must match filterAndSortRepos exactly
+  const splitFiltered = filterRepos(catalog, f);
+  const splitHits = sortFilteredRepos(catalog, splitFiltered, f.sort);
+  const splitCounts = computeFacetCounts(catalog, f);
+  assert.deepEqual(splitHits.map(r => r.id), hits.map(r => r.id), 'split sort parity');
+  assert.deepEqual(splitCounts, counts, 'split computeFacetCounts parity');
   const query = extra => filterAndSortRepos(catalog, { ...f, ...extra });
   assert.deepEqual(hits.map(r => r.id), query({}).map(r => r.id));
   const allFor = (key, reset = { [key]: DEFAULT_FILTERS[key] }) => {
@@ -201,6 +207,25 @@ verifyFacets({ q: 'has:license -"linear algebra"', domain: catalog.meta.domains[
 verifyFacets({ q: 'topic:linear-algebra', lang: 'nonexistent-language', sort: 'name' });
 verifyFacets({ q: 'lang:python', hideArchived: false, preset: 'active90', sort: 'pushed' });
 console.log('Faceted searches, ms:', countTimings.map(dt => dt.toFixed(2)).join(', '));
+
+// Selective single-facet filters must stay below NARROW_SCAN_RATIO in strict filterRepos
+// (deferFacetCounts === true) and avoid near-miss retention on the synchronous search path.
+for (const patch of [
+  { stars: '500+' },
+  { lang: 'Rust' },
+  { preset: 'joss' },
+  { freshness: '30d' },
+  { domain: 'logic-formal' },
+]) {
+  const f = { ...DEFAULT_FILTERS, ...patch, q: 'matrix' };
+  const strict = filterRepos(catalog, f);
+  assert.equal(strict.deferFacetCounts, true, 'expected deferFacetCounts for ' + JSON.stringify(patch));
+  assert.ok(strict.ids.length * 6 < catalog.repos.length, 'expected narrow result count for ' + JSON.stringify(patch));
+  const combinedCounts = createFacetCounts(catalog);
+  const expectedHits = filterAndSortRepos(catalog, f, combinedCounts);
+  assert.deepEqual(sortFilteredRepos(catalog, strict, f.sort).map(r => r.id), expectedHits.map(r => r.id));
+  assert.deepEqual(computeFacetCounts(catalog, f), combinedCounts);
+}
 for (const metric of metrics) {
   const records = active.filter(r => r.metric === metric);
   compare(metric + ':>=0', records);

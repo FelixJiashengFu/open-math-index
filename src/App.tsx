@@ -17,9 +17,10 @@ import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
 import { EmptyView, ErrorView, HydratingListView, LoadingView } from './components/StatusViews';
-import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
+import { computeFacetCounts, exportReposAsCsv, filterRepos, sortFilteredRepos } from './data/searchEngine';
 import { triggerDownload } from './data/download';
-import { Facet, createFacetCounts } from './data/facets';
+import { Facet, type FacetCounts } from './data/facets';
+import type { LoadedCatalog } from './data/loadCatalog';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
 import { DEFAULT_FILTERS, entryParams, searchParams, useUrlFilters } from './hooks/useUrlFilters';
@@ -143,14 +144,73 @@ function AppContent() {
   const deferredQ = useDeferredValue(q);
   const searching = deferredQ !== q;
   const waitingForFull = previewing && !defaultView;
-  const { filteredRepos, counts } = useMemo(() => {
-    if (!catalog || activeTab !== 'catalog' || waitingForFull) return { filteredRepos: [], counts: null };
-    const counts = previewing ? null : createFacetCounts(catalog);
-    const filteredRepos = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q: deferredQ, domain, sub, platform, preset,
-      lang: language, stars, freshness, hideArchived, source, license, sort }, counts ?? undefined);
-    return { filteredRepos, counts };
-  }, [catalog, activeTab, waitingForFull, previewing, deferredQ, domain, sub, platform, preset, language, stars,
-    freshness, hideArchived, source, license, sort]);
+  const filterCriteria = useMemo(() => ({
+    ...DEFAULT_FILTERS,
+    q: deferredQ,
+    domain,
+    sub,
+    platform,
+    preset,
+    lang: language,
+    stars,
+    freshness,
+    hideArchived,
+    source,
+    license,
+  }), [deferredQ, domain, sub, platform, preset, language, stars, freshness, hideArchived, source, license]);
+
+  const filteredResult = useMemo(() => {
+    if (!catalog || activeTab !== 'catalog' || waitingForFull) return null;
+    return filterRepos(catalog, filterCriteria);
+  }, [catalog, activeTab, waitingForFull, filterCriteria]);
+
+  const filteredRepos = useMemo(() => {
+    if (!catalog || !filteredResult) return [];
+    return sortFilteredRepos(catalog, filteredResult, sort);
+  }, [catalog, filteredResult, sort]);
+
+  const shouldComputeCounts = !!catalog && !previewing && activeTab === 'catalog' && !waitingForFull && !!filteredResult;
+  const deferCounts = shouldComputeCounts && filteredResult.deferFacetCounts;
+
+  const syncCounts = useMemo(() => {
+    if (!shouldComputeCounts || deferCounts) return null;
+    return computeFacetCounts(catalog, filterCriteria);
+  }, [shouldComputeCounts, deferCounts, catalog, filterCriteria]);
+
+  const [asyncCounts, setAsyncCounts] = useState<{
+    catalog: LoadedCatalog;
+    filters: FilterState;
+    counts: FacetCounts;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!shouldComputeCounts || !deferCounts) return;
+    let cancelled = false;
+    const run = () => {
+      if (cancelled) return;
+      const next = computeFacetCounts(catalog, filterCriteria);
+      if (!cancelled) {
+        setAsyncCounts({ catalog, filters: filterCriteria, counts: next });
+      }
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(run, { timeout: 200 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback?.(handle);
+      };
+    }
+    const timer = window.setTimeout(run, 0);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [shouldComputeCounts, deferCounts, catalog, filterCriteria]);
+
+  const counts = syncCounts
+    ?? (asyncCounts && asyncCounts.catalog === catalog && asyncCounts.filters === filterCriteria
+      ? asyncCounts.counts
+      : null);
 
   const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
   const safePage = Math.min(filters.page, totalPages);
