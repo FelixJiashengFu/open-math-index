@@ -3,6 +3,7 @@ import { LibraryBackup } from './LibraryBackup';
 import { Trash2, Search } from 'lucide-react';
 import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import type { FilterState, RepoRecord } from '../types/catalog';
 import { readRoute } from '../hooks/useUrlFilters';
 import { ToolActions, useSelection } from './ToolActions';
@@ -23,13 +24,14 @@ export function LibraryView({ catalog, onInspect, onRun, onExport, onBrowse }: P
   const [editing, setEditing] = useState('');
   const [limit, setLimit] = useState(30);
   const [searchLimit, setSearchLimit] = useState(10);
+  const { map: repoByName } = useResolvedRepos(catalog, names);
   const term = filter.trim().toLowerCase();
   const filtered = !term ? names : names.filter(name => {
-    const repo = catalog.repoByNameLower.get(name);
+    const repo = repoByName.get(name);
     return editing === name || name.includes(term) || (Object.hasOwn(notes, name) && notes[name].toLowerCase().includes(term)) ||
       repo?.langLower.includes(term) || repo?.licenseLower.includes(term);
   });
-  const tools = resolveNames(filtered, catalog.repoByNameLower);
+  const tools = resolveNames(filtered, repoByName);
   return (
     <>
       <div className="view-heading">
@@ -80,7 +82,7 @@ export function LibraryView({ catalog, onInspect, onRun, onExport, onBrowse }: P
           {zh ? '没有匹配的收藏。' : 'No saved tools match.'}
         </p>}
         {filtered.slice(0, limit).map(name => {
-          const repo = catalog.repoByNameLower.get(name);
+          const repo = repoByName.get(name);
           return (
             <article key={name} className="selection-row">
               <div className="grow min-w-0">

@@ -1,6 +1,8 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Grid3X3, X } from 'lucide-react';
 import { fieldOverlap, pairExamples, withFields } from '../data/fieldOverlap';
+import type { FieldOverlapData } from '../data/catalogWorker';
+import type { LoadedCatalog } from '../data/loadCatalog';
 import { modalPortal, useModalDialog } from '../hooks/useModalDialog';
 import type { DomainMeta, FilterState, Lang, RepoRecord } from '../types/catalog';
 import { FieldMatrix } from './FieldMatrix';
@@ -8,7 +10,9 @@ import { FieldMatrix } from './FieldMatrix';
 interface Props {
   domains: DomainMeta[];
   lang: Lang;
+  catalog: LoadedCatalog;
   repos: RepoRecord[];
+  totalMatches: number;
   filters: FilterState;
   busy: boolean;
   onApply: (q: string) => void;
@@ -37,24 +41,80 @@ export function FieldExplorer(props: Props) {
   </>;
 }
 
-function ExplorerBody({ domains, repos, filters, lang, onApply }: Props) {
+function ExplorerBody({ domains, catalog, repos, totalMatches, filters, lang, onApply }: Props) {
   const zh = lang === 'zh';
-  const data = useMemo(() => fieldOverlap(repos, domains.length), [repos, domains.length]);
-  const { counts, strongest, multi } = data;
-  const [pair, select] = useState<[number, number]>(strongest);
+  const workerClient = catalog.workerClient ?? null;
+  const syncData = useMemo(
+    () => (workerClient ? null : fieldOverlap(repos, domains.length)),
+    [workerClient, repos, domains.length],
+  );
+  const [workerOverlap, setWorkerOverlap] = useState<{ data: FieldOverlapData; totalCount: number } | null>(null);
+  const overlapSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (!workerClient) {
+      setWorkerOverlap(null);
+      return;
+    }
+    const seq = ++overlapSeqRef.current;
+    let active = true;
+    void workerClient.overlap(filters).then(
+      (res) => {
+        if (!active || seq !== overlapSeqRef.current) return;
+        setWorkerOverlap(res);
+        select(res.data.strongest);
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+  }, [workerClient, filters]);
+
+  const data = syncData ?? workerOverlap?.data ?? null;
+  const matchCount = workerClient ? (workerOverlap?.totalCount ?? totalMatches) : repos.length;
+  const [pair, select] = useState<[number, number]>(() => data?.strongest ?? [0, 1]);
   const [a, b] = pair;
+
+  const syncExamples = useMemo(
+    () => (workerClient ? null : pairExamples(repos, a, b)),
+    [workerClient, repos, a, b],
+  );
+  const [workerExamples, setWorkerExamples] = useState<RepoRecord[]>([]);
+  const examplesSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (!workerClient || !data) return;
+    const seq = ++examplesSeqRef.current;
+    let active = true;
+    void workerClient.pairExamples(filters, a, b).then(
+      (res) => {
+        if (active && seq === examplesSeqRef.current) setWorkerExamples(res);
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+  }, [workerClient, data, filters, a, b]);
+
+  if (!data) {
+    return <p className="section-copy" role="status">{zh ? '正在计算交叉领域分布…' : 'Computing field overlaps…'}</p>;
+  }
+
+  const { counts, strongest: _strongest, multi } = data;
   const shared = counts[a][b];
   const union = counts[a][a] + counts[b][b] - shared;
   const percent = union ? (100 * shared / union).toFixed(1) + '%' : '–';
-  const examples = useMemo(() => pairExamples(repos, a, b), [repos, a, b]);
+  const examples = syncExamples ?? workerExamples;
   const name = (i: number) => zh ? domains[i].name_zh : domains[i].name_en;
   const choices = domains.map((_, i) => i).filter(i => i !== a).sort((i, j) => counts[a][j] - counts[a][i]);
   if (!multi) return <p className="section-copy">{zh ? '当前结果没有同时属于两个领域的工具。请放宽筛选后重试。'
     : 'No tools in this result set span two fields. Try removing a filter.'}</p>;
   return <>
     <p className="overlap-intro">
-      {zh ? <>当前 <b>{repos.length.toLocaleString()}</b> 项结果中，<b>{multi.toLocaleString()}</b> 项涉及多个领域。选择两个领域查看交集。</>
-        : <>Of <b>{repos.length.toLocaleString()}</b> matches, <b>{multi.toLocaleString()}</b> span multiple fields. Pick two to explore their intersection.</>}
+      {zh ? <>当前 <b>{matchCount.toLocaleString()}</b> 项结果中，<b>{multi.toLocaleString()}</b> 项涉及多个领域。选择两个领域查看交集。</>
+        : <>Of <b>{matchCount.toLocaleString()}</b> matches, <b>{multi.toLocaleString()}</b> span multiple fields. Pick two to explore their intersection.</>}
     </p>
     <div className="overlap-layout">
       <FieldMatrix data={data} domains={domains} pair={pair} lang={lang} select={select} />

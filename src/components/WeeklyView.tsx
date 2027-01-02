@@ -1,12 +1,13 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { ExternalIconLink } from './ExternalIconLink';
 import { BilingualDescription } from './BilingualDescription';
 import { MetricCounter, metricForPlatform, weeklyDeltaLabel } from './MetricValue';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
-import type { DigestEntry, Lang, WeeklyChangelog } from '../types/catalog';
+import type { DigestEntry, Lang, RepoRecord, WeeklyChangelog } from '../types/catalog';
 
 interface WeeklyViewProps {
   changelog: WeeklyChangelog | null;
@@ -22,6 +23,7 @@ function DigestColumn({
   icon,
   items,
   catalog,
+  repoByName,
   lang,
   bilingualDesc,
   emptyText,
@@ -31,12 +33,12 @@ function DigestColumn({
   icon: ReactNode;
   items: DigestEntry[];
   catalog: LoadedCatalog;
+  repoByName: Map<string, RepoRecord>;
   lang: Lang;
   bilingualDesc: boolean;
   emptyText: string;
   onJump: (name: string) => void;
 }) {
-  const repoByName = catalog.repoByNameLower;
   return (
     <div
       className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
@@ -133,6 +135,17 @@ function DigestColumn({
 }
 
 export function WeeklyView({ changelog, loading = false, catalog, lang, bilingualDesc, onJumpToRepo }: WeeklyViewProps) {
+  const digestNames = useMemo(() => {
+    if (!changelog) return [];
+    return [
+      ...changelog.rising_repos.slice(0, 25),
+      ...changelog.recent_releases.slice(0, 25),
+      ...changelog.niche_highlights.slice(0, 25),
+      ...changelog.new_repos.slice(0, 25),
+    ].map((item) => item.full_name);
+  }, [changelog]);
+  const { map: repoByName } = useResolvedRepos(catalog, digestNames);
+
   if (!changelog) {
     return (
       <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -158,6 +171,7 @@ export function WeeklyView({ changelog, loading = false, catalog, lang, bilingua
           icon={<TrendingUp className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-teal)' }} aria-hidden="true" />}
           items={changelog.rising_repos}
           catalog={catalog}
+          repoByName={repoByName}
           lang={lang}
           bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
@@ -168,6 +182,7 @@ export function WeeklyView({ changelog, loading = false, catalog, lang, bilingua
           icon={<Tag className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />}
           items={changelog.recent_releases}
           catalog={catalog}
+          repoByName={repoByName}
           lang={lang}
           bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
@@ -178,6 +193,7 @@ export function WeeklyView({ changelog, loading = false, catalog, lang, bilingua
           icon={<Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />}
           items={changelog.niche_highlights}
           catalog={catalog}
+          repoByName={repoByName}
           lang={lang}
           bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}
@@ -188,6 +204,7 @@ export function WeeklyView({ changelog, loading = false, catalog, lang, bilingua
           icon={<Star className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />}
           items={changelog.new_repos}
           catalog={catalog}
+          repoByName={repoByName}
           lang={lang}
           bilingualDesc={bilingualDesc}
           emptyText={t(lang, 'noItemsThisWeek')}

@@ -1,11 +1,11 @@
-import { useId, useMemo } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AccessibleChartData,
   buildHistogramTableData,
   formatChartPercent,
   sampleLorenzDeciles,
 } from './AccessibleChartData';
-import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
+import { isValidInsightsAnalytics, resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { InsightsAnalytics, Lang } from '../types/catalog';
@@ -35,7 +35,8 @@ export function InsightsView({
   onFilterSource,
   onFilterLicense,
 }: InsightsViewProps) {
-  const { meta, platforms, repos } = catalog;
+  const { meta, platforms, repos, workerClient } = catalog;
+  const totalRepos = repos.length || meta.total_repos;
   const activePlatforms = [...platforms].filter((p) => p.count > 0).sort((a, b) => b.count - a.count);
   const maxPlat = Math.max(1, ...activePlatforms.map((p) => p.count));
   const maxDom = Math.max(1, ...meta.domains.map((d) => d.count));
@@ -49,7 +50,36 @@ export function InsightsView({
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
-  const analytics = useMemo(() => getCatalogAnalytics(catalog), [catalog]);
+  const hasPrecomputed = isValidInsightsAnalytics(meta.insights);
+  const syncAnalytics = useMemo(
+    () => (hasPrecomputed || !workerClient ? getCatalogAnalytics(catalog) : null),
+    [catalog, hasPrecomputed, workerClient],
+  );
+  const [workerAnalytics, setWorkerAnalytics] = useState<InsightsAnalytics | null>(null);
+  const analyticsSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (!workerClient || hasPrecomputed) {
+      setWorkerAnalytics(null);
+      return;
+    }
+    const seq = ++analyticsSeqRef.current;
+    let active = true;
+    void workerClient.analytics().then(
+      (res) => {
+        if (active && seq === analyticsSeqRef.current) setWorkerAnalytics(res);
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+  }, [workerClient, hasPrecomputed]);
+
+  const analytics = useMemo(
+    () => syncAnalytics ?? workerAnalytics ?? getCatalogAnalytics(catalog),
+    [syncAnalytics, workerAnalytics, catalog],
+  );
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
   const lorenzPath = useMemo(() => {
@@ -88,12 +118,12 @@ export function InsightsView({
   });
 
   const histogramTable = useMemo(
-    () => buildHistogramTableData(analytics.bins, repos.length, locale),
-    [analytics.bins, repos.length, locale],
+    () => buildHistogramTableData(analytics.bins, totalRepos, locale),
+    [analytics.bins, totalRepos, locale],
   );
 
   const qualityHistSummary = t(lang, 'qualityHistSummary', {
-    total: repos.length,
+    total: totalRepos,
     mean: analytics.meanQ.toFixed(1),
     median: analytics.medianQ.toFixed(1),
     peakRange: histogramTable.peakRange,
